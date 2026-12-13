@@ -1,0 +1,29 @@
+<!-- title: Search -->
+<!-- description: Search Ion posts, events and member profiles. -->
+<!-- robots: noindex -->
+    <div class="row g-6">
+      <div class="col-12 lg:col-8">
+        <section class="gb-panel">
+          <nav aria-label="Breadcrumb"><ol class="breadcrumb gb-crumbs"><li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">Search</span></li></ol></nav>
+          <h1>Search <b>results</b></h1>
+          <form class="gb-searchbar my-5" role="search" action="search.html">
+            <label class="visually-hidden" for="sq">Search the community</label>
+            <input class="form-control" id="sq" name="q" type="search" value="garden">
+            <button class="btn gb-btn-dark" type="submit"><svg width="14" height="14" aria-hidden="true"><use href="assets/icons/sprite.svg#i-search"/></svg> Search</button>
+          </form>
+          <fieldset class="d-flex flex-wrap gap-5 gb-small mb-5">
+            <legend class="visually-hidden">Match</legend>
+            <div class="form-field"><input type="radio" class="radio" name="match" id="mAll" checked><label for="mAll">All words</label></div>
+            <div class="form-field"><input type="radio" class="radio" name="match" id="mAny"><label for="mAny">Any word</label></div>
+            <div class="form-field"><input type="radio" class="radio" name="match" id="mExact"><label for="mExact">Exact phrase</label></div>
+          </fieldset>
+          <p class="gb-small" role="status">3 results for <b>garden</b></p>
+          <ul class="gb-results">
+            <li><h2><a href="article.html">Starting a neighbourhood <mark>garden</mark> swap</a></h2><p class="gb-small mb-1">Seeds, cuttings and a little time: a swap turns spare plants into new friendships…</p><p class="gb-meta mb-0"><span>Events</span><time datetime="2026-12-08">8 Dec 2026</time></p></li>
+            <li><h2><a href="community.html#events">Spring <mark>garden</mark> clean-up</a></h2><p class="gb-small mb-1">Bring gloves; we provide tools, tea and the compost bins…</p><p class="gb-meta mb-0"><span>Events</span><time datetime="2026-11-02">2 Nov 2026</time></p></li>
+            <li><h2><a href="profile.html">Asha N.: community <mark>garden</mark> lead</a></h2><p class="gb-small mb-1">Member profile: looks after the shared beds by the hall…</p><p class="gb-meta mb-0"><span>Members</span></p></li>
+          </ul>
+        </section>
+      </div>
+      {{include:sidebar}}
+    </div>

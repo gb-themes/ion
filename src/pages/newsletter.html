@@ -1,0 +1,26 @@
+<!-- title: Newsletter -->
+<!-- description: Sign up for Ion's monthly note: new looks, new blocks and community news, short and free. -->
+    <div class="row g-6">
+      <div class="col-12 lg:col-8">
+        <section class="gb-panel">
+          <h1>Monthly <b>note</b></h1>
+          <p class="lead">New looks and blocks, plus the best of the community, once a month. Short, friendly and free.</p>
+          <form id="newsletter" action="newsletter.html" data-bs-validate novalidate>
+            <div class="form-field"><div class="form-floating"><label for="nlName">First name (optional)</label><input placeholder=" " class="form-control" id="nlName" type="text" autocomplete="given-name"></div></div>
+            <div class="form-field"><div class="form-floating"><label for="nlMail">Email</label><input placeholder=" " class="form-control" id="nlMail" type="email" autocomplete="email" required aria-describedby="nlMailErr"></div><div class="invalid-feedback" id="nlMailErr">Enter a valid email address, like name@example.com.</div></div>
+            <p class="gb-small">One email a month, no tracking. Every note has a one-click unsubscribe link. See our <a href="privacy.html">privacy notice</a>.</p>
+            <button class="btn gb-btn-dark" type="submit">Subscribe</button>
+          </form>
+        </section>
+      </div>
+      {{include:sidebar}}
+    </div>
+    <script>
+      // Demo only: a real site sends the address to its mail service; this shows the busy state, then confirms
+      document.getElementById('newsletter').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!e.target.checkValidity()) return;
+        const done = window.gbBusy(e.target.querySelector('[type=submit]'), 'Subscribing…');
+        setTimeout(() => { done(); e.target.reset(); window.gbToast('Almost done: check your inbox to confirm.'); }, 800);
+      });
+    </script>

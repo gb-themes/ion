@@ -1,0 +1,17 @@
+<!-- title: New password -->
+<!-- description: Your Ion password has been changed, so you can log in again. -->
+<!-- robots: noindex -->
+    <div class="row g-6 justify-content-center">
+      <div class="col-12 md:col-10 lg:col-7">
+        <section class="gb-panel gb-form-panel mx-auto">
+          <nav aria-label="Breadcrumb"><ol class="breadcrumb gb-crumbs"><li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">New password</span></li></ol></nav>
+          <h1>Choose a new <b>password</b></h1>
+          <ol class="gb-steps"><li>Email</li><li>Code</li><li aria-current="step">New password</li></ol>
+          <form action="login.html" data-bs-validate data-gb-summary novalidate>
+            <div class="form-field"><div class="form-floating"><label for="nPass">New password</label><input placeholder=" " class="form-control" id="nPass" type="password" autocomplete="new-password" minlength="8" required aria-describedby="nPassErr"></div><div class="invalid-feedback" id="nPassErr">Use at least 8 characters.</div></div>
+            <div class="form-field"><div class="form-floating"><label for="nPass2">Repeat password</label><input placeholder=" " class="form-control" id="nPass2" type="password" autocomplete="new-password"  required data-gb-match="#nPass" aria-describedby="nPass2Err"></div><div class="invalid-feedback" id="nPass2Err">Repeat the same password.</div></div>
+            <button class="btn gb-btn-dark" type="submit">Save password</button>
+          </form>
+        </section>
+      </div>
+    </div>

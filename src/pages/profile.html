@@ -1,0 +1,58 @@
+<!-- title: Edit profile -->
+<!-- description: Edit your Ion member profile: your photo, name and what you would like to share. -->
+<!-- robots: noindex -->
+    <div class="row g-6 justify-content-center">
+      <div class="col-12 md:col-10 lg:col-7">
+        <section class="gb-panel gb-form-panel mx-auto">
+          <nav aria-label="Breadcrumb"><ol class="breadcrumb gb-crumbs"><li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">Edit profile</span></li></ol></nav>
+          <h1>Edit your <b>profile</b></h1>
+          <div class="d-flex align-items-center gap-5 mb-5"><img class="gb-tile gb-avatar" src="assets/images/members/member-01.jpg" alt="" width="64" height="64"><div><b>Asha N.</b><div class="gb-small mb-0">Member since March 2025</div></div></div>
+          <h2 class="h5 mb-1">Your details</h2>
+          <p class="gb-small mb-2">Change one detail at a time with the pencil; each is saved on its own. Demo: the first save of the email fails, to show the error.</p>
+          <div class="mb-6">
+            <div class="gb-inline" data-gb-inline="name">
+              <div class="gb-inline-view"><span class="gb-inline-label" id="iNameLbl">Name</span><span class="gb-inline-value">Asha N.</span><button type="button" class="gb-inline-edit" aria-label="Edit name" aria-controls="iNameForm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button><span class="gb-inline-status" role="status"></span></div>
+              <form class="gb-inline-form" id="iNameForm" data-bs-validate novalidate hidden>
+                <div class="form-field"><div class="form-floating"><label for="iName">Name</label><input type="text" placeholder=" " class="form-control" id="iName" value="Asha N." autocomplete="name" required aria-describedby="iNameErr"></div><div class="invalid-feedback" id="iNameErr">Enter your name.</div></div>
+                <div class="gb-inline-actions d-flex gap-3"><button class="btn gb-btn-dark" type="submit">Save</button><button class="btn gb-btn-light" type="button" data-gb-inline-cancel>Cancel</button></div>
+              </form>
+            </div>
+            <div class="gb-inline" data-gb-inline="email" data-gb-demo-fail>
+              <div class="gb-inline-view"><span class="gb-inline-label" id="iEmailLbl">Email</span><span class="gb-inline-value">asha@example.com</span><button type="button" class="gb-inline-edit" aria-label="Edit email" aria-controls="iEmailForm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button><span class="gb-inline-status" role="status"></span></div>
+              <form class="gb-inline-form" id="iEmailForm" data-bs-validate novalidate hidden>
+                <div class="form-field"><div class="form-floating"><label for="iEmail">Email</label><input placeholder=" " class="form-control" id="iEmail" type="email" value="asha@example.com" autocomplete="email" required aria-describedby="iEmailErr"></div><div class="invalid-feedback" id="iEmailErr">Enter a valid email address, like name@example.com.</div></div>
+                <div class="gb-inline-actions d-flex gap-3"><button class="btn gb-btn-dark" type="submit">Save</button><button class="btn gb-btn-light" type="button" data-gb-inline-cancel>Cancel</button></div>
+              </form>
+            </div>
+            <div class="gb-inline" data-gb-inline="about">
+              <div class="gb-inline-view"><span class="gb-inline-label" id="iAboutLbl">About you</span><span class="gb-inline-value">I look after the shared garden beds by the hall.</span><button type="button" class="gb-inline-edit" aria-label="Edit about you" aria-controls="iAboutForm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button><span class="gb-inline-status" role="status"></span></div>
+              <form class="gb-inline-form" id="iAboutForm" data-bs-validate novalidate hidden>
+                <div class="form-field"><div class="form-floating"><label for="iAbout">About you</label><textarea placeholder=" " class="form-control" id="iAbout" rows="4" maxlength="300" aria-describedby="iAboutErr">I look after the shared garden beds by the hall.</textarea></div><div class="invalid-feedback" id="iAboutErr">Keep it under 300 characters.</div></div>
+                <div class="gb-inline-actions d-flex gap-3"><button class="btn gb-btn-dark" type="submit">Save</button><button class="btn gb-btn-light" type="button" data-gb-inline-cancel>Cancel</button></div>
+              </form>
+            </div>
+            <div class="gb-inline" data-gb-inline="language">
+              <div class="gb-inline-view"><span class="gb-inline-label" id="iLanguageLbl">Language</span><span class="gb-inline-value">English</span><button type="button" class="gb-inline-edit" aria-label="Edit language" aria-controls="iLanguageForm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button><span class="gb-inline-status" role="status"></span></div>
+              <form class="gb-inline-form" id="iLanguageForm" data-bs-validate novalidate hidden>
+                <div class="form-field"><div class="form-floating"><label for="iLanguage">Language</label><select class="form-control" id="iLanguage"><option selected>English</option><option>Deutsch</option><option>हिन्दी (Hindi)</option></select></div></div>
+                <div class="gb-inline-actions d-flex gap-3"><button class="btn gb-btn-dark" type="submit">Save</button><button class="btn gb-btn-light" type="button" data-gb-inline-cancel>Cancel</button></div>
+              </form>
+            </div>
+          </div>
+          <h2 class="h5">Email me about</h2>
+          <form id="prefsForm" action="profile.html">
+            <div class="form-field"><input type="checkbox" class="check" id="pEv" checked><label for="pEv">New events</label></div>
+            <div class="form-field"><input type="checkbox" class="check" id="pRep"><label for="pRep">Replies to my posts</label></div>
+            <button class="btn gb-btn-dark" type="submit">Save preferences</button>
+          </form>
+        </section>
+      </div>
+    </div>
+    <script>
+      // Demo only: a real site sends the preferences, then shows the server's answer the same way
+      document.getElementById('prefsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const done = window.gbBusy(e.currentTarget.querySelector('[type=submit]'), 'Saving…');
+        setTimeout(() => { done(); window.gbToast('Your email preferences were saved.'); }, 800);
+      });
+    </script>

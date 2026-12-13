@@ -1,0 +1,45 @@
+<!-- title: Verify mobile -->
+<!-- description: Enter the code we sent to your mobile to finish creating your Ion account. -->
+<!-- robots: noindex -->
+    <div class="row g-6 justify-content-center">
+      <div class="col-12 md:col-10 lg:col-7">
+        <section class="gb-panel gb-form-panel mx-auto">
+          <nav aria-label="Breadcrumb"><ol class="breadcrumb gb-crumbs"><li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><a class="breadcrumb-link" href="register.html">Register</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">Verify mobile</span></li></ol></nav>
+          <h1>Verify your <b>mobile</b></h1>
+          <ol class="gb-steps"><li>Details</li><li aria-current="step">Verify mobile</li></ol>
+          <div class="gb-note gb-note-info"><p>We sent a 6-digit code by text message to your mobile number. It is valid for 10 minutes.</p></div>
+          <form action="profile.html" id="verifyForm" data-bs-validate novalidate>
+            <div class="form-field">
+              <label class="form-label" for="vCode">Verification code</label>
+              <div class="otp" data-bs-otp><input type="text" class="otp-input" id="vCode" maxlength="6" minlength="6" required aria-describedby="vCodeErr"></div>
+              <div class="invalid-feedback" id="vCodeErr">Enter the 6-digit code from the text message.</div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-4">
+              <button class="btn gb-btn-dark" type="submit">Verify</button>
+              <button class="btn gb-btn-light" type="button" data-gb-resend="30" aria-describedby="vResendStatus">Resend code</button>
+            </div>
+            <p class="gb-small mt-3 mb-0" id="vResendStatus" role="status"></p>
+            <p class="gb-small mt-5 mb-0">Wrong number? <a href="register.html">Change it</a></p>
+            <p class="gb-small mb-0">Demo: any 6 digits work; <code>000000</code> shows the wrong-code error.</p>
+          </form>
+        </section>
+      </div>
+    </div>
+    <script>
+      // Demo only: stands in for the server check. A real site posts the code and shows the server's answer.
+      document.getElementById('verifyForm').addEventListener('submit', (e) => {
+        const form = e.currentTarget, code = form.elements.vCode, err = document.getElementById('vCodeErr'), btn = form.querySelector('[type=submit]');
+        code.setCustomValidity('');
+        err.textContent = 'Enter the 6-digit code from the text message.';
+        if (!form.checkValidity()) return; // gb-validate.js shows the field error
+        e.preventDefault();
+        const done = window.gbBusy(btn, 'Verifying…');
+        setTimeout(() => {
+          done();
+          if (code.value !== '000000') return form.submit();
+          code.setCustomValidity('wrong');
+          err.textContent = 'That code is not right. Check the text message, or resend the code.';
+          code.classList.add('is-invalid'); code.setAttribute('aria-invalid', 'true'); code.focus();
+        }, 900);
+      });
+    </script>

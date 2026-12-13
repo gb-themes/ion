@@ -1,0 +1,18 @@
+<!-- title: Confirm reset -->
+<!-- description: Choose a new password for your Ion account. -->
+<!-- robots: noindex -->
+    <div class="row g-6 justify-content-center">
+      <div class="col-12 md:col-10 lg:col-7">
+        <section class="gb-panel gb-form-panel mx-auto">
+          <nav aria-label="Breadcrumb"><ol class="breadcrumb gb-crumbs"><li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">Confirm reset</span></li></ol></nav>
+          <h1>Enter your <b>code</b></h1>
+          <ol class="gb-steps"><li>Email</li><li aria-current="step">Code</li><li>New password</li></ol>
+          <div class="gb-note gb-note-info"><p>We sent a code to your email. It is valid for 30 minutes.</p></div>
+          <form action="reset-complete.html" data-bs-validate novalidate>
+            <div class="form-field"><div class="form-floating"><label for="cUser">Username</label><input type="text" placeholder=" " class="form-control" id="cUser" autocomplete="username" required aria-describedby="cUserErr"></div><div class="invalid-feedback" id="cUserErr">Enter your username.</div></div>
+            <div class="form-field"><div class="form-floating"><label for="cCode">Verification code</label><input type="text" placeholder=" " class="form-control" id="cCode" inputmode="numeric" autocomplete="one-time-code" required aria-describedby="cCodeErr"></div><div class="invalid-feedback" id="cCodeErr">Enter the code from the email.</div></div>
+            <button class="btn gb-btn-dark" type="submit">Continue</button>
+          </form>
+        </section>
+      </div>
+    </div>

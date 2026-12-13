@@ -1,0 +1,30 @@
+<!-- title: Register -->
+<!-- description: Create a Ion account in two steps: your details, then a code sent to your mobile. -->
+<!-- robots: noindex -->
+    <div class="row g-6 justify-content-center">
+      <div class="col-12 md:col-10 lg:col-7">
+        <section class="gb-panel gb-form-panel mx-auto">
+          <nav aria-label="Breadcrumb"><ol class="breadcrumb gb-crumbs"><li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">Register</span></li></ol></nav>
+          <h1>Create an <b>account</b></h1>
+          <ol class="gb-steps"><li aria-current="step">Details</li><li>Verify mobile</li></ol>
+          <p class="gb-small">Fields marked * are required.</p>
+          <form action="verify.html" data-bs-validate data-gb-summary novalidate>
+            <div class="form-field"><div class="form-floating"><label for="rName">Name *</label><input type="text" placeholder=" " class="form-control" id="rName" autocomplete="name" required aria-describedby="rNameErr"></div><div class="invalid-feedback" id="rNameErr">Enter your name.</div></div>
+            <div class="form-field"><div class="form-floating"><label for="rUser">Username *</label><input type="text" placeholder=" " class="form-control" id="rUser" autocomplete="username" required pattern="[A-Za-z0-9]{3,20}" data-gb-check="username" aria-describedby="rUserHelp rUserErr rUserOk"></div><small class="form-text gb-small" id="rUserHelp">Letters and numbers, 3–20 characters.</small><div class="invalid-feedback" id="rUserErr">Use 3–20 letters or numbers, no spaces or symbols.</div><div class="valid-feedback" id="rUserOk">✓ This username is free.</div></div>
+            <div class="form-field"><div class="form-floating"><label for="rMail">Email *</label><input placeholder=" " class="form-control" id="rMail" type="email" autocomplete="email" required aria-describedby="rMailErr"></div><div class="invalid-feedback" id="rMailErr">Enter a valid email address, like name@example.com.</div></div>
+            <div class="form-field"><div class="form-floating"><label for="rMobile">Mobile number *</label><input placeholder=" " class="form-control" id="rMobile" type="tel" autocomplete="tel" value="+49 " data-gb-prefix="+49 " required pattern="\+49 1[5-7][0-9]{8,9}" maxlength="15" aria-describedby="rMobileHelp rMobileErr"></div><small class="form-text gb-small" id="rMobileHelp">German mobile number. We text a 6-digit code to it.</small><div class="invalid-feedback" id="rMobileErr">Enter a mobile number of 10 or 11 digits starting with 15, 16 or 17, like 151 2345 6789.</div></div>
+            <div class="row g-4">
+              <div class="col-12 sm:col-6"><div class="form-field"><div class="form-floating"><label for="rPass">Password *</label><input placeholder=" " class="form-control" id="rPass" type="password" autocomplete="new-password" minlength="8" required aria-describedby="rPassHelp rPassErr"></div><small class="form-text gb-small" id="rPassHelp">At least 8 characters.</small><div class="invalid-feedback" id="rPassErr">Use at least 8 characters.</div></div></div>
+              <div class="col-12 sm:col-6"><div class="form-field"><div class="form-floating"><label for="rPass2">Confirm password *</label><input placeholder=" " class="form-control" id="rPass2" type="password" autocomplete="new-password" required data-gb-match="#rPass" aria-describedby="rPass2Err"></div><div class="invalid-feedback" id="rPass2Err">Repeat the same password.</div></div></div>
+            </div>
+            <div class="form-field"><input type="checkbox" class="check" id="rTerms" required aria-describedby="rTermsErr"><label class="gb-small" for="rTerms">I accept the community guidelines *</label><div class="invalid-feedback" id="rTermsErr">Please accept the guidelines to continue.</div></div>
+            <div class="d-flex gap-4"><button class="btn gb-btn-dark" type="submit">Register</button><a class="btn gb-btn-light" href="index.html">Cancel</a></div>
+            <p class="gb-small mt-5 mb-0">Already a member? <a href="login.html">Log in</a></p>
+          </form>
+        </section>
+      </div>
+    </div>
+    <script>
+      // Demo only: stands in for the server's "is this username free?" answer ("" = free, else the message to show)
+      window.gbChecks = { username: (v) => new Promise((ok) => setTimeout(() => ok(['admin', 'asha', 'test'].includes(v.toLowerCase()) ? 'That username is taken. Try another one.' : ''), 900)) };
+    </script>

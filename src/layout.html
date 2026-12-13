@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Generated from ion/src by build.mjs: edit the source, not this file -->
+<html lang="en" data-gb-demo data-gb-direction="t" data-gb-currency="EUR" data-gb-locale="de-DE">
+<head>
+  <meta charset="utf-8">
+  <link rel="alternate" type="application/rss+xml" title="Ion community blog" href="feed.xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · Ion</title>
+  <meta name="description" content="{{description}}">
+  {{robots}}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ion">
+  <meta property="og:title" content="{{title}} · Ion">
+  <meta property="og:description" content="{{description}}">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#292927">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/gb-base.css">
+  <link rel="stylesheet" href="assets/css/ion.css">
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <!-- Apply the saved colour mode and preset before first paint (no flash); no saved choice = Auto, which follows the device -->
+  <meta name="gb-presets" content="Orange|Blue|Brown|Graphite|Rust|Green|Sky|Purple|Red|Yellow">
+  <script>try { const d = document.documentElement, m = localStorage.getItem('gb-mode'), p = localStorage.getItem('gb-preset'); if (m) d.dataset.bsTheme = m; if (p) d.dataset.gbPreset = p; if (p === 'custom') Object.entries(JSON.parse(localStorage.getItem('gb-preset-vars')) ?? {}).forEach(([k, v]) => d.style.setProperty(k, v)); } catch {}</script>
+</head>
+<body>
+  <a class="visually-hidden-focusable gb-skip" href="#main">Skip to content</a>
+  {{include:header}}
+
+  <main class="container py-8" id="main">
+{{main}}
+  </main>
+
+  {{include:footer}}
+  {{include:login-dialog}}
+
+  <script type="module" src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/gb-ui.js" defer></script>
+  <script src="assets/js/gb-consent.js" defer></script>
+  <script src="assets/js/gb-mode.js" defer></script>
+  <script src="assets/js/gb-preset.js" defer></script>
+  <script src="assets/js/gb-validate.js" defer></script>
+  <script src="assets/js/gb-inline.js" defer></script>
+  <script src="assets/js/gb-customizer.js" defer></script>
+</body>
+</html>

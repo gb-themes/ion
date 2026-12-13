@@ -1,0 +1,23 @@
+<!-- title: Archive -->
+<!-- description: Every Ion blog post, filtered by month and year. -->
+    <div class="row g-6">
+      <div class="col-12 lg:col-8">
+        <section class="gb-panel">
+          <nav aria-label="Breadcrumb"><ol class="breadcrumb gb-crumbs"><li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">Archive</span></li></ol></nav>
+          <h1>Article <b>archive</b></h1>
+          <form class="d-flex flex-wrap gap-4 align-items-center my-5" action="archive.html">
+            <div class="form-field gb-min-10"><div class="form-floating"><label for="arMonth">Month</label><select class="form-control" id="arMonth" name="m"><option>All months</option><option>December</option><option>November</option><option>October</option></select></div></div>
+            <div class="form-field gb-min-7"><div class="form-floating"><label for="arYear">Year</label><select class="form-control" id="arYear" name="y"><option>2026</option><option>2025</option></select></div></div>
+            <button class="btn gb-btn-dark" type="submit">Filter</button>
+          </form>
+          <ul class="gb-results">
+            <li><h2><a href="article.html">Starting a neighbourhood garden swap</a></h2><p class="gb-meta mb-0"><time datetime="2026-12-08">8 Dec 2026</time><span>Events</span></p></li>
+            <li><h2><a href="article.html">How we plan the winter market</a></h2><p class="gb-meta mb-0"><time datetime="2026-11-29">29 Nov 2026</time><span>Planning</span></p></li>
+            <li><h2><a href="article.html">Ten tips for welcoming new members</a></h2><p class="gb-meta mb-0"><time datetime="2026-11-17">17 Nov 2026</time><span>Guides</span></p></li>
+            <li><h2><a href="article.html">A short guide to running good polls</a></h2><p class="gb-meta mb-0"><time datetime="2026-10-30">30 Oct 2026</time><span>Guides</span></p></li>
+            <li><h2><a href="article.html">Group walls are live</a></h2><p class="gb-meta mb-0"><time datetime="2026-10-12">12 Oct 2026</time><span>Site news</span></p></li>
+          </ul>
+        </section>
+      </div>
+      {{include:sidebar}}
+    </div>

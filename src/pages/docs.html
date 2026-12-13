@@ -1,0 +1,248 @@
+<!-- title: Developer guide -->
+<!-- description: How to use the Ion theme, step by step: download, edit, add pages, set colours, wire up forms and go live. -->
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb gb-crumbs px-3"><li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">Developer guide</span></li></ol></nav>
+    <div class="row g-6 gb-legal">
+      <div class="col-12 lg:col-8">
+        <article class="gb-panel">
+          <h1>Developer <b>guide</b></h1>
+          <p class="lead">From download to a live site in 16 steps. Each step says what to do and what you should see when it worked.</p>
+          <section class="gb-step" id="download">
+            <p class="gb-step-pos">Step 1 of 16</p>
+            <h2>Download and unpack</h2>
+            <p>Download <code>ion-&lt;version&gt;.zip</code> from the theme’s <a href="https://github.com/gb-themes/ion/releases">releases page</a> and unpack it anywhere. Everything Ion needs is inside one folder: Bootstrap, the theme, its scripts and images.</p>
+<pre class="gb-code" data-lang="sh"><code>unzip ion-0.3.0.zip</code></pre>
+            <p class="gb-step-check"><b>You should see:</b> a folder <code>ion/</code> with <code>index.html</code>, <code>assets/</code>, <code>src/</code> and <code>LICENSE</code>.</p>
+          </section>
+          <section class="gb-step" id="serve">
+            <p class="gb-step-pos">Step 2 of 16</p>
+            <h2>Open it on a local web server</h2>
+            <p>Bootstrap 6 ships its JavaScript as a module, and browsers block modules on pages opened straight from disk. Serve the folder instead; any static server works.</p>
+<pre class="gb-code" data-lang="sh"><code>cd ion
+python3 -m http.server 8080</code></pre>
+<p>Then open <code>http://localhost:8080/</code> in your browser.</p>
+            <p class="gb-step-check"><b>You should see:</b> the home page with its hero; the light/dark switch on the right edge and the menus work.</p>
+          </section>
+          <section class="gb-step" id="files">
+            <p class="gb-step-pos">Step 3 of 16</p>
+            <h2>Get to know the files</h2>
+            <p>Pages are <b>generated</b>. You edit the sources in <code>src/</code>, never the built <code>.html</code> files at the top.</p>
+<pre class="gb-code" data-lang="text"><code>ion/
+  index.html, about.html …   built pages: generated, don't edit
+  feed.xml                   RSS feed of the blog
+  assets/css/ion.css         the theme
+  assets/css/custom.css      your changes; loads last, so it wins
+  assets/css/gb-base.css     shared blocks and helpers
+  assets/js/                 small scripts: gb-ui.js, gb-validate.js …
+  assets/vendor/bootstrap/   Bootstrap 6
+  assets/images/             logo, photos, member portraits
+  src/layout.html            the frame every page shares: head, header, footer, scripts
+  src/partials/              reusable pieces: header, menu, footer, sidebar, legal texts …
+  src/pages/                 one file per page, holding only that page's content
+  src/build.mjs              puts layout, partials and pages together</code></pre>
+            <p class="gb-step-check"><b>You should see:</b> the same folders in your copy.</p>
+          </section>
+          <section class="gb-step" id="rebuild">
+            <p class="gb-step-pos">Step 4 of 16</p>
+            <h2>Change a page and rebuild</h2>
+            <p>Open <code>src/pages/about.html</code>, change a sentence and save. Then rebuild every page with Node 18 or later:</p>
+<pre class="gb-code" data-lang="sh"><code>node src/build.mjs</code></pre>
+            <p class="gb-step-check"><b>You should see:</b> one <code>built …</code> line per page; reload the browser and your change is there.</p>
+          </section>
+          <section class="gb-step" id="add-page">
+            <p class="gb-step-pos">Step 5 of 16</p>
+            <h2>Add a new page</h2>
+            <p>Create <code>src/pages/faq.html</code>. The first lines are comments the build reads: the page title and the description search engines show. <code>robots</code> is optional and keeps a page out of search results.</p>
+<pre class="gb-code" data-lang="html"><code>&lt;!-- title: Questions --&gt;
+&lt;!-- description: Answers to the questions members ask most. --&gt;
+    &lt;div class=&quot;row g-6&quot;&gt;
+      &lt;div class=&quot;col-12 lg:col-8&quot;&gt;
+        &lt;section class=&quot;gb-panel&quot;&gt;
+          &lt;h1&gt;Common &lt;b&gt;questions&lt;/b&gt;&lt;/h1&gt;
+          &lt;p&gt;Write your page here.&lt;/p&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+      &#123;&#123;include:sidebar}}
+    &lt;/div&gt;</code></pre>
+<p><code>&#123;&#123;include:sidebar}}</code> pulls in <code>src/partials/sidebar.html</code>; any partial works the same way. <code>&#123;&#123;site}}</code> prints the site name. Rebuild with <code>node src/build.mjs</code>.</p>
+            <p class="gb-step-check"><b>You should see:</b> <code>faq.html</code> next to the other pages, with the header, footer and sidebar around your text.</p>
+          </section>
+          <section class="gb-step" id="menu">
+            <p class="gb-step-pos">Step 6 of 16</p>
+            <h2>Put the page in the menu</h2>
+            <p>The main menu is <code>src/partials/menu.html</code>, the second row is <code>src/partials/submenu.html</code>. Add one line, then rebuild.</p>
+<pre class="gb-code" data-lang="html"><code>&lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;faq.html&quot;&gt;Questions&lt;/a&gt;&lt;/li&gt;</code></pre>
+            <p class="gb-step-check"><b>You should see:</b> the link on every page; on the FAQ page itself it is marked as the current page (the build adds <code>aria-current="page"</code>).</p>
+          </section>
+          <section class="gb-step" id="colours">
+            <p class="gb-step-pos">Step 7 of 16</p>
+            <h2>Set your colours, fonts and corners</h2>
+            <p>The easy way: click the <b>palette button</b> on the left edge, pick a colour, fonts and corners, then <b>Download custom.css</b> and replace <code>assets/css/custom.css</code> with it. Colours are adjusted to keep AA contrast.</p>
+<p>By hand: <code>custom.css</code> loads after the theme, so a variable set there wins everywhere.</p>
+<pre class="gb-code" data-lang="css"><code>:root {
+  --bs-primary-base: #0f766e;  /* links, focus rings, active items */
+}</code></pre>
+            <p class="gb-step-check"><b>You should see:</b> your colour on links, buttons and the current menu item, in light and dark mode.</p>
+          </section>
+          <section class="gb-step" id="defaults">
+            <p class="gb-step-pos">Step 8 of 16</p>
+            <h2>Choose the default preset and mode</h2>
+            <p>Ion has ten colour presets. Pick the default in <code>src/layout.html</code> (1 is the default; 2–10 are the others shown on the <a href="components.html#presets">Components page</a>):</p>
+<pre class="gb-code" data-lang="html"><code>&lt;html lang=&quot;en&quot; data-gb-preset=&quot;2&quot; …&gt;</code></pre>
+<p>Visitors can switch light, dark or Auto with the strip on the right; Auto follows their device. Their choice is remembered on every page.</p>
+            <p class="gb-step-check"><b>You should see:</b> the new colours on every page after a rebuild.</p>
+          </section>
+          <section class="gb-step" id="blocks">
+            <p class="gb-step-pos">Step 9 of 16</p>
+            <h2>Build pages from blocks</h2>
+            <p>Every box is a <code>.gb-panel</code>. Add <code>gb-box1</code> to <code>gb-box10</code> for the ten styles shown on the <a href="components.html#boxes">Components page</a>. Titles use a light first word and a bold rest. Bootstrap 6’s grid places them: <code>lg:col-8</code> means 8 of 12 columns from large screens up.</p>
+<pre class="gb-code" data-lang="html"><code>&lt;div class=&quot;row g-6&quot;&gt;
+  &lt;div class=&quot;col-12 md:col-6&quot;&gt;
+    &lt;section class=&quot;gb-panel gb-box4&quot;&gt;
+      &lt;h2 class=&quot;gb-block-title&quot;&gt;Latest &lt;b&gt;news&lt;/b&gt;&lt;/h2&gt;
+      &lt;p&gt;Short text for this block.&lt;/p&gt;
+      &lt;a class=&quot;btn gb-btn-dark&quot; href=&quot;blog.html&quot;&gt;Read the blog&lt;/a&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <p class="gb-step-check"><b>You should see:</b> a styled block that rises in when the page opens, and reveals on scroll further down.</p>
+          </section>
+          <section class="gb-step" id="forms">
+            <p class="gb-step-pos">Step 10 of 16</p>
+            <h2>Add a form with clear errors</h2>
+            <p>Give the form <code>data-bs-validate novalidate</code>. Each field has a label and an error message; the message shows only once the person has used the field, and a failed submit marks every problem and moves focus to the first.</p>
+<pre class="gb-code" data-lang="html"><code>&lt;form action=&quot;/subscribe&quot; method=&quot;post&quot; data-bs-validate novalidate&gt;
+  &lt;div class=&quot;form-field&quot;&gt;
+    &lt;div class=&quot;form-floating&quot;&gt;
+      &lt;label for=&quot;mail&quot;&gt;Email&lt;/label&gt;
+      &lt;input class=&quot;form-control&quot; id=&quot;mail&quot; name=&quot;email&quot; type=&quot;email&quot; placeholder=&quot; &quot;
+             autocomplete=&quot;email&quot; required aria-describedby=&quot;mailErr&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;invalid-feedback&quot; id=&quot;mailErr&quot;&gt;Enter a valid email address, like name@example.com.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;btn gb-btn-dark&quot; type=&quot;submit&quot;&gt;Subscribe&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p>More options, all shown working on the <a href="components.html#states">Components page</a>:</p>
+<ul>
+  <li><code>data-gb-summary</code> on the form lists every problem at the top, each linking to its field.</li>
+  <li><code>data-gb-match="#password"</code> requires the same value as another field.</li>
+  <li><code>data-gb-check="username"</code> runs <code>window.gbChecks.username(value)</code>, which returns a promise of an error message, or <code>''</code> when all is well. The error element needs the id <code>&lt;field id&gt;Err</code>.</li>
+  <li><code>data-gb-prefix="+49 "</code> keeps a country code in the field that can’t be deleted; <code>data-gb-money</code> formats amounts (currency and locale from <code>&lt;html data-gb-currency="EUR" data-gb-locale="de-DE"&gt;</code>).</li>
+</ul>
+<p>Browser checks are a convenience only: your server must check everything again.</p>
+            <p class="gb-step-check"><b>You should see:</b> an empty submit shows each field’s message and puts the cursor in the first one.</p>
+          </section>
+          <section class="gb-step" id="connect">
+            <p class="gb-step-pos">Step 11 of 16</p>
+            <h2>Connect buttons and forms to your server</h2>
+            <p>The demo pages only pretend to save. Replace that with your own request and use the two helpers, so people see what happens:</p>
+<pre class="gb-code" data-lang="js"><code>form.addEventListener('submit', async (e) =&gt; {
+  e.preventDefault();
+  if (!form.checkValidity()) return;
+  const done = gbBusy(form.querySelector('[type=submit]'), 'Saving…'); // spinner, no double clicks
+  try {
+    const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+    if (!res.ok) throw new Error(res.statusText);
+    gbToast('Saved.');                                                  // closes itself after 5 s
+  } catch {
+    gbToast('Could not save. Check your connection.', {
+      type: 'error', action: { label: 'Try again', run: () =&gt; form.requestSubmit() } // stays until closed
+    });
+  } finally {
+    done();
+  }
+});</code></pre>
+<p>For editing one detail in place (the profile page), replace <code>window.gbInlineSave = (name, value) =&gt; …</code> with a function that returns your request’s promise.</p>
+            <p class="gb-step-check"><b>You should see:</b> a spinner in the button while saving, then a green or red message in the corner.</p>
+          </section>
+          <section class="gb-step" id="consent">
+            <p class="gb-step-pos">Step 12 of 16</p>
+            <h2>Ask before tracking (only if you use analytics)</h2>
+            <p>The cookie banner is built in but off. Turn it on, then mark each optional script so it runs only after consent:</p>
+<pre class="gb-code" data-lang="html"><code>&lt;html lang=&quot;en&quot; data-gb-consent …&gt;
+
+&lt;script type=&quot;text/plain&quot; data-gb-consent=&quot;analytics&quot; src=&quot;https://example.com/analytics.js&quot;&gt;&lt;/script&gt;</code></pre>
+<p>The banner makes rejecting as easy as accepting and asks again after 12 months. Your own code can read the choice with <code>window.gbConsent()</code> or listen for the <code>gb:consent</code> event.</p>
+            <p class="gb-step-check"><b>You should see:</b> the banner on your first visit; after “Reject all” the analytics script is not loaded.</p>
+          </section>
+          <section class="gb-step" id="content">
+            <p class="gb-step-pos">Step 13 of 16</p>
+            <h2>Replace the sample content</h2>
+            <p>All names, photos, events, prices and texts are examples. Replace them before anyone relies on them:</p>
+<ul>
+  <li>Texts in <code>src/pages/</code> and the partials; the legal texts in <code>src/partials/legal-terms.html</code>, <code>legal-privacy.html</code> and <code>legal-cookies.html</code>, checked by someone who knows the law where you work.</li>
+  <li>Photos and portraits in <code>assets/images/</code>; keep the <code>width</code> and <code>height</code> on each image so the page doesn’t jump while loading.</li>
+  <li>Every <code>example.com</code> address, the phone numbers, the social links in <code>src/partials/footer.html</code> and the posts in <code>feed.xml</code>.</li>
+</ul>
+            <p class="gb-step-check"><b>You should see:</b> no “example” addresses left: search the folder for <code>example.com</code>.</p>
+          </section>
+          <section class="gb-step" id="golive">
+            <p class="gb-step-pos">Step 14 of 16</p>
+            <h2>Prepare to go live</h2>
+            <p>In <code>src/layout.html</code>:</p>
+<ul>
+  <li>Remove <code>data-gb-demo</code> from <code>&lt;html&gt;</code>: it shows the “Demo template” notice.</li>
+  <li>Remove the <code>gb-customizer.js</code> line if visitors shouldn’t change your colours.</li>
+  <li>Set the site name (<code>og:site_name</code>), the <code>theme-color</code> and your own <code>favicon.svg</code>.</li>
+</ul>
+<p>Then rebuild once more.</p>
+            <p class="gb-step-check"><b>You should see:</b> no demo notice and no palette button on any page.</p>
+          </section>
+          <section class="gb-step" id="check">
+            <p class="gb-step-pos">Step 15 of 16</p>
+            <h2>Check every page</h2>
+            <p>Before publishing, open each page and:</p>
+<ul>
+  <li>switch light and dark mode, and look at it on a phone-sized window;</li>
+  <li>use only the keyboard: Tab through every link and field; each shows a clear focus ring;</li>
+  <li>turn on “reduce motion” in your system settings: everything still shows, without movement;</li>
+  <li>follow every link once.</li>
+</ul>
+            <p class="gb-step-check"><b>You should see:</b> nothing hidden, cut off or unreadable in either mode.</p>
+          </section>
+          <section class="gb-step" id="publish">
+            <p class="gb-step-pos">Step 16 of 16</p>
+            <h2>Publish</h2>
+            <p>Upload the built pages, <code>feed.xml</code> and <code>assets/</code> to any static host (your web space, GitHub Pages, Netlify, an S3 bucket …). <code>src/</code> is only needed where you rebuild.</p>
+<pre class="gb-code" data-lang="text"><code>ion/*.html  ion/feed.xml  ion/assets/   →   your host</code></pre>
+            <p class="gb-step-check"><b>You should see:</b> your site at its address, with the same look as on your computer.</p>
+          </section>
+          <section class="gb-step" id="reference">
+            <h2>Reference</h2>
+            <h3 class="h5">HTML attributes</h3>
+            <div class="table-responsive"><table class="table table-sm">
+              <thead><tr><th scope="col">Attribute</th><th scope="col">On</th><th scope="col">What it does</th></tr></thead>
+              <tbody><tr><td><code>data-gb-demo</code></td><td>&lt;html&gt;</td><td>Shows the “Demo template” notice. Remove on a real site.</td></tr><tr><td><code>data-gb-consent</code></td><td>&lt;html&gt;</td><td>Turns on the cookie banner.</td></tr><tr><td><code>data-gb-preset="n"</code></td><td>&lt;html&gt;</td><td>Default colour preset, 1–10.</td></tr><tr><td><code>data-gb-currency, data-gb-locale</code></td><td>&lt;html&gt; or a field</td><td>Currency and number format for money fields.</td></tr><tr><td><code>data-gb-consent-open</code></td><td>button</td><td>Opens the cookie settings.</td></tr><tr><td><code>data-gb-mode="light|dark|auto"</code></td><td>button</td><td>Switches colour mode.</td></tr><tr><td><code>data-gb-preset-pick="n"</code></td><td>button</td><td>Switches to preset n.</td></tr><tr><td><code>data-gb-dismiss</code></td><td>button</td><td>Hides its parent block.</td></tr><tr><td><code>data-gb-resend="30"</code></td><td>button</td><td>A resend button that waits 30 s first.</td></tr><tr><td><code>data-gb-no-tip</code></td><td>link, button or container</td><td>No automatic tooltip on icon-only controls inside.</td></tr><tr><td><code>data-gb-count="1284"</code></td><td>any element</td><td>Counts up to the number when it comes into view.</td></tr><tr><td><code>data-gb-loop</code></td><td>&lt;video&gt;</td><td>A muted loop that plays only while on screen.</td></tr><tr><td><code>data-bs-validate novalidate</code></td><td>&lt;form&gt;</td><td>Clear, timely error messages.</td></tr><tr><td><code>data-gb-summary</code></td><td>&lt;form&gt;</td><td>Lists every problem at the top on submit.</td></tr><tr><td><code>data-gb-match="#id"</code></td><td>field</td><td>Must equal another field.</td></tr><tr><td><code>data-gb-check="name"</code></td><td>field</td><td>Runs <code>gbChecks[name](value)</code>.</td></tr><tr><td><code>data-gb-prefix="+49 "</code></td><td>field</td><td>Fixed start the person can’t delete.</td></tr><tr><td><code>data-gb-money</code></td><td>field</td><td>Formats an amount when the field is left.</td></tr></tbody>
+            </table></div>
+            <h3 class="h5">JavaScript</h3>
+            <div class="table-responsive"><table class="table table-sm">
+              <thead><tr><th scope="col">Function</th><th scope="col">What it does</th></tr></thead>
+              <tbody><tr><td><code>gbToast(message, { type, action })</code></td><td>A message in the corner; errors stay until closed.</td></tr><tr><td><code>gbBusy(button, text)</code></td><td>Spinner and text on a button; returns a function that restores it.</td></tr><tr><td><code>gbChecks = { name: (value) =&gt; Promise&lt;string&gt; }</code></td><td>Your async field checks (empty string = fine).</td></tr><tr><td><code>gbInlineSave = (name, value) =&gt; Promise</code></td><td>Saves one in-place edit; reject to show the error.</td></tr><tr><td><code>gbPreset(n)</code></td><td>Switches the colour preset from your own code.</td></tr><tr><td><code>gbConsent()</code></td><td>The visitor’s cookie choice, or <code>null</code>.</td></tr></tbody>
+            </table></div>
+          </section>
+        </article>
+      </div>
+      <aside class="col-12 lg:col-4" aria-label="Steps">
+        <nav class="gb-panel gb-toc" aria-label="On this page">
+          <h2 class="gb-block-title">The <b>steps</b></h2>
+          <ol>
+              <li><a href="#download">Download and unpack</a></li>
+              <li><a href="#serve">Open it on a local web server</a></li>
+              <li><a href="#files">Get to know the files</a></li>
+              <li><a href="#rebuild">Change a page and rebuild</a></li>
+              <li><a href="#add-page">Add a new page</a></li>
+              <li><a href="#menu">Put the page in the menu</a></li>
+              <li><a href="#colours">Set your colours, fonts and corners</a></li>
+              <li><a href="#defaults">Choose the default preset and mode</a></li>
+              <li><a href="#blocks">Build pages from blocks</a></li>
+              <li><a href="#forms">Add a form with clear errors</a></li>
+              <li><a href="#connect">Connect buttons and forms to your server</a></li>
+              <li><a href="#consent">Ask before tracking (only if you use analytics)</a></li>
+              <li><a href="#content">Replace the sample content</a></li>
+              <li><a href="#golive">Prepare to go live</a></li>
+              <li><a href="#check">Check every page</a></li>
+              <li><a href="#publish">Publish</a></li>
+          </ol>
+          <p class="gb-small mb-0"><a href="#reference">Reference: attributes and functions</a></p>
+        </nav>
+      </aside>
+    </div>

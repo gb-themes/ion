@@ -1,0 +1,39 @@
+<!-- title: Events -->
+<!-- description: What’s on at Ion: markets, repair cafés, book club, garden days and open meetings. Join with one click. -->
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb gb-crumbs px-3"><li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">Events</span></li></ol></nav>
+    <div class="row g-6">
+      <div class="col-12 lg:col-8 d-flex flex-column gap-6">
+        <section class="gb-panel">
+          <h1>What’s <b>on</b></h1>
+          <p class="lead">Markets, repair cafés, book club and garden days. Everything is free for members unless it says otherwise.</p>
+          <ul class="gb-events">
+            <li><span class="gb-date"><span>Dec</span><b>14</b></span><div><h3>Winter market</h3><p><time datetime="2026-12-14T10:00">Sun 14 Dec, 10:00–16:00 · Town square</time></p><p class="gb-small">Local food, crafts and a choir at noon. Volunteers welcome for set-up from 8:00.</p></div><button type="button" class="btn gb-btn-light" data-gb-rsvp>Join</button></li>
+            <li><span class="gb-date"><span>Dec</span><b>18</b></span><div><h3>Bike repair corner</h3><p><time datetime="2026-12-18T17:00">Thu 18 Dec, 17:00 · Hall basement</time></p><p class="gb-small">Bring your bike; members fix it with you. Parts at cost.</p></div><button type="button" class="btn gb-btn-light" data-gb-rsvp>Join</button></li>
+            <li><span class="gb-date"><span>Jan</span><b>09</b></span><div><h3>Book club: January</h3><p><time datetime="2027-01-09T19:30">Sat 9 Jan, 19:30 · Library</time></p><p class="gb-small">This month: a short novel everyone can finish. Tea provided.</p></div><button type="button" class="btn gb-btn-light" data-gb-rsvp>Join</button></li>
+            <li><span class="gb-date"><span>Jan</span><b>17</b></span><div><h3>Garden planning day</h3><p><time datetime="2027-01-17T11:00">Sat 17 Jan, 11:00 · Community garden shed</time></p><p class="gb-small">Choose what we grow this year and sign up for a bed.</p></div><button type="button" class="btn gb-btn-light" data-gb-rsvp>Join</button></li>
+            <li><span class="gb-date"><span>Feb</span><b>07</b></span><div><h3>Neighbours’ open meeting</h3><p><time datetime="2027-02-07T15:00">Sat 7 Feb, 15:00 · School hall</time></p><p class="gb-small">Hear what the groups did, ask questions and vote on next year’s budget.</p></div><button type="button" class="btn gb-btn-light" data-gb-rsvp>Join</button></li>
+          </ul>
+        </section>
+        <section class="gb-panel">
+          <h2 class="gb-block-title">Last <b>summer</b></h2>
+          <figure class="gb-figure mb-0"><img src="assets/images/photos/ion-picnic.jpg" alt="Families and older neighbours sharing food at a long table in a park" width="960" height="600" loading="lazy"><figcaption>The street picnic: 180 neighbours, one very long table.</figcaption></figure>
+        </section>
+      </div>
+      <aside class="col-12 lg:col-4 d-flex flex-column gap-6" aria-label="Sidebar">
+        <section class="gb-panel gb-box10">
+          <h2 class="gb-block-title">Run an <b>event</b></h2>
+          <p class="fs-sm">Got an idea? Members can book the hall for free. Tell us what you plan and we help with the rest.</p>
+          <a class="btn gb-btn-dark" href="contact.html">Suggest an event</a>
+        </section>
+        {{include:login-box}}
+      </aside>
+    </div>
+    <script>
+      // Demo only: a real site saves the place; this confirms it and turns the button into "Going"
+      document.querySelectorAll('[data-gb-rsvp]').forEach((b) => b.addEventListener('click', () => {
+        const going = b.getAttribute('aria-pressed') === 'true';
+        b.setAttribute('aria-pressed', String(!going));
+        b.textContent = going ? 'Join' : 'Going ✓';
+        window.gbToast(going ? 'You left this event.' : `You’re going: ${b.closest('li').querySelector('h3').textContent}.`);
+      }));
+    </script>

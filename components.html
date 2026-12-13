@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<!-- Generated from ion/src by build.mjs: edit the source, not this file -->
+<html lang="en" data-gb-demo data-gb-direction="t" data-gb-currency="EUR" data-gb-locale="de-DE">
+<head>
+  <meta charset="utf-8">
+  <link rel="alternate" type="application/rss+xml" title="Ion community blog" href="feed.xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Components · Ion</title>
+  <meta name="description" content="Every Ion block and Bootstrap 6 element, live in light and dark mode, each with the code to copy.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ion">
+  <meta property="og:title" content="Components · Ion">
+  <meta property="og:description" content="Every Ion block and Bootstrap 6 element, live in light and dark mode, each with the code to copy.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#292927">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/gb-base.css">
+  <link rel="stylesheet" href="assets/css/ion.css">
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <!-- Apply the saved colour mode and preset before first paint (no flash); no saved choice = Auto, which follows the device -->
+  <meta name="gb-presets" content="Orange|Blue|Brown|Graphite|Rust|Green|Sky|Purple|Red|Yellow">
+  <script>try { const d = document.documentElement, m = localStorage.getItem('gb-mode'), p = localStorage.getItem('gb-preset'); if (m) d.dataset.bsTheme = m; if (p) d.dataset.gbPreset = p; if (p === 'custom') Object.entries(JSON.parse(localStorage.getItem('gb-preset-vars')) ?? {}).forEach(([k, v]) => d.style.setProperty(k, v)); } catch {}</script>
+</head>
+<body>
+  <a class="visually-hidden-focusable gb-skip" href="#main">Skip to content</a>
+  <div class="gb-modes" role="group" aria-label="Colour mode">
+    <button type="button" data-gb-mode="light" aria-pressed="false" title="Light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg><span class="visually-hidden">Light</span></button>
+    <button type="button" data-gb-mode="dark" aria-pressed="false" title="Dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10A6 6 0 0 1 6 2.5 6 6 0 1 0 13.5 10z"/></svg><span class="visually-hidden">Dark</span></button>
+    <button type="button" data-gb-mode="auto" aria-pressed="false" title="Auto: follow the device"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" class="fill"/></svg><span class="visually-hidden">Auto</span></button>
+  </div>
+  <header class="gb-band">
+    <nav class="container d-flex align-items-center justify-content-between gap-5" aria-label="Main">
+      <a class="gb-brand" href="index.html" aria-label="Ion home"><svg viewBox="0 0 104 40" width="104" height="40" aria-hidden="true">
+        <svg x="0" y="2" width="36" height="36" viewBox="0 0 40 40" stroke="none"><circle class="gb-brand-mark" cx="20.00" cy="7.50" r="4.75"/><circle class="gb-brand-mark" cx="30.83" cy="13.75" r="4.75"/><circle class="gb-brand-mark" cx="30.83" cy="26.25" r="4.75"/><circle class="gb-brand-mark" cx="20.00" cy="32.50" r="4.75"/><circle class="gb-brand-mark" cx="9.17" cy="26.25" r="4.75"/><circle class="gb-brand-mark" cx="9.17" cy="13.75" r="4.75"/><circle class="gb-brand-dot" cx="20" cy="20" r="4"/></svg>
+        <text x="46" y="31" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-1.4" stroke-opacity=".35" stroke-width=".6" paint-order="stroke">Ion</text>
+      </svg></a>
+      <ul class="nav gb-tabnav d-none lg:d-flex">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <button class="btn-icon gb-btn-dark lg:d-none" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <dialog class="drawer drawer-end" id="navDrawer" aria-labelledby="navDrawerLabel">
+        <div class="drawer-header">
+          <h2 class="drawer-title h5" id="navDrawerLabel">Menu</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+        </div>
+        <div class="drawer-body">
+          <ul class="nav flex-column gb-mainnav" data-gb-close>
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="archive.html">Archive</a></li>
+        <li class="nav-item"><a class="nav-link" href="search.html">Search</a></li>
+        <li class="nav-item"><a class="nav-link" href="components.html" aria-current="page">Components</a></li>
+        <li class="nav-item"><a class="nav-link" href="brand.html">Brand</a></li>
+        <li class="nav-item"><a class="nav-link" href="docs.html">Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+          </ul>
+        </div>
+      </dialog>
+    </nav>
+    <div class="gb-subnav d-none md:d-block">
+      <ul class="container nav justify-content-end gap-6 py-4">
+        <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="archive.html">Archive</a></li>
+        <li class="nav-item"><a class="nav-link" href="search.html">Search</a></li>
+        <li class="nav-item"><a class="nav-link" href="components.html" aria-current="page">Components</a></li>
+        <li class="nav-item"><a class="nav-link" href="brand.html">Brand</a></li>
+        <li class="nav-item"><a class="nav-link" href="docs.html">Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="gb-utility">
+      <button type="button" class="gb-utility-link" data-bs-toggle="dialog" data-bs-target="#loginDialog">Log in</button>
+    </div>
+  </div>
+
+  <main class="container py-8" id="main">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb gb-crumbs px-3"><li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">Components</span></li></ol></nav>
+    <div class="row g-6">
+      <div class="col-12 lg:col-9">
+        <section class="gb-panel mb-6">
+          <h1>Ion <b>components</b></h1>
+          <p class="lead mb-0">Every piece Ion is built from, working, with the code to copy. First Ion’s own blocks, then every Bootstrap 6 element in Ion’s style. How to put them together is in the <a href="docs.html">Developer guide</a>.</p>
+        </section>
+        <h2 class="gb-comp-part px-3" id="ion">Ion <b>blocks</b></h2>
+        <section class="gb-comp" id="type">
+          <h2>Type and text</h2>
+          <p class="gb-small">Headings, text styles, lists, quotes and code, in fonts every device already has.</p>
+          <div class="gb-example">
+<section class="gb-panel"><p>Helvetica, falling back to Arial: the same system stack as the original, so pages load with no web fonts.</p>
+          <h2>Heading two <b>with weight</b></h2><h3>Heading three</h3><h4>Heading four</h4><h5>Heading five</h5><h6>Heading six</h6>
+          <p>Body text is 14&nbsp;px with a relaxed line height. It has <a href="blog.html">links</a>, <b>bold</b>, <i>italic</i>, <mark>highlighted</mark>, <small>small</small>, <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> and <code>inline code</code>.</p>
+          <div class="row g-5">
+            <div class="col-12 sm:col-6"><ul><li>Unordered list</li><li>Second item<ul><li>Nested item</li></ul></li><li>Third item</li></ul></div>
+            <div class="col-12 sm:col-6"><ol><li>Ordered list</li><li>Second item</li><li>Third item</li></ol></div>
+          </div>
+          <blockquote class="gb-quote-block"><p>Good design is as little design as possible.</p><footer>A designer's maxim</footer></blockquote>
+          <pre class="p-4 rounded bg-2"><code>&lt;html data-gb-direction="t"&gt;</code></pre>
+</section>
+          </div>
+          <pre class="gb-code"><code>&lt;h2&gt;Heading two &lt;b&gt;with weight&lt;/b&gt;&lt;/h2&gt;
+&lt;p&gt;Text with &lt;a href=&quot;#&quot;&gt;links&lt;/a&gt;, &lt;b&gt;bold&lt;/b&gt;, &lt;mark&gt;highlight&lt;/mark&gt; and &lt;code&gt;code&lt;/code&gt;.&lt;/p&gt;
+&lt;blockquote class=&quot;gb-quote-block&quot;&gt;&lt;p&gt;A quote.&lt;/p&gt;&lt;footer&gt;Who said it&lt;/footer&gt;&lt;/blockquote&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Headings rise in when a page opens, by themselves. Add <code>gb-rise</code> to anything else that should.</p>
+            <div class="gb-motion-demo">
+<h3 class="gb-rise">Welcome, neighbours</h3>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;h3 class=&quot;gb-rise&quot;&gt;Welcome, neighbours&lt;/h3&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="notes">
+          <h2>Notes</h2>
+          <p class="gb-small">A short message inside the page: information, a tip, success, a warning or an error.</p>
+          <div class="gb-example">
+<section class="gb-panel"><div class="gb-note gb-note-info"><p><b>Info.</b> Something worth knowing, without urgency.</p></div>
+          <div class="gb-note gb-note-tip"><p><b>Tip.</b> A shortcut or a good habit.</p></div>
+          <div class="gb-note gb-note-success"><p><b>Done.</b> The action worked.</p></div>
+          <div class="gb-note gb-note-warning"><p><b>Careful.</b> Check this before you go on.</p></div>
+          <div class="gb-note gb-note-error"><p><b>Error.</b> Something went wrong; here is how to fix it.</p></div>
+</section>
+          </div>
+          <pre class="gb-code"><code>&lt;div class=&quot;gb-note gb-note-tip&quot;&gt;&lt;p&gt;&lt;b&gt;Tip.&lt;/b&gt; A shortcut or a good habit.&lt;/p&gt;&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Pop a note in when it answers an action.</p>
+            <div class="gb-motion-demo">
+<div class="gb-note gb-note-success animation-pop"><p><b>Done.</b> Your post is live.</p></div>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;div class=&quot;gb-note gb-note-success animation-pop&quot;&gt;&lt;p&gt;&lt;b&gt;Done.&lt;/b&gt; Your post is live.&lt;/p&gt;&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="boxes">
+          <h2>Block styles</h2>
+          <p class="gb-small">Ten looks for a block. Add the class next to .gb-panel.</p>
+          <div class="gb-example">
+    <div class="row g-6 mb-0">
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-box1 h-100"><h3 class="gb-block-title">Inset <b>grey</b></h3><p class="mb-0"><code>.gb-box1</code> — Sunken grey block with a two-tone border.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-box2 h-100"><h3 class="gb-block-title">Light <b>box2</b></h3><p class="mb-0"><code>.gb-box2</code> — Pale raised block with a fine border.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-box3 h-100"><h3 class="gb-block-title">White <b>box3</b></h3><p class="mb-0"><code>.gb-box3</code> — The default: white with a soft shadow.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-box4 h-100"><h3 class="gb-block-title">Dark <b>box4</b></h3><p class="mb-0"><code>.gb-box4</code> — For logins and calls to action.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-box5 h-100"><h3 class="gb-block-title">Grey <b>gradient</b></h3><p class="mb-0"><code>.gb-box5</code> — Mid-grey with a top-down fade.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-box6 h-100"><h3 class="gb-block-title">Outline <b>box6</b></h3><p class="mb-0"><code>.gb-box6</code> — No fill, only the inset border.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-box7 h-100"><h3 class="gb-block-title">Top <b>fade</b></h3><p class="mb-0"><code>.gb-box7</code> — White fading to grey towards the bottom.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-box8 h-100"><h3 class="gb-block-title">Bottom <b>fade</b></h3><p class="mb-0"><code>.gb-box8</code> — Grey fading to white towards the bottom.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-box9 h-100"><h3 class="gb-block-title">Deep <b>inset</b></h3><p class="mb-0"><code>.gb-box9</code> — Darker sunken grey.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-box10 h-100"><h3 class="gb-block-title">Accent <b>box10</b></h3><p class="mb-0"><code>.gb-box10</code> — The accent colour of the current preset.</p></section></div>
+    </div>
+
+
+          </div>
+          <pre class="gb-code"><code>&lt;section class=&quot;gb-panel gb-box4&quot;&gt;
+  &lt;h2 class=&quot;gb-block-title&quot;&gt;Dark &lt;b&gt;block&lt;/b&gt;&lt;/h2&gt;
+  &lt;p&gt;Text.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> A block that links somewhere lifts under the pointer.</p>
+            <div class="gb-motion-demo">
+<a class="gb-panel gb-box2 hover-lift d-block" href="events.html">See all events</a>
+            </div>
+            <pre class="gb-code"><code>&lt;a class=&quot;gb-panel gb-box2 hover-lift d-block&quot; href=&quot;events.html&quot;&gt;See all events&lt;/a&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="titles">
+          <h2>Title styles</h2>
+          <p class="gb-small">A tab or a line under a block’s title; mixes with any block style.</p>
+          <div class="gb-example">
+    <div class="row g-6 mb-0">
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-title1 h-100"><h3 class="gb-block-title">Title <b>1</b></h3><p class="mb-0"><code>.gb-title1</code> — Accent tab, bottom right.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-title2 h-100"><h3 class="gb-block-title">Title <b>2</b></h3><p class="mb-0"><code>.gb-title2</code> — Accent tab, bottom left.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-title3 h-100"><h3 class="gb-block-title">Title <b>3</b></h3><p class="mb-0"><code>.gb-title3</code> — Dark tab, bottom right.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-title4 h-100"><h3 class="gb-block-title">Title <b>4</b></h3><p class="mb-0"><code>.gb-title4</code> — Dark tab, bottom left.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-title5 h-100"><h3 class="gb-block-title">Title <b>5</b></h3><p class="mb-0"><code>.gb-title5</code> — Title over a divider line.</p></section></div>
+      <div class="col-12 sm:col-6 lg:col-4"><section class="gb-panel gb-box4 gb-title5 h-100"><h3 class="gb-block-title">Combined <b>styles</b></h3><p class="mb-0"><code>.gb-box4 .gb-title5</code> — box and title styles mix freely.</p></section></div>
+    </div>
+
+
+          </div>
+          <pre class="gb-code"><code>&lt;section class=&quot;gb-panel gb-box4 gb-title5&quot;&gt;…&lt;/section&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Blocks rise in as they scroll into view, by themselves. To lift one in on demand, add <code>gb-rise</code>.</p>
+            <div class="gb-motion-demo">
+<section class="gb-panel gb-title5 gb-rise"><h3 class="gb-block-title">Rises <b>in</b></h3></section>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;section class=&quot;gb-panel gb-title5 gb-rise&quot;&gt;&lt;h3 class=&quot;gb-block-title&quot;&gt;Rises &lt;b&gt;in&lt;/b&gt;&lt;/h3&gt;&lt;/section&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="noticeboxes">
+          <h2>Notice boxes</h2>
+          <p class="gb-small">Bolder notices with an icon, for the top of a page.</p>
+          <div class="gb-example">
+    <section class="gb-panel mb-0">
+      <div class="row g-4">
+        <div class="col-12 md:col-6"><div class="gb-noticebox1 mb-0"><p><b>Alert.</b> Something went wrong; here is how to fix it. <code>.gb-noticebox1</code></p></div></div>
+        <div class="col-12 md:col-6"><div class="gb-noticebox2 mb-0"><p><b>Approved.</b> The action worked. <code>.gb-noticebox2</code></p></div></div>
+        <div class="col-12 md:col-6"><div class="gb-noticebox3 mb-0"><p><b>Attention.</b> Check this before you go on. <code>.gb-noticebox3</code></p></div></div>
+        <div class="col-12 md:col-6"><div class="gb-noticebox4 mb-0"><p><b>Notice.</b> Something worth knowing, without urgency. <code>.gb-noticebox4</code></p></div></div>
+      </div>
+    </section>
+
+
+          </div>
+          <pre class="gb-code"><code>&lt;div class=&quot;gb-noticebox2&quot;&gt;&lt;p&gt;&lt;b&gt;Approved.&lt;/b&gt; The action worked.&lt;/p&gt;&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Shake an error notice once, so it is seen.</p>
+            <div class="gb-motion-demo">
+<div class="gb-noticebox1 animation-shake"><p><b>Alert.</b> The file could not be saved.</p></div>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;div class=&quot;gb-noticebox1 animation-shake&quot;&gt;&lt;p&gt;&lt;b&gt;Alert.&lt;/b&gt; The file could not be saved.&lt;/p&gt;&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="modifiers">
+          <h2>Block modifiers</h2>
+          <p class="gb-small">Edge-to-edge pictures, headline text, hover and title case.</p>
+          <div class="gb-example">
+    <div class="row g-6 mb-0">
+      <div class="col-12 md:col-6 lg:col-4"><section class="gb-panel gb-flush h-100"><img class="d-block w-100 h-auto" src="assets/images/photos/ion-market.jpg" alt="" width="800" height="400"><p class="p-5 mb-0"><code>.gb-flush</code> — no padding, so pictures reach the edges.</p></section></div>
+      <div class="col-12 md:col-6 lg:col-4"><section class="gb-panel gb-box2 gb-promo h-100"><h3 class="gb-block-title">Promo <b>text</b></h3><p class="mb-0"><code>.gb-promo</code> — larger title and text for a headline block.</p></section></div>
+      <div class="col-12 md:col-6 lg:col-4"><section class="gb-panel gb-box1 gb-hover gb-uppercase h-100"><h3 class="gb-block-title">Hover and <b>case</b></h3><p class="mb-0"><code>.gb-hover</code> swaps to the partner colour on hover; <code>.gb-uppercase</code> / <code>.gb-lowercase</code> set the title case.</p></section></div>
+    </div>
+
+
+          </div>
+          <pre class="gb-code"><code>&lt;section class=&quot;gb-panel gb-flush&quot;&gt;…&lt;/section&gt;
+&lt;section class=&quot;gb-panel gb-promo&quot;&gt;…&lt;/section&gt;
+&lt;section class=&quot;gb-panel gb-hover gb-uppercase&quot;&gt;…&lt;/section&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Zoom a picture gently inside its frame under the pointer.</p>
+            <div class="gb-motion-demo">
+<a class="gb-zoom" href="events.html"><img class="d-block w-100 h-auto" src="assets/images/photos/ion-market.jpg" alt="Winter market" width="960" height="480"></a>
+            </div>
+            <pre class="gb-code"><code>&lt;a class=&quot;gb-zoom&quot; href=&quot;events.html&quot;&gt;&lt;img class=&quot;d-block w-100 h-auto&quot; src=&quot;assets/images/photos/ion-market.jpg&quot; alt=&quot;Winter market&quot; width=&quot;960&quot; height=&quot;480&quot;&gt;&lt;/a&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="block-tabs">
+          <h2>Tabs in a block</h2>
+          <p class="gb-small">Bootstrap’s tabs, styled to sit in a block.</p>
+          <div class="gb-example">
+        <section class="gb-panel p-0 gb-tabs">
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="none"><button class="nav-link active" id="t1" data-bs-toggle="tab" data-bs-target="#p1" type="button" role="tab" aria-controls="p1" aria-selected="true">Overview</button></li>
+            <li class="nav-item" role="none"><button class="nav-link" id="t2" data-bs-toggle="tab" data-bs-target="#p2" type="button" role="tab" aria-controls="p2" aria-selected="false">Features</button></li>
+            <li class="nav-item" role="none"><button class="nav-link" id="t3" data-bs-toggle="tab" data-bs-target="#p3" type="button" role="tab" aria-controls="p3" aria-selected="false">Support</button></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="p1" role="tabpanel" aria-labelledby="t1" tabindex="0"><p class="mb-0">Tabs keep related content in one block. They use Bootstrap 6's tab plugin, with arrow-key support.</p></div>
+            <div class="tab-pane fade" id="p2" role="tabpanel" aria-labelledby="t2" tabindex="0"><p class="mb-0">Six block styles, five notices, a light and dark mode and an automatic mode that follows the device.</p></div>
+            <div class="tab-pane fade" id="p3" role="tabpanel" aria-labelledby="t3" tabindex="0"><p class="mb-0">Questions? Ask on the <a href="community.html#discussions">discussion board</a>.</p></div>
+          </div>
+        </section>
+          </div>
+          <pre class="gb-code"><code>&lt;section class=&quot;gb-panel p-0 gb-tabs&quot;&gt;
+  &lt;ul class=&quot;nav nav-tabs&quot; role=&quot;tablist&quot;&gt;…&lt;/ul&gt;
+  &lt;div class=&quot;tab-content&quot;&gt;…&lt;/div&gt;
+&lt;/section&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Panes change at once; add <code>gb-rise</code> to a pane’s content to lift it in each time its tab opens.</p>
+            <div class="gb-motion-demo">
+<p class="gb-rise mb-0">The pane’s content rises in.</p>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;p class=&quot;gb-rise mb-0&quot;&gt;The pane’s content rises in.&lt;/p&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="presets">
+          <h2>Colour presets and modes</h2>
+          <p class="gb-small">Ten colour sets for the whole site, each AA-checked in light and dark mode.</p>
+          <div class="gb-example">
+<section class="gb-panel"><p>Ten presets change the header, menu tab, accent and link colours together; the chips show header, menu tab, accent and link. Your choice applies to every page. On a site, set it once with <code>&lt;html data-gb-preset="2"&gt;</code>.</p>
+          <div class="gb-presets mb-5" role="group" aria-label="Colour presets">
+            <button type="button" class="gb-preset" data-gb-preset-pick="1" aria-pressed="false"><span class="gb-preset-chips" data-gb-preset="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>1 · Orange</button>
+            <button type="button" class="gb-preset" data-gb-preset-pick="2" aria-pressed="false"><span class="gb-preset-chips" data-gb-preset="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>2 · Blue</button>
+            <button type="button" class="gb-preset" data-gb-preset-pick="3" aria-pressed="false"><span class="gb-preset-chips" data-gb-preset="3" aria-hidden="true"><i></i><i></i><i></i><i></i></span>3 · Brown</button>
+            <button type="button" class="gb-preset" data-gb-preset-pick="4" aria-pressed="false"><span class="gb-preset-chips" data-gb-preset="4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>4 · Graphite (light header)</button>
+            <button type="button" class="gb-preset" data-gb-preset-pick="5" aria-pressed="false"><span class="gb-preset-chips" data-gb-preset="5" aria-hidden="true"><i></i><i></i><i></i><i></i></span>5 · Rust</button>
+            <button type="button" class="gb-preset" data-gb-preset-pick="6" aria-pressed="false"><span class="gb-preset-chips" data-gb-preset="6" aria-hidden="true"><i></i><i></i><i></i><i></i></span>6 · Green</button>
+            <button type="button" class="gb-preset" data-gb-preset-pick="7" aria-pressed="false"><span class="gb-preset-chips" data-gb-preset="7" aria-hidden="true"><i></i><i></i><i></i><i></i></span>7 · Sky (light header)</button>
+            <button type="button" class="gb-preset" data-gb-preset-pick="8" aria-pressed="false"><span class="gb-preset-chips" data-gb-preset="8" aria-hidden="true"><i></i><i></i><i></i><i></i></span>8 · Purple</button>
+            <button type="button" class="gb-preset" data-gb-preset-pick="9" aria-pressed="false"><span class="gb-preset-chips" data-gb-preset="9" aria-hidden="true"><i></i><i></i><i></i><i></i></span>9 · Red</button>
+            <button type="button" class="gb-preset" data-gb-preset-pick="10" aria-pressed="false"><span class="gb-preset-chips" data-gb-preset="10" aria-hidden="true"><i></i><i></i><i></i><i></i></span>10 · Yellow</button>
+          </div>
+          <p>Light, dark and Auto are in the bar at the top of every page. For a custom colour (made into a full preset, adjusted for AA contrast), fonts and corners, use the customizer and export the result as <code>custom.css</code>.</p>
+          <button type="button" class="btn gb-btn-dark" onclick="document.querySelector('.gb-cz-toggle')?.click()">Open the customizer</button>
+</section>
+          </div>
+          <pre class="gb-code"><code>&lt;html lang=&quot;en&quot; data-gb-preset=&quot;2&quot;&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Colours fade over to a new preset by themselves. Pop the chip that was chosen.</p>
+            <div class="gb-motion-demo">
+<span class="gb-preset-chips animation-pop" data-gb-preset="6" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;span class=&quot;gb-preset-chips animation-pop&quot; data-gb-preset=&quot;6&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="states">
+          <h2>Feedback states</h2>
+          <p class="gb-small">Errors, loading and inline editing, as people meet them. Saving here is simulated; step 11 of the <a href="docs.html#connect">Developer guide</a> shows how to connect it.</p>
+          <div class="gb-example">
+    <div class="row g-6">
+      <div class="col-12 lg:col-6">
+        <section class="gb-panel h-100">
+          <h2 class="gb-block-title">Errors and the <b>error summary</b></h2>
+          <p class="gb-small">Submit empty: every problem is listed at the top, each linking to its field, and each field shows its own small red message.</p>
+          <form data-bs-validate data-gb-summary novalidate action="components.html">
+            <div class="form-field"><div class="form-floating"><label for="sName">Full name *</label><input type="text" placeholder=" " class="form-control" id="sName" autocomplete="name" required aria-describedby="sNameErr"></div><div class="invalid-feedback" id="sNameErr">Enter your full name.</div></div>
+            <div class="form-field"><div class="form-floating"><label for="sMail">Email *</label><input placeholder=" " class="form-control" id="sMail" type="email" autocomplete="email" required aria-describedby="sMailErr"></div><div class="invalid-feedback" id="sMailErr">Enter a valid email address, like name@example.com.</div></div>
+            <button class="btn gb-btn-dark" type="submit">Send</button>
+          </form>
+        </section>
+      </div>
+      <div class="col-12 lg:col-6">
+        <section class="gb-panel h-100">
+          <h2 class="gb-block-title">Prefix and suffix <b>fields</b></h2>
+          <p class="gb-small">The fixed part, which nobody should have to type, sits inside the field, next to what you type, and is not saved with the value: https://, @, a domain, a unit, or the currency (set once with <code>&lt;html data-gb-currency="EUR"&gt;</code>). A country code is the exception: it is already typed into the phone field and can’t be removed, so the saved number is complete (<code>data-gb-prefix="+49 "</code>).</p>
+          <form data-bs-validate novalidate action="components.html">
+            <div class="form-field"><div class="form-floating"><label for="sMob">Mobile number</label><input placeholder=" " class="form-control" id="sMob" type="tel" autocomplete="tel" value="+49 " data-gb-prefix="+49 " pattern="\+49 (1[5-7][0-9]{8,9})?" maxlength="15" aria-describedby="sMobErr"></div><div class="invalid-feedback" id="sMobErr">Enter a mobile number of 10 or 11 digits starting with 15, 16 or 17, like 151 2345 6789.</div></div>
+            <div class="form-field"><div class="form-floating"><label for="sTel">Telephone (area code and number)</label><input placeholder=" " class="form-control" id="sTel" type="tel" autocomplete="tel" value="+49 " data-gb-prefix="+49 " pattern="\+49 ([1-9][0-9 ]{5,13})?" maxlength="18" aria-describedby="sTelErr"></div><div class="invalid-feedback" id="sTelErr">Enter the area code and number, like 30 1234 5678 (the area code without its 0).</div></div>
+            <div class="form-field"><div class="form-floating gb-affix"><label for="sAmt">Amount</label><input type="text" placeholder=" " class="form-control" id="sAmt" data-gb-money aria-describedby="sAmtPre sAmtErr"><span class="gb-affix-text" id="sAmtPre">€</span></div><div class="invalid-feedback" id="sAmtErr">Enter an amount in numbers, like 1.250,50.</div></div>
+            <div class="form-field"><div class="form-floating gb-affix"><label for="sPrice">Price in US dollars</label><input type="text" placeholder=" " class="form-control" id="sPrice" data-gb-money="USD" data-gb-locale="en-US" aria-describedby="sPricePre sPriceNote"><span class="gb-affix-text" id="sPricePre">$</span></div><div class="form-text" id="sPriceNote">Set on the field itself: US format, the symbol before the amount.</div></div>
+            <div class="form-field"><div class="form-floating gb-affix"><label for="sWeb">Website</label><input type="text" placeholder=" " class="form-control" id="sWeb" inputmode="url" autocomplete="url" spellcheck="false" pattern="[A-Za-z0-9.\-]+\.[A-Za-z]{2,}(/\S*)?" aria-describedby="sWebPre sWebErr"><span class="gb-affix-text" id="sWebPre">https://</span></div><div class="invalid-feedback" id="sWebErr">Enter an address like example.com, without https://.</div></div>
+            <div class="form-field"><div class="form-floating gb-affix"><label for="sHandle">Instagram handle</label><input type="text" placeholder=" " class="form-control" id="sHandle" autocomplete="off" spellcheck="false" pattern="[A-Za-z0-9._]{1,30}" aria-describedby="sHandlePre sHandleErr"><span class="gb-affix-text" id="sHandlePre">@</span></div><div class="invalid-feedback" id="sHandleErr">Use up to 30 letters, numbers, dots or underscores, without the @.</div></div>
+            <div class="form-field"><div class="form-floating gb-affix gb-affix-end"><label for="sWork">Work email name</label><input type="text" placeholder=" " class="form-control" id="sWork" autocomplete="off" spellcheck="false" pattern="[A-Za-z0-9._\-]+" aria-describedby="sWorkPost sWorkErr"><span class="gb-affix-text" id="sWorkPost">@example.com</span></div><div class="invalid-feedback" id="sWorkErr">Enter only the part before the @.</div></div>
+            <div class="form-field"><div class="form-floating gb-affix gb-affix-end"><label for="sWeight">Parcel weight</label><input placeholder=" " class="form-control" id="sWeight" type="number" inputmode="decimal" min="0.1" max="30" step="0.1" aria-describedby="sWeightPost sWeightErr"><span class="gb-affix-text" id="sWeightPost">kg</span></div><div class="invalid-feedback" id="sWeightErr">Enter a weight from 0.1 to 30 kg.</div></div>
+            <div class="form-field"><div class="form-floating gb-affix"><label for="sFind">Search members</label><input placeholder=" " class="form-control" id="sFind" type="search"><span class="gb-affix-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span></div></div>
+            <button class="btn gb-btn-dark" type="submit">Check</button>
+          </form>
+        </section>
+      </div>
+      <div class="col-12 lg:col-6">
+        <section class="gb-panel h-100">
+          <h2 class="gb-block-title">Loading <b>icons</b></h2>
+          <p class="gb-small">A field shows a spinner while it is checked (try <code>admin</code>, then any other name); a button shows one while it works.</p>
+          <form data-bs-validate novalidate action="components.html" id="sBusyForm">
+            <div class="form-field"><div class="form-floating"><label for="sUser">Username</label><input type="text" placeholder=" " class="form-control" id="sUser" pattern="[A-Za-z0-9]{3,20}" data-gb-check="username" aria-describedby="sUserErr sUserOk"></div><div class="invalid-feedback" id="sUserErr">Use 3–20 letters or numbers.</div><div class="valid-feedback" id="sUserOk">✓ This username is free.</div></div>
+            <div class="d-flex flex-wrap gap-3"><button class="btn gb-btn-dark" type="submit" data-demo="ok">Save</button><button class="btn gb-btn-light" type="button" data-demo="fail">Save with a failed connection</button></div>
+          </form>
+        </section>
+      </div>
+      <div class="col-12 lg:col-6">
+        <section class="gb-panel h-100">
+          <h2 class="gb-block-title">Inline <b>editing</b></h2>
+          <p class="gb-small">Edit one detail with the pencil. The first save fails, to show the error and <b>Try again</b>. The <a href="profile.html">profile page</a> uses this for every detail.</p>
+          <div class="gb-inline" data-gb-inline="nickname" data-gb-demo-fail>
+            <div class="gb-inline-view"><span class="gb-inline-label">Nickname</span><span class="gb-inline-value">Ash</span><button type="button" class="gb-inline-edit" aria-label="Edit nickname" aria-controls="sNickForm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg></button><span class="gb-inline-status" role="status"></span></div>
+            <form class="gb-inline-form" id="sNickForm" data-bs-validate novalidate hidden>
+              <div class="form-field"><div class="form-floating"><label for="sNick">Nickname</label><input type="text" placeholder=" " class="form-control" id="sNick" value="Ash" required aria-describedby="sNickErr"></div><div class="invalid-feedback" id="sNickErr">Enter a nickname.</div></div>
+              <div class="gb-inline-actions d-flex gap-3"><button class="btn gb-btn-dark" type="submit">Save</button><button class="btn gb-btn-light" type="button" data-gb-inline-cancel>Cancel</button></div>
+            </form>
+          </div>
+        </section>
+      </div>
+      <div class="col-12">
+        <section class="gb-panel">
+          <h2 class="gb-block-title">Loading <b>screen</b></h2>
+          <p class="gb-small">While content loads, grey shapes in its layout stand in for it, so the page does not jump. They pulse gently, and stay still for people who turn off motion.</p>
+          <button class="btn gb-btn-dark mb-5" type="button" id="sReload">Reload members</button>
+          <div id="sMembers" aria-live="polite">
+            <ul class="list-unstyled gb-tiles gb-tiles-named mb-0" id="sReal">
+              <li class="text-center"><img class="gb-tile" src="assets/images/members/member-01.jpg" alt="" width="64" height="64"><span class="gb-small d-block mt-2">Asha N.</span></li>
+              <li class="text-center"><img class="gb-tile" src="assets/images/members/member-02.jpg" alt="" width="64" height="64"><span class="gb-small d-block mt-2">Ben O.</span></li>
+              <li class="text-center"><img class="gb-tile" src="assets/images/members/member-03.jpg" alt="" width="64" height="64"><span class="gb-small d-block mt-2">Clara M.</span></li>
+              <li class="text-center"><img class="gb-tile" src="assets/images/members/member-04.jpg" alt="" width="64" height="64"><span class="gb-small d-block mt-2">David A.</span></li>
+              <li class="text-center"><img class="gb-tile" src="assets/images/members/member-05.jpg" alt="" width="64" height="64"><span class="gb-small d-block mt-2">Ella R.</span></li>
+              <li class="text-center"><img class="gb-tile" src="assets/images/members/member-06.jpg" alt="" width="64" height="64"><span class="gb-small d-block mt-2">Femi T.</span></li>
+            </ul>
+            <ul class="list-unstyled gb-tiles gb-tiles-named mb-0 placeholder-wave" id="sSkel" hidden aria-hidden="true">
+              <li class="text-center"><span class="placeholder d-block gb-square"></span><span class="placeholder placeholder-sm d-block mt-2 mx-auto w-75"></span></li>
+              <li class="text-center"><span class="placeholder d-block gb-square"></span><span class="placeholder placeholder-sm d-block mt-2 mx-auto w-75"></span></li>
+              <li class="text-center"><span class="placeholder d-block gb-square"></span><span class="placeholder placeholder-sm d-block mt-2 mx-auto w-75"></span></li>
+              <li class="text-center"><span class="placeholder d-block gb-square"></span><span class="placeholder placeholder-sm d-block mt-2 mx-auto w-75"></span></li>
+              <li class="text-center"><span class="placeholder d-block gb-square"></span><span class="placeholder placeholder-sm d-block mt-2 mx-auto w-75"></span></li>
+              <li class="text-center"><span class="placeholder d-block gb-square"></span><span class="placeholder placeholder-sm d-block mt-2 mx-auto w-75"></span></li>
+            </ul>
+            <p class="visually-hidden" id="sLoadMsg"></p>
+          </div>
+        </section>
+      </div>
+      <div class="col-12">
+        <section class="gb-panel gb-box2">
+          <h2 class="gb-block-title">Page <b>errors</b></h2>
+          <p class="mb-0">A missing page gets a clear <a href="404.html">"page not found"</a> with a search and a way back.</p>
+        </section>
+      </div>
+    </div>
+
+          </div>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Busy buttons spin, skeletons wave and invalid fields shake, all by themselves (above). After a server error, shake the field by hand.</p>
+            <div class="gb-motion-demo">
+<input type="text" class="form-control is-invalid animation-shake" value="Atlantis" aria-label="City">
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;input type=&quot;text&quot; class=&quot;form-control is-invalid animation-shake&quot; value=&quot;Atlantis&quot; aria-label=&quot;City&quot;&gt;</code></pre>
+          </div>
+        </section>
+        <h2 class="gb-comp-part px-3" id="bootstrap">Bootstrap 6 <b>elements</b></h2>
+        <p class="px-3 gb-small">Bootstrap 6 sets colour with a separate class: <code>btn-solid theme-primary</code>, <code>alert theme-warning</code>. The theme classes are primary, accent, success, danger, warning, info, secondary and inverse.</p>
+        <section class="gb-comp" id="accordion">
+          <h2>Accordion</h2>
+          <p class="gb-small">Several answers on one page; one opens at a time.</p>
+          <div class="gb-example">
+<div class="accordion">
+  <details class="accordion-item" name="exAcc" open>
+    <summary class="accordion-header">When does the market open?<svg class="accordion-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+    <div class="accordion-body">Sundays from 10:00 to 16:00.</div>
+  </details>
+  <details class="accordion-item" name="exAcc">
+    <summary class="accordion-header">Can I bring my dog?<svg class="accordion-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+    <div class="accordion-body">Yes, on a lead.</div>
+  </details>
+</div>
+          </div>
+          <pre class="gb-code"><code>&lt;div class=&quot;accordion&quot;&gt;
+  &lt;details class=&quot;accordion-item&quot; name=&quot;exAcc&quot; open&gt;
+    &lt;summary class=&quot;accordion-header&quot;&gt;When does the market open?&lt;svg class=&quot;accordion-icon&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m4 6 4 4 4-4&quot;/&gt;&lt;/svg&gt;&lt;/summary&gt;
+    &lt;div class=&quot;accordion-body&quot;&gt;Sundays from 10:00 to 16:00.&lt;/div&gt;
+  &lt;/details&gt;
+  &lt;details class=&quot;accordion-item&quot; name=&quot;exAcc&quot;&gt;
+    &lt;summary class=&quot;accordion-header&quot;&gt;Can I bring my dog?&lt;svg class=&quot;accordion-icon&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m4 6 4 4 4-4&quot;/&gt;&lt;/svg&gt;&lt;/summary&gt;
+    &lt;div class=&quot;accordion-body&quot;&gt;Yes, on a lead.&lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Panels grow open by themselves. Bring the questions in one after another with <code>gb-stagger</code>.</p>
+            <div class="gb-motion-demo">
+<div class="accordion gb-stagger">
+  <details class="accordion-item"><summary class="accordion-header">Opening times</summary><div class="accordion-body">10:00–16:00</div></details>
+  <details class="accordion-item"><summary class="accordion-header">Parking</summary><div class="accordion-body">At the school.</div></details>
+</div>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;div class=&quot;accordion gb-stagger&quot;&gt;
+  &lt;details class=&quot;accordion-item&quot;&gt;&lt;summary class=&quot;accordion-header&quot;&gt;Opening times&lt;/summary&gt;&lt;div class=&quot;accordion-body&quot;&gt;10:00–16:00&lt;/div&gt;&lt;/details&gt;
+  &lt;details class=&quot;accordion-item&quot;&gt;&lt;summary class=&quot;accordion-header&quot;&gt;Parking&lt;/summary&gt;&lt;div class=&quot;accordion-body&quot;&gt;At the school.&lt;/div&gt;&lt;/details&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="alerts">
+          <h2>Alerts</h2>
+          <p class="gb-small">A message about the page or the last action.</p>
+          <div class="gb-example">
+<div class="alert theme-success" role="alert">
+  <p>Your event was published.</p>
+  <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+<div class="alert theme-warning" role="alert"><p>Your membership ends in 7 days.</p></div>
+          </div>
+          <pre class="gb-code"><code>&lt;div class=&quot;alert theme-success&quot; role=&quot;alert&quot;&gt;
+  &lt;p&gt;Your event was published.&lt;/p&gt;
+  &lt;button type=&quot;button&quot; class=&quot;btn-close ms-auto&quot; data-bs-dismiss=&quot;alert&quot; aria-label=&quot;Close&quot;&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;alert theme-warning&quot; role=&quot;alert&quot;&gt;&lt;p&gt;Your membership ends in 7 days.&lt;/p&gt;&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Pop good news in; shake an error.</p>
+            <div class="gb-motion-demo">
+<div class="alert theme-success animation-pop" role="status"><p>Saved.</p></div>
+<div class="alert theme-danger animation-shake" role="alert"><p>Could not save. Try again.</p></div>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;div class=&quot;alert theme-success animation-pop&quot; role=&quot;status&quot;&gt;&lt;p&gt;Saved.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;alert theme-danger animation-shake&quot; role=&quot;alert&quot;&gt;&lt;p&gt;Could not save. Try again.&lt;/p&gt;&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="avatars">
+          <h2>Avatars</h2>
+          <p class="gb-small">A person, as a photo or initials; stacks show a group.</p>
+          <div class="gb-example">
+<span class="avatar avatar-lg"><img class="avatar-img" src="assets/images/members/member-01.jpg" alt="Asha N."></span>
+<span class="avatar avatar-lg theme-primary">BK</span>
+<span class="avatar avatar-lg avatar-subtle theme-success">CR
+  <span class="avatar-status status-online" role="img" aria-label="Online"></span></span>
+<div class="avatar-stack">
+  <span class="avatar"><img class="avatar-img" src="assets/images/members/member-02.jpg" alt="Ben K."></span>
+  <span class="avatar"><img class="avatar-img" src="assets/images/members/member-03.jpg" alt="Chloé R."></span>
+  <span class="avatar"><img class="avatar-img" src="assets/images/members/member-04.jpg" alt="Dev P."></span>
+</div>
+          </div>
+          <pre class="gb-code"><code>&lt;span class=&quot;avatar avatar-lg&quot;&gt;&lt;img class=&quot;avatar-img&quot; src=&quot;assets/images/members/member-01.jpg&quot; alt=&quot;Asha N.&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;avatar avatar-lg theme-primary&quot;&gt;BK&lt;/span&gt;
+&lt;span class=&quot;avatar avatar-lg avatar-subtle theme-success&quot;&gt;CR
+  &lt;span class=&quot;avatar-status status-online&quot; role=&quot;img&quot; aria-label=&quot;Online&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+&lt;div class=&quot;avatar-stack&quot;&gt;
+  &lt;span class=&quot;avatar&quot;&gt;&lt;img class=&quot;avatar-img&quot; src=&quot;assets/images/members/member-02.jpg&quot; alt=&quot;Ben K.&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;avatar&quot;&gt;&lt;img class=&quot;avatar-img&quot; src=&quot;assets/images/members/member-03.jpg&quot; alt=&quot;Chloé R.&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;avatar&quot;&gt;&lt;img class=&quot;avatar-img&quot; src=&quot;assets/images/members/member-04.jpg&quot; alt=&quot;Dev P.&quot;&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> A ring pulses round a live status; the avatar lifts under the pointer.</p>
+            <div class="gb-motion-demo">
+<span class="avatar avatar-lg hover-lift"><img class="avatar-img" src="assets/images/members/member-06.jpg" alt="Femi T.">
+  <span class="avatar-status status-online gb-pulse" role="img" aria-label="Online"></span></span>
+            </div>
+            <pre class="gb-code"><code>&lt;span class=&quot;avatar avatar-lg hover-lift&quot;&gt;&lt;img class=&quot;avatar-img&quot; src=&quot;assets/images/members/member-06.jpg&quot; alt=&quot;Femi T.&quot;&gt;
+  &lt;span class=&quot;avatar-status status-online gb-pulse&quot; role=&quot;img&quot; aria-label=&quot;Online&quot;&gt;&lt;/span&gt;&lt;/span&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="badges">
+          <h2>Badges</h2>
+          <p class="gb-small">A short label or count next to something.</p>
+          <div class="gb-example">
+<span class="badge theme-primary">New</span>
+<span class="badge badge-subtle theme-success">Going</span>
+<span class="badge badge-outline theme-danger">Full</span>
+          </div>
+          <pre class="gb-code"><code>&lt;span class=&quot;badge theme-primary&quot;&gt;New&lt;/span&gt;
+&lt;span class=&quot;badge badge-subtle theme-success&quot;&gt;Going&lt;/span&gt;
+&lt;span class=&quot;badge badge-outline theme-danger&quot;&gt;Full&lt;/span&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Pop a badge when its number changes.</p>
+            <div class="gb-motion-demo">
+<span class="badge theme-danger animation-pop">3 new</span>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;span class=&quot;badge theme-danger animation-pop&quot;&gt;3 new&lt;/span&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="breadcrumb">
+          <h2>Breadcrumb</h2>
+          <p class="gb-small">Where this page sits in the site.</p>
+          <div class="gb-example">
+<nav aria-label="Example breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li>
+    <li class="breadcrumb-divider" aria-hidden="true"></li>
+    <li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">Components</span></li>
+  </ol>
+</nav>
+          </div>
+          <pre class="gb-code"><code>&lt;nav aria-label=&quot;Example breadcrumb&quot;&gt;
+  &lt;ol class=&quot;breadcrumb&quot;&gt;
+    &lt;li class=&quot;breadcrumb-item&quot;&gt;&lt;a class=&quot;breadcrumb-link&quot; href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb-item&quot;&gt;&lt;span class=&quot;breadcrumb-link&quot; aria-current=&quot;page&quot;&gt;Components&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Bring the trail in step by step with <code>gb-stagger</code>.</p>
+            <div class="gb-motion-demo">
+<nav aria-label="Animated breadcrumb">
+  <ol class="breadcrumb gb-stagger">
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li>
+    <li class="breadcrumb-divider" aria-hidden="true"></li>
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="events.html">Events</a></li>
+  </ol>
+</nav>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;nav aria-label=&quot;Animated breadcrumb&quot;&gt;
+  &lt;ol class=&quot;breadcrumb gb-stagger&quot;&gt;
+    &lt;li class=&quot;breadcrumb-item&quot;&gt;&lt;a class=&quot;breadcrumb-link&quot; href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;/li&gt;
+    &lt;li class=&quot;breadcrumb-item&quot;&gt;&lt;a class=&quot;breadcrumb-link&quot; href=&quot;events.html&quot;&gt;Events&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="buttons">
+          <h2>Buttons</h2>
+          <p class="gb-small">Actions. In Bootstrap 6 the style is the class and the colour is a separate theme-* class.</p>
+          <div class="gb-example">
+<button type="button" class="btn-solid theme-primary">Solid</button>
+<button type="button" class="btn-outline theme-primary">Outline</button>
+<button type="button" class="btn-subtle theme-primary">Subtle</button>
+<button type="button" class="btn-text theme-primary">Text</button>
+<button type="button" class="btn-solid theme-danger btn-sm">Small</button>
+<button type="button" class="btn-solid theme-primary btn-icon" aria-label="Write a post"><svg width="16" height="16" aria-hidden="true"><use href="assets/icons/sprite.svg#i-pen"/></svg></button>
+          </div>
+          <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-solid theme-primary&quot;&gt;Solid&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn-outline theme-primary&quot;&gt;Outline&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn-subtle theme-primary&quot;&gt;Subtle&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn-text theme-primary&quot;&gt;Text&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn-solid theme-danger btn-sm&quot;&gt;Small&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn-solid theme-primary btn-icon&quot; aria-label=&quot;Write a post&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;assets/icons/sprite.svg#i-pen&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Buttons lift under the pointer and press in when clicked, by themselves. Shake one whose action failed.</p>
+            <div class="gb-motion-demo">
+<button type="button" class="btn-solid theme-danger animation-shake">Try again</button>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-solid theme-danger animation-shake&quot;&gt;Try again&lt;/button&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="button-toggles">
+          <h2>Toggle buttons and groups</h2>
+          <p class="gb-small">On/off choices that look like buttons, and buttons that belong together.</p>
+          <div class="gb-example">
+<button type="button" class="btn-outline theme-primary" data-bs-toggle="button" aria-pressed="false">Follow</button>
+<div class="btn-group" role="group" aria-label="Show">
+  <label class="btn-check btn-outline theme-secondary"><input type="radio" name="exShow" checked> All</label>
+  <label class="btn-check btn-outline theme-secondary"><input type="radio" name="exShow"> Groups</label>
+  <label class="btn-check btn-outline theme-secondary"><input type="radio" name="exShow"> People</label>
+</div>
+          </div>
+          <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-outline theme-primary&quot; data-bs-toggle=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Follow&lt;/button&gt;
+&lt;div class=&quot;btn-group&quot; role=&quot;group&quot; aria-label=&quot;Show&quot;&gt;
+  &lt;label class=&quot;btn-check btn-outline theme-secondary&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;exShow&quot; checked&gt; All&lt;/label&gt;
+  &lt;label class=&quot;btn-check btn-outline theme-secondary&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;exShow&quot;&gt; Groups&lt;/label&gt;
+  &lt;label class=&quot;btn-check btn-outline theme-secondary&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;exShow&quot;&gt; People&lt;/label&gt;
+&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Pop a toggle as it turns on.</p>
+            <div class="gb-motion-demo">
+<button type="button" class="btn-outline theme-primary animation-pop" data-bs-toggle="button" aria-pressed="true">Following</button>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-outline theme-primary animation-pop&quot; data-bs-toggle=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;Following&lt;/button&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="cards">
+          <h2>Cards</h2>
+          <p class="gb-small">One item with a picture, text and an action.</p>
+          <div class="gb-example">
+<div class="card">
+  <img src="assets/images/photos/ion-garden.jpg" class="card-img-top" alt="" width="960" height="480">
+  <div class="card-body">
+    <h4>Garden swap</h4>
+    <p>Bring seeds and cuttings, take home something new.</p>
+    <a href="events.html" class="btn-solid theme-primary">See the date</a>
+  </div>
+  <div class="card-footer">42 going</div>
+</div>
+          </div>
+          <pre class="gb-code"><code>&lt;div class=&quot;card&quot;&gt;
+  &lt;img src=&quot;assets/images/photos/ion-garden.jpg&quot; class=&quot;card-img-top&quot; alt=&quot;&quot; width=&quot;960&quot; height=&quot;480&quot;&gt;
+  &lt;div class=&quot;card-body&quot;&gt;
+    &lt;h4&gt;Garden swap&lt;/h4&gt;
+    &lt;p&gt;Bring seeds and cuttings, take home something new.&lt;/p&gt;
+    &lt;a href=&quot;events.html&quot; class=&quot;btn-solid theme-primary&quot;&gt;See the date&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card-footer&quot;&gt;42 going&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Lift the card and zoom its picture under the pointer.</p>
+            <div class="gb-motion-demo">
+<a class="card hover-lift gb-zoom text-decoration-none" href="events.html">
+  <img src="assets/images/photos/ion-garden.jpg" class="card-img-top" alt="" width="960" height="480">
+  <div class="card-body"><h4 class="mb-0">Garden swap</h4></div>
+</a>
+            </div>
+            <pre class="gb-code"><code>&lt;a class=&quot;card hover-lift gb-zoom text-decoration-none&quot; href=&quot;events.html&quot;&gt;
+  &lt;img src=&quot;assets/images/photos/ion-garden.jpg&quot; class=&quot;card-img-top&quot; alt=&quot;&quot; width=&quot;960&quot; height=&quot;480&quot;&gt;
+  &lt;div class=&quot;card-body&quot;&gt;&lt;h4 class=&quot;mb-0&quot;&gt;Garden swap&lt;/h4&gt;&lt;/div&gt;
+&lt;/a&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="carousel">
+          <h2>Carousel</h2>
+          <p class="gb-small">A few pictures in one place; people move through them.</p>
+          <div class="gb-example">
+<section id="exCarousel" class="carousel" aria-roledescription="carousel" aria-label="Photos">
+  <div class="carousel-inner">
+    <div class="carousel-item active"><img src="assets/images/photos/ion-market.jpg" class="d-block w-100 h-auto" alt="Stalls at the winter market" width="960" height="480"></div>
+    <div class="carousel-item"><img src="assets/images/photos/ion-welcome.jpg" class="d-block w-100 h-auto" alt="Neighbours welcoming new members" width="960" height="480"></div>
+  </div>
+  <div class="d-flex justify-content-between align-items-center mt-2">
+    <div>
+      <button class="btn-icon btn-sm" type="button" data-bs-target="#exCarousel" data-bs-slide="prev"><span class="carousel-icon-prev" aria-hidden="true"></span><span class="visually-hidden">Previous</span></button>
+      <button class="btn-icon btn-sm" type="button" data-bs-target="#exCarousel" data-bs-slide="next"><span class="carousel-icon-next" aria-hidden="true"></span><span class="visually-hidden">Next</span></button>
+    </div>
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#exCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#exCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    </div>
+  </div>
+</section>
+          </div>
+          <pre class="gb-code"><code>&lt;section id=&quot;exCarousel&quot; class=&quot;carousel&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Photos&quot;&gt;
+  &lt;div class=&quot;carousel-inner&quot;&gt;
+    &lt;div class=&quot;carousel-item active&quot;&gt;&lt;img src=&quot;assets/images/photos/ion-market.jpg&quot; class=&quot;d-block w-100 h-auto&quot; alt=&quot;Stalls at the winter market&quot; width=&quot;960&quot; height=&quot;480&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;carousel-item&quot;&gt;&lt;img src=&quot;assets/images/photos/ion-welcome.jpg&quot; class=&quot;d-block w-100 h-auto&quot; alt=&quot;Neighbours welcoming new members&quot; width=&quot;960&quot; height=&quot;480&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;d-flex justify-content-between align-items-center mt-2&quot;&gt;
+    &lt;div&gt;
+      &lt;button class=&quot;btn-icon btn-sm&quot; type=&quot;button&quot; data-bs-target=&quot;#exCarousel&quot; data-bs-slide=&quot;prev&quot;&gt;&lt;span class=&quot;carousel-icon-prev&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Previous&lt;/span&gt;&lt;/button&gt;
+      &lt;button class=&quot;btn-icon btn-sm&quot; type=&quot;button&quot; data-bs-target=&quot;#exCarousel&quot; data-bs-slide=&quot;next&quot;&gt;&lt;span class=&quot;carousel-icon-next&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Next&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;carousel-indicators&quot;&gt;
+      &lt;button type=&quot;button&quot; data-bs-target=&quot;#exCarousel&quot; data-bs-slide-to=&quot;0&quot; class=&quot;active&quot; aria-current=&quot;true&quot; aria-label=&quot;Slide 1&quot;&gt;&lt;/button&gt;
+      &lt;button type=&quot;button&quot; data-bs-target=&quot;#exCarousel&quot; data-bs-slide-to=&quot;1&quot; aria-label=&quot;Slide 2&quot;&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Cross-fade instead of slide with <code>carousel-fade</code>.</p>
+            <div class="gb-motion-demo">
+<section id="mvCarousel" class="carousel carousel-fade" aria-roledescription="carousel" aria-label="Faded photos">
+  <div class="carousel-inner">
+    <div class="carousel-item active"><img src="assets/images/photos/ion-picnic.jpg" class="d-block w-100 h-auto" alt="Picnic in the park" width="960" height="480"></div>
+    <div class="carousel-item"><img src="assets/images/photos/ion-hall.jpg" class="d-block w-100 h-auto" alt="Meeting in the hall" width="960" height="480"></div>
+  </div>
+  <button class="btn-icon btn-sm" type="button" data-bs-target="#mvCarousel" data-bs-slide="next"><span class="carousel-icon-next" aria-hidden="true"></span><span class="visually-hidden">Next</span></button>
+</section>
+            </div>
+            <pre class="gb-code"><code>&lt;section id=&quot;mvCarousel&quot; class=&quot;carousel carousel-fade&quot; aria-roledescription=&quot;carousel&quot; aria-label=&quot;Faded photos&quot;&gt;
+  &lt;div class=&quot;carousel-inner&quot;&gt;
+    &lt;div class=&quot;carousel-item active&quot;&gt;&lt;img src=&quot;assets/images/photos/ion-picnic.jpg&quot; class=&quot;d-block w-100 h-auto&quot; alt=&quot;Picnic in the park&quot; width=&quot;960&quot; height=&quot;480&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;carousel-item&quot;&gt;&lt;img src=&quot;assets/images/photos/ion-hall.jpg&quot; class=&quot;d-block w-100 h-auto&quot; alt=&quot;Meeting in the hall&quot; width=&quot;960&quot; height=&quot;480&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class=&quot;btn-icon btn-sm&quot; type=&quot;button&quot; data-bs-target=&quot;#mvCarousel&quot; data-bs-slide=&quot;next&quot;&gt;&lt;span class=&quot;carousel-icon-next&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Next&lt;/span&gt;&lt;/button&gt;
+&lt;/section&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="checks">
+          <h2>Checkboxes, radios and switches</h2>
+          <p class="gb-small">Yes/no and one-of-several choices. The class goes on the input itself.</p>
+          <div class="gb-example">
+<div class="form-field">
+  <input type="checkbox" id="exCheck" class="check" checked>
+  <div class="form-field-content"><label for="exCheck">Email me about new events</label><small class="form-text">About once a week.</small></div>
+</div>
+<div class="form-field"><input type="radio" id="exRadio1" name="exRadio" class="radio" checked><label for="exRadio1">Members only</label></div>
+<div class="form-field"><input type="radio" id="exRadio2" name="exRadio" class="radio"><label for="exRadio2">Everyone</label></div>
+<div class="form-field"><div class="switch"><input type="checkbox" id="exSwitch" role="switch" switch></div><label for="exSwitch">Show my profile</label></div>
+          </div>
+          <pre class="gb-code"><code>&lt;div class=&quot;form-field&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; id=&quot;exCheck&quot; class=&quot;check&quot; checked&gt;
+  &lt;div class=&quot;form-field-content&quot;&gt;&lt;label for=&quot;exCheck&quot;&gt;Email me about new events&lt;/label&gt;&lt;small class=&quot;form-text&quot;&gt;About once a week.&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;form-field&quot;&gt;&lt;input type=&quot;radio&quot; id=&quot;exRadio1&quot; name=&quot;exRadio&quot; class=&quot;radio&quot; checked&gt;&lt;label for=&quot;exRadio1&quot;&gt;Members only&lt;/label&gt;&lt;/div&gt;
+&lt;div class=&quot;form-field&quot;&gt;&lt;input type=&quot;radio&quot; id=&quot;exRadio2&quot; name=&quot;exRadio&quot; class=&quot;radio&quot;&gt;&lt;label for=&quot;exRadio2&quot;&gt;Everyone&lt;/label&gt;&lt;/div&gt;
+&lt;div class=&quot;form-field&quot;&gt;&lt;div class=&quot;switch&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;exSwitch&quot; role=&quot;switch&quot; switch&gt;&lt;/div&gt;&lt;label for=&quot;exSwitch&quot;&gt;Show my profile&lt;/label&gt;&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Ticks pop as they are checked, by themselves. Try it.</p>
+            <div class="gb-motion-demo">
+<div class="form-field"><input type="checkbox" id="mvCheck" class="check"><label for="mvCheck">Remind me the day before</label></div>
+            </div>
+            <pre class="gb-code"><code>&lt;div class=&quot;form-field&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;mvCheck&quot; class=&quot;check&quot;&gt;&lt;label for=&quot;mvCheck&quot;&gt;Remind me the day before&lt;/label&gt;&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="chips">
+          <h2>Chips</h2>
+          <p class="gb-small">Small tags for topics or chosen filters.</p>
+          <div class="gb-example">
+<span class="chip">Gardening</span>
+<span class="chip theme-primary"><span class="chip-icon"><svg width="16" height="16" aria-hidden="true"><use href="assets/icons/sprite.svg#i-map"/></svg></span>Near me</span>
+<span class="chip"><img src="assets/images/members/member-05.jpg" class="chip-img" alt="">Ella R.</span>
+          </div>
+          <pre class="gb-code"><code>&lt;span class=&quot;chip&quot;&gt;Gardening&lt;/span&gt;
+&lt;span class=&quot;chip theme-primary&quot;&gt;&lt;span class=&quot;chip-icon&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;assets/icons/sprite.svg#i-map&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;Near me&lt;/span&gt;
+&lt;span class=&quot;chip&quot;&gt;&lt;img src=&quot;assets/images/members/member-05.jpg&quot; class=&quot;chip-img&quot; alt=&quot;&quot;&gt;Ella R.&lt;/span&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Bring chips in one after another, as when filters are applied.</p>
+            <div class="gb-motion-demo">
+<div class="gb-stagger"><span class="chip">Gardening</span> <span class="chip">Books</span> <span class="chip">Bikes</span></div>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;div class=&quot;gb-stagger&quot;&gt;&lt;span class=&quot;chip&quot;&gt;Gardening&lt;/span&gt; &lt;span class=&quot;chip&quot;&gt;Books&lt;/span&gt; &lt;span class=&quot;chip&quot;&gt;Bikes&lt;/span&gt;&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="close">
+          <h2>Close button</h2>
+          <p class="gb-small">Closes a dialog, drawer, alert or toast.</p>
+          <div class="gb-example">
+<button type="button" class="btn-close" aria-label="Close"></button>
+          </div>
+          <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-close&quot; aria-label=&quot;Close&quot;&gt;&lt;/button&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Close buttons turn as the pointer reaches them, by themselves.</p>
+            <div class="gb-motion-demo">
+<button type="button" class="btn-close" aria-label="Close"></button>
+            </div>
+            <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-close&quot; aria-label=&quot;Close&quot;&gt;&lt;/button&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="collapse">
+          <h2>Collapse</h2>
+          <p class="gb-small">Shows more on request, without leaving the page.</p>
+          <div class="gb-example">
+<button class="btn-outline theme-primary" type="button" data-bs-toggle="collapse" data-bs-target="#exCollapse" aria-expanded="false" aria-controls="exCollapse">Show the rules</button>
+<div class="collapse" id="exCollapse"><p class="pt-3 mb-0">Be kind, stay on topic, and no adverts.</p></div>
+          </div>
+          <pre class="gb-code"><code>&lt;button class=&quot;btn-outline theme-primary&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#exCollapse&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;exCollapse&quot;&gt;Show the rules&lt;/button&gt;
+&lt;div class=&quot;collapse&quot; id=&quot;exCollapse&quot;&gt;&lt;p class=&quot;pt-3 mb-0&quot;&gt;Be kind, stay on topic, and no adverts.&lt;/p&gt;&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> The panel slides open by itself; <code>gb-rise</code> on its content lifts that in as well.</p>
+            <div class="gb-motion-demo">
+<button class="btn-outline theme-primary" type="button" data-bs-toggle="collapse" data-bs-target="#mvCollapse" aria-expanded="false" aria-controls="mvCollapse">Show more</button>
+<div class="collapse" id="mvCollapse"><p class="gb-rise pt-3 mb-0">Lifts in each time it opens.</p></div>
+            </div>
+            <pre class="gb-code"><code>&lt;button class=&quot;btn-outline theme-primary&quot; type=&quot;button&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#mvCollapse&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;mvCollapse&quot;&gt;Show more&lt;/button&gt;
+&lt;div class=&quot;collapse&quot; id=&quot;mvCollapse&quot;&gt;&lt;p class=&quot;gb-rise pt-3 mb-0&quot;&gt;Lifts in each time it opens.&lt;/p&gt;&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="combobox">
+          <h2>Combobox</h2>
+          <p class="gb-small">A choice from a list that looks like the rest of the form.</p>
+          <div class="gb-example">
+<label class="form-label" id="exComboLabel">Group</label>
+<button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox" data-bs-name="group" data-bs-placeholder="Choose a group" aria-labelledby="exComboLabel" aria-expanded="false" aria-controls="exComboMenu">
+  <span class="combobox-value">Choose a group</span>
+  <svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="m1 6 4 4 4-4" fill="none" stroke="currentcolor" stroke-width="1.5"/></svg>
+</button>
+<div class="menu" id="exComboMenu">
+  <button class="menu-item" type="button" data-bs-value="garden">Gardeners</button>
+  <button class="menu-item" type="button" data-bs-value="books">Book club</button>
+  <button class="menu-item" type="button" data-bs-value="bikes">Bike repair</button>
+</div>
+          </div>
+          <pre class="gb-code"><code>&lt;label class=&quot;form-label&quot; id=&quot;exComboLabel&quot;&gt;Group&lt;/label&gt;
+&lt;button class=&quot;form-control combobox-toggle&quot; type=&quot;button&quot; data-bs-toggle=&quot;combobox&quot; data-bs-name=&quot;group&quot; data-bs-placeholder=&quot;Choose a group&quot; aria-labelledby=&quot;exComboLabel&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;exComboMenu&quot;&gt;
+  &lt;span class=&quot;combobox-value&quot;&gt;Choose a group&lt;/span&gt;
+  &lt;svg class=&quot;combobox-caret&quot; width=&quot;10&quot; height=&quot;16&quot; viewBox=&quot;0 0 10 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m1 6 4 4 4-4&quot; fill=&quot;none&quot; stroke=&quot;currentcolor&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;div class=&quot;menu&quot; id=&quot;exComboMenu&quot;&gt;
+  &lt;button class=&quot;menu-item&quot; type=&quot;button&quot; data-bs-value=&quot;garden&quot;&gt;Gardeners&lt;/button&gt;
+  &lt;button class=&quot;menu-item&quot; type=&quot;button&quot; data-bs-value=&quot;books&quot;&gt;Book club&lt;/button&gt;
+  &lt;button class=&quot;menu-item&quot; type=&quot;button&quot; data-bs-value=&quot;bikes&quot;&gt;Bike repair&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Its list opens like a Menu. For long lists, bring the options in with <code>gb-stagger</code> on the <code>.menu</code>.</p>
+            <pre class="gb-code"><code>&lt;div class=&quot;menu gb-stagger&quot; id=&quot;exComboMenu&quot;&gt;…&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="datepicker">
+          <h2>Date picker</h2>
+          <p class="gb-small">Picking a date from a calendar.</p>
+          <div class="gb-example">
+<label class="form-label" for="exDate">Event date</label>
+<input type="text" class="form-control" id="exDate" data-bs-toggle="datepicker" placeholder="Pick a date">
+          </div>
+          <pre class="gb-code"><code>&lt;label class=&quot;form-label&quot; for=&quot;exDate&quot;&gt;Event date&lt;/label&gt;
+&lt;input type=&quot;text&quot; class=&quot;form-control&quot; id=&quot;exDate&quot; data-bs-toggle=&quot;datepicker&quot; placeholder=&quot;Pick a date&quot;&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Pop the chosen date into the summary.</p>
+            <div class="gb-motion-demo">
+<span class="badge badge-subtle theme-primary animation-pop">Sat, 20 Dec</span>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;span class=&quot;badge badge-subtle theme-primary animation-pop&quot;&gt;Sat, 20 Dec&lt;/span&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="dialog">
+          <h2>Dialog</h2>
+          <p class="gb-small">A focused question or form on top of the page (was “modal”). Uses the native dialog element.</p>
+          <div class="gb-example">
+<button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#exDialog">Leave the group</button>
+<dialog class="dialog" id="exDialog" aria-labelledby="exDialogTitle">
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="exDialogTitle">Leave Gardeners?</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <div class="dialog-body"><p>You can join again at any time.</p></div>
+  <div class="dialog-footer">
+    <button type="button" class="btn-subtle theme-secondary" data-bs-dismiss="dialog">Stay</button>
+    <button type="button" class="btn-solid theme-danger" data-bs-dismiss="dialog">Leave</button>
+  </div>
+</dialog>
+          </div>
+          <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-solid theme-primary&quot; data-bs-toggle=&quot;dialog&quot; data-bs-target=&quot;#exDialog&quot;&gt;Leave the group&lt;/button&gt;
+&lt;dialog class=&quot;dialog&quot; id=&quot;exDialog&quot; aria-labelledby=&quot;exDialogTitle&quot;&gt;
+  &lt;div class=&quot;dialog-header&quot;&gt;
+    &lt;h2 class=&quot;dialog-title&quot; id=&quot;exDialogTitle&quot;&gt;Leave Gardeners?&lt;/h2&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn-close&quot; data-bs-dismiss=&quot;dialog&quot; aria-label=&quot;Close&quot;&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;dialog-body&quot;&gt;&lt;p&gt;You can join again at any time.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;dialog-footer&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn-subtle theme-secondary&quot; data-bs-dismiss=&quot;dialog&quot;&gt;Stay&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn-solid theme-danger&quot; data-bs-dismiss=&quot;dialog&quot;&gt;Leave&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Slide the dialog up from below with <code>dialog-slide-up</code>.</p>
+            <div class="gb-motion-demo">
+<button type="button" class="btn-outline theme-primary" data-bs-toggle="dialog" data-bs-target="#mvDialog">Open sliding dialog</button>
+<dialog class="dialog dialog-slide-up" id="mvDialog" aria-labelledby="mvDialogTitle">
+  <div class="dialog-header"><h2 class="dialog-title" id="mvDialogTitle">Slid up</h2><button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button></div>
+  <div class="dialog-body"><p>It slides back down when closed.</p></div>
+</dialog>
+            </div>
+            <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-outline theme-primary&quot; data-bs-toggle=&quot;dialog&quot; data-bs-target=&quot;#mvDialog&quot;&gt;Open sliding dialog&lt;/button&gt;
+&lt;dialog class=&quot;dialog dialog-slide-up&quot; id=&quot;mvDialog&quot; aria-labelledby=&quot;mvDialogTitle&quot;&gt;
+  &lt;div class=&quot;dialog-header&quot;&gt;&lt;h2 class=&quot;dialog-title&quot; id=&quot;mvDialogTitle&quot;&gt;Slid up&lt;/h2&gt;&lt;button type=&quot;button&quot; class=&quot;btn-close&quot; data-bs-dismiss=&quot;dialog&quot; aria-label=&quot;Close&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;dialog-body&quot;&gt;&lt;p&gt;It slides back down when closed.&lt;/p&gt;&lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="drawer">
+          <h2>Drawer</h2>
+          <p class="gb-small">A side panel for filters or a menu (was “offcanvas”).</p>
+          <div class="gb-example">
+<button class="btn-outline theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#exDrawer" aria-controls="exDrawer">Filters</button>
+<dialog class="drawer drawer-end" id="exDrawer" aria-labelledby="exDrawerTitle">
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="exDrawerTitle">Filters</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+  </div>
+  <div class="drawer-body"><p>Choose what to show.</p></div>
+</dialog>
+          </div>
+          <pre class="gb-code"><code>&lt;button class=&quot;btn-outline theme-primary&quot; type=&quot;button&quot; data-bs-toggle=&quot;drawer&quot; data-bs-target=&quot;#exDrawer&quot; aria-controls=&quot;exDrawer&quot;&gt;Filters&lt;/button&gt;
+&lt;dialog class=&quot;drawer drawer-end&quot; id=&quot;exDrawer&quot; aria-labelledby=&quot;exDrawerTitle&quot;&gt;
+  &lt;div class=&quot;drawer-header&quot;&gt;
+    &lt;h2 class=&quot;drawer-title&quot; id=&quot;exDrawerTitle&quot;&gt;Filters&lt;/h2&gt;
+    &lt;button type=&quot;button&quot; class=&quot;btn-close&quot; data-bs-dismiss=&quot;drawer&quot; aria-label=&quot;Close&quot;&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;drawer-body&quot;&gt;&lt;p&gt;Choose what to show.&lt;/p&gt;&lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Drawers slide in from their side by themselves; <code>drawer-bottom</code> makes a sheet for phones.</p>
+            <div class="gb-motion-demo">
+<button class="btn-outline theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#mvDrawer" aria-controls="mvDrawer">Open bottom sheet</button>
+<dialog class="drawer drawer-bottom" id="mvDrawer" aria-labelledby="mvDrawerTitle">
+  <div class="drawer-header"><h2 class="drawer-title" id="mvDrawerTitle">Share</h2><button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button></div>
+  <div class="drawer-body"><p>Swipe down to close.</p></div>
+</dialog>
+            </div>
+            <pre class="gb-code"><code>&lt;button class=&quot;btn-outline theme-primary&quot; type=&quot;button&quot; data-bs-toggle=&quot;drawer&quot; data-bs-target=&quot;#mvDrawer&quot; aria-controls=&quot;mvDrawer&quot;&gt;Open bottom sheet&lt;/button&gt;
+&lt;dialog class=&quot;drawer drawer-bottom&quot; id=&quot;mvDrawer&quot; aria-labelledby=&quot;mvDrawerTitle&quot;&gt;
+  &lt;div class=&quot;drawer-header&quot;&gt;&lt;h2 class=&quot;drawer-title&quot; id=&quot;mvDrawerTitle&quot;&gt;Share&lt;/h2&gt;&lt;button type=&quot;button&quot; class=&quot;btn-close&quot; data-bs-dismiss=&quot;drawer&quot; aria-label=&quot;Close&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;drawer-body&quot;&gt;&lt;p&gt;Swipe down to close.&lt;/p&gt;&lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="fields">
+          <h2>Form fields</h2>
+          <p class="gb-small">Text, choices and long answers. A select uses .form-control in Bootstrap 6.</p>
+          <div class="gb-example">
+<div class="form-field">
+  <label for="exEmail" class="form-label">Email</label>
+  <input type="email" class="form-control" id="exEmail" placeholder="name@example.com" aria-describedby="exEmailHelp">
+  <small class="form-text" id="exEmailHelp">We never share it.</small>
+</div>
+<div class="form-field">
+  <label for="exSelect" class="form-label">Group</label>
+  <select class="form-control" id="exSelect"><option>Gardeners</option><option>Book club</option></select>
+</div>
+<div class="form-field">
+  <label for="exMsg" class="form-label">Message</label>
+  <textarea class="form-control" id="exMsg" rows="3"></textarea>
+</div>
+          </div>
+          <pre class="gb-code"><code>&lt;div class=&quot;form-field&quot;&gt;
+  &lt;label for=&quot;exEmail&quot; class=&quot;form-label&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; class=&quot;form-control&quot; id=&quot;exEmail&quot; placeholder=&quot;name@example.com&quot; aria-describedby=&quot;exEmailHelp&quot;&gt;
+  &lt;small class=&quot;form-text&quot; id=&quot;exEmailHelp&quot;&gt;We never share it.&lt;/small&gt;
+&lt;/div&gt;
+&lt;div class=&quot;form-field&quot;&gt;
+  &lt;label for=&quot;exSelect&quot; class=&quot;form-label&quot;&gt;Group&lt;/label&gt;
+  &lt;select class=&quot;form-control&quot; id=&quot;exSelect&quot;&gt;&lt;option&gt;Gardeners&lt;/option&gt;&lt;option&gt;Book club&lt;/option&gt;&lt;/select&gt;
+&lt;/div&gt;
+&lt;div class=&quot;form-field&quot;&gt;
+  &lt;label for=&quot;exMsg&quot; class=&quot;form-label&quot;&gt;Message&lt;/label&gt;
+  &lt;textarea class=&quot;form-control&quot; id=&quot;exMsg&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> In a form with <code>data-bs-validate</code>, a field shakes once as it turns invalid. Type something, then clear it.</p>
+            <div class="gb-motion-demo">
+<form data-bs-validate novalidate>
+  <input type="email" class="form-control mb-3" placeholder="name@example.com" aria-label="Email" required>
+  <button class="btn-solid theme-primary" type="submit">Check</button>
+</form>
+            </div>
+            <pre class="gb-code"><code>&lt;form data-bs-validate novalidate&gt;
+  &lt;input type=&quot;email&quot; class=&quot;form-control mb-3&quot; placeholder=&quot;name@example.com&quot; aria-label=&quot;Email&quot; required&gt;
+  &lt;button class=&quot;btn-solid theme-primary&quot; type=&quot;submit&quot;&gt;Check&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="floating">
+          <h2>Floating labels</h2>
+          <p class="gb-small">The label sits in the field and moves up as you type. Label first, and a placeholder is required.</p>
+          <div class="gb-example">
+<div class="form-floating">
+  <label for="exFloat">Email address</label>
+  <input type="email" class="form-control" id="exFloat" placeholder=" ">
+</div>
+          </div>
+          <pre class="gb-code"><code>&lt;div class=&quot;form-floating&quot;&gt;
+  &lt;label for=&quot;exFloat&quot;&gt;Email address&lt;/label&gt;
+  &lt;input type=&quot;email&quot; class=&quot;form-control&quot; id=&quot;exFloat&quot; placeholder=&quot; &quot;&gt;
+&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> The label glides up as you type, by itself.</p>
+            <div class="gb-motion-demo">
+<div class="form-floating">
+  <label for="mvFloat">Your town</label>
+  <input type="text" class="form-control" id="mvFloat" placeholder=" ">
+</div>
+            </div>
+            <pre class="gb-code"><code>&lt;div class=&quot;form-floating&quot;&gt;
+  &lt;label for=&quot;mvFloat&quot;&gt;Your town&lt;/label&gt;
+  &lt;input type=&quot;text&quot; class=&quot;form-control&quot; id=&quot;mvFloat&quot; placeholder=&quot; &quot;&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="input-group">
+          <h2>Input groups and adornments</h2>
+          <p class="gb-small">A fixed part or a button joined to a field.</p>
+          <div class="gb-example">
+<div class="input-group mb-3">
+  <span class="input-group-text" id="exAt">@</span>
+  <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="exAt">
+  <button class="btn-outline theme-secondary input-group-btn" type="button">Check</button>
+</div>
+<label class="form-control form-adorn">
+  <span class="form-adorn-icon" aria-hidden="true"><svg width="16" height="16" aria-hidden="true"><use href="assets/icons/sprite.svg#i-search"/></svg></span>
+  <input type="search" class="form-ghost" placeholder="Search members" aria-label="Search members">
+</label>
+          </div>
+          <pre class="gb-code"><code>&lt;div class=&quot;input-group mb-3&quot;&gt;
+  &lt;span class=&quot;input-group-text&quot; id=&quot;exAt&quot;&gt;@&lt;/span&gt;
+  &lt;input type=&quot;text&quot; class=&quot;form-control&quot; placeholder=&quot;Username&quot; aria-label=&quot;Username&quot; aria-describedby=&quot;exAt&quot;&gt;
+  &lt;button class=&quot;btn-outline theme-secondary input-group-btn&quot; type=&quot;button&quot;&gt;Check&lt;/button&gt;
+&lt;/div&gt;
+&lt;label class=&quot;form-control form-adorn&quot;&gt;
+  &lt;span class=&quot;form-adorn-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;assets/icons/sprite.svg#i-search&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+  &lt;input type=&quot;search&quot; class=&quot;form-ghost&quot; placeholder=&quot;Search members&quot; aria-label=&quot;Search members&quot;&gt;
+&lt;/label&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Shake the whole group when its check fails.</p>
+            <div class="gb-motion-demo">
+<div class="input-group animation-shake">
+  <span class="input-group-text">@</span>
+  <input type="text" class="form-control" value="admin" aria-label="Username">
+</div>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;div class=&quot;input-group animation-shake&quot;&gt;
+  &lt;span class=&quot;input-group-text&quot;&gt;@&lt;/span&gt;
+  &lt;input type=&quot;text&quot; class=&quot;form-control&quot; value=&quot;admin&quot; aria-label=&quot;Username&quot;&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="range">
+          <h2>Range</h2>
+          <p class="gb-small">A value on a scale, with a bubble and labelled ticks.</p>
+          <div class="gb-example">
+<label for="exRange" class="form-label">Distance</label>
+<div class="form-range" data-bs-bubble>
+  <input type="range" class="form-range-input" id="exRange" min="0" max="20" step="5" value="10" list="exRangeTicks">
+</div>
+<datalist id="exRangeTicks"><option value="0" label="0 km"></option><option value="10" label="10 km"></option><option value="20" label="20 km"></option></datalist>
+          </div>
+          <pre class="gb-code"><code>&lt;label for=&quot;exRange&quot; class=&quot;form-label&quot;&gt;Distance&lt;/label&gt;
+&lt;div class=&quot;form-range&quot; data-bs-bubble&gt;
+  &lt;input type=&quot;range&quot; class=&quot;form-range-input&quot; id=&quot;exRange&quot; min=&quot;0&quot; max=&quot;20&quot; step=&quot;5&quot; value=&quot;10&quot; list=&quot;exRangeTicks&quot;&gt;
+&lt;/div&gt;
+&lt;datalist id=&quot;exRangeTicks&quot;&gt;&lt;option value=&quot;0&quot; label=&quot;0 km&quot;&gt;&lt;/option&gt;&lt;option value=&quot;10&quot; label=&quot;10 km&quot;&gt;&lt;/option&gt;&lt;option value=&quot;20&quot; label=&quot;20 km&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> The bubble follows the thumb and the track fills behind it, by themselves.</p>
+            <div class="gb-motion-demo">
+<div class="form-range" data-bs-bubble>
+  <input type="range" class="form-range-input" min="0" max="10" value="4" aria-label="Group size">
+</div>
+            </div>
+            <pre class="gb-code"><code>&lt;div class=&quot;form-range&quot; data-bs-bubble&gt;
+  &lt;input type=&quot;range&quot; class=&quot;form-range-input&quot; min=&quot;0&quot; max=&quot;10&quot; value=&quot;4&quot; aria-label=&quot;Group size&quot;&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="list-group">
+          <h2>List group</h2>
+          <p class="gb-small">A list of items or links, one of them current.</p>
+          <div class="gb-example">
+<div class="list-group">
+  <a href="community.html" class="list-group-item list-group-item-action active" aria-current="true">All groups</a>
+  <a href="community.html" class="list-group-item list-group-item-action">Gardeners</a>
+  <a href="community.html" class="list-group-item list-group-item-action">Book club</a>
+</div>
+          </div>
+          <pre class="gb-code"><code>&lt;div class=&quot;list-group&quot;&gt;
+  &lt;a href=&quot;community.html&quot; class=&quot;list-group-item list-group-item-action active&quot; aria-current=&quot;true&quot;&gt;All groups&lt;/a&gt;
+  &lt;a href=&quot;community.html&quot; class=&quot;list-group-item list-group-item-action&quot;&gt;Gardeners&lt;/a&gt;
+  &lt;a href=&quot;community.html&quot; class=&quot;list-group-item list-group-item-action&quot;&gt;Book club&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Bring the items in one after another with <code>gb-stagger</code>.</p>
+            <div class="gb-motion-demo">
+<div class="list-group gb-stagger">
+  <a href="community.html" class="list-group-item list-group-item-action">Gardeners</a>
+  <a href="community.html" class="list-group-item list-group-item-action">Book club</a>
+  <a href="community.html" class="list-group-item list-group-item-action">Bike repair</a>
+</div>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;div class=&quot;list-group gb-stagger&quot;&gt;
+  &lt;a href=&quot;community.html&quot; class=&quot;list-group-item list-group-item-action&quot;&gt;Gardeners&lt;/a&gt;
+  &lt;a href=&quot;community.html&quot; class=&quot;list-group-item list-group-item-action&quot;&gt;Book club&lt;/a&gt;
+  &lt;a href=&quot;community.html&quot; class=&quot;list-group-item list-group-item-action&quot;&gt;Bike repair&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="menu">
+          <h2>Menu</h2>
+          <p class="gb-small">More actions behind one button (was “dropdown”).</p>
+          <div class="gb-example">
+<button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" aria-expanded="false">Post options</button>
+<div class="menu">
+  <h6 class="menu-header">This post</h6>
+  <button class="menu-item" type="button">Edit</button>
+  <button class="menu-item" type="button">Pin to the top</button>
+  <hr class="menu-divider">
+  <button class="menu-item" type="button">Delete</button>
+</div>
+          </div>
+          <pre class="gb-code"><code>&lt;button class=&quot;btn-outline theme-secondary&quot; type=&quot;button&quot; data-bs-toggle=&quot;menu&quot; aria-expanded=&quot;false&quot;&gt;Post options&lt;/button&gt;
+&lt;div class=&quot;menu&quot;&gt;
+  &lt;h6 class=&quot;menu-header&quot;&gt;This post&lt;/h6&gt;
+  &lt;button class=&quot;menu-item&quot; type=&quot;button&quot;&gt;Edit&lt;/button&gt;
+  &lt;button class=&quot;menu-item&quot; type=&quot;button&quot;&gt;Pin to the top&lt;/button&gt;
+  &lt;hr class=&quot;menu-divider&quot;&gt;
+  &lt;button class=&quot;menu-item&quot; type=&quot;button&quot;&gt;Delete&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Bring a menu’s items in one after another as it opens: <code>gb-stagger</code> on the <code>.menu</code>.</p>
+            <div class="gb-motion-demo">
+<button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" aria-expanded="false">Share</button>
+<div class="menu gb-stagger">
+  <button class="menu-item" type="button">Copy link</button>
+  <button class="menu-item" type="button">Email</button>
+  <button class="menu-item" type="button">Print</button>
+</div>
+            </div>
+            <pre class="gb-code"><code>&lt;button class=&quot;btn-outline theme-secondary&quot; type=&quot;button&quot; data-bs-toggle=&quot;menu&quot; aria-expanded=&quot;false&quot;&gt;Share&lt;/button&gt;
+&lt;div class=&quot;menu gb-stagger&quot;&gt;
+  &lt;button class=&quot;menu-item&quot; type=&quot;button&quot;&gt;Copy link&lt;/button&gt;
+  &lt;button class=&quot;menu-item&quot; type=&quot;button&quot;&gt;Email&lt;/button&gt;
+  &lt;button class=&quot;menu-item&quot; type=&quot;button&quot;&gt;Print&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="nav">
+          <h2>Navs and tabs</h2>
+          <p class="gb-small">Switching between views on one page.</p>
+          <div class="gb-example">
+<ul class="nav nav-tabs" role="tablist">
+  <li class="nav-item" role="none"><button class="nav-link active" id="exTab1" data-bs-toggle="tab" data-bs-target="#exPane1" type="button" role="tab" aria-controls="exPane1" aria-selected="true">Posts</button></li>
+  <li class="nav-item" role="none"><button class="nav-link" id="exTab2" data-bs-toggle="tab" data-bs-target="#exPane2" type="button" role="tab" aria-controls="exPane2" aria-selected="false">Members</button></li>
+</ul>
+<div class="tab-content pt-3">
+  <div class="tab-pane active" id="exPane1" role="tabpanel" aria-labelledby="exTab1" tabindex="0">The latest posts.</div>
+  <div class="tab-pane" id="exPane2" role="tabpanel" aria-labelledby="exTab2" tabindex="0">Everyone in the group.</div>
+</div>
+<ul class="nav nav-pills mt-4">
+  <li class="nav-item"><a class="nav-link active" aria-current="page" href="components.html">Pills</a></li>
+  <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+</ul>
+          </div>
+          <pre class="gb-code"><code>&lt;ul class=&quot;nav nav-tabs&quot; role=&quot;tablist&quot;&gt;
+  &lt;li class=&quot;nav-item&quot; role=&quot;none&quot;&gt;&lt;button class=&quot;nav-link active&quot; id=&quot;exTab1&quot; data-bs-toggle=&quot;tab&quot; data-bs-target=&quot;#exPane1&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-controls=&quot;exPane1&quot; aria-selected=&quot;true&quot;&gt;Posts&lt;/button&gt;&lt;/li&gt;
+  &lt;li class=&quot;nav-item&quot; role=&quot;none&quot;&gt;&lt;button class=&quot;nav-link&quot; id=&quot;exTab2&quot; data-bs-toggle=&quot;tab&quot; data-bs-target=&quot;#exPane2&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-controls=&quot;exPane2&quot; aria-selected=&quot;false&quot;&gt;Members&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;tab-content pt-3&quot;&gt;
+  &lt;div class=&quot;tab-pane active&quot; id=&quot;exPane1&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;exTab1&quot; tabindex=&quot;0&quot;&gt;The latest posts.&lt;/div&gt;
+  &lt;div class=&quot;tab-pane&quot; id=&quot;exPane2&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;exTab2&quot; tabindex=&quot;0&quot;&gt;Everyone in the group.&lt;/div&gt;
+&lt;/div&gt;
+&lt;ul class=&quot;nav nav-pills mt-4&quot;&gt;
+  &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link active&quot; aria-current=&quot;page&quot; href=&quot;components.html&quot;&gt;Pills&lt;/a&gt;&lt;/li&gt;
+  &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;events.html&quot;&gt;Events&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Pop a count when something new arrives.</p>
+            <div class="gb-motion-demo">
+<ul class="nav nav-pills">
+  <li class="nav-item"><a class="nav-link" href="community.html">Messages <span class="badge theme-danger animation-pop">2</span></a></li>
+</ul>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;ul class=&quot;nav nav-pills&quot;&gt;
+  &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;community.html&quot;&gt;Messages &lt;span class=&quot;badge theme-danger animation-pop&quot;&gt;2&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="navbar">
+          <h2>Navbar</h2>
+          <p class="gb-small">A site bar; on small screens its links move into a drawer.</p>
+          <div class="gb-example">
+<nav class="navbar sm:navbar-expand bg-2" aria-label="Example site bar">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">Ion</a>
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#exNavbar" aria-controls="exNavbar" aria-label="Open the menu"><span class="navbar-toggler-icon" aria-hidden="true"></span></button>
+    <dialog class="drawer drawer-end" id="exNavbar" aria-labelledby="exNavbarTitle">
+      <div class="drawer-header"><h2 class="drawer-title" id="exNavbarTitle">Menu</h2><button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button></div>
+      <div class="drawer-body">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+        </ul>
+      </div>
+    </dialog>
+  </div>
+</nav>
+          </div>
+          <pre class="gb-code"><code>&lt;nav class=&quot;navbar sm:navbar-expand bg-2&quot; aria-label=&quot;Example site bar&quot;&gt;
+  &lt;div class=&quot;container-fluid&quot;&gt;
+    &lt;a class=&quot;navbar-brand&quot; href=&quot;index.html&quot;&gt;Ion&lt;/a&gt;
+    &lt;button class=&quot;btn-icon navbar-toggler&quot; type=&quot;button&quot; data-bs-toggle=&quot;drawer&quot; data-bs-target=&quot;#exNavbar&quot; aria-controls=&quot;exNavbar&quot; aria-label=&quot;Open the menu&quot;&gt;&lt;span class=&quot;navbar-toggler-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;dialog class=&quot;drawer drawer-end&quot; id=&quot;exNavbar&quot; aria-labelledby=&quot;exNavbarTitle&quot;&gt;
+      &lt;div class=&quot;drawer-header&quot;&gt;&lt;h2 class=&quot;drawer-title&quot; id=&quot;exNavbarTitle&quot;&gt;Menu&lt;/h2&gt;&lt;button type=&quot;button&quot; class=&quot;btn-close&quot; data-bs-dismiss=&quot;drawer&quot; aria-label=&quot;Close&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+      &lt;div class=&quot;drawer-body&quot;&gt;
+        &lt;ul class=&quot;navbar-nav&quot;&gt;
+          &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link active&quot; aria-current=&quot;page&quot; href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link&quot; href=&quot;events.html&quot;&gt;Events&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/dialog&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Lift the bar in when the page opens with <code>gb-rise</code>; its drawer slides by itself.</p>
+            <div class="gb-motion-demo">
+<nav class="navbar bg-2 gb-rise" aria-label="Animated site bar">
+  <div class="container-fluid"><a class="navbar-brand" href="index.html">Ion</a></div>
+</nav>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;nav class=&quot;navbar bg-2 gb-rise&quot; aria-label=&quot;Animated site bar&quot;&gt;
+  &lt;div class=&quot;container-fluid&quot;&gt;&lt;a class=&quot;navbar-brand&quot; href=&quot;index.html&quot;&gt;Ion&lt;/a&gt;&lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="otp">
+          <h2>One-time code</h2>
+          <p class="gb-small">The code from a text message, one box per digit.</p>
+          <div class="gb-example">
+<label class="form-label" id="exOtpLabel">Code from the text message</label>
+<div class="otp" data-bs-otp>
+  <input type="text" class="otp-input" maxlength="6" inputmode="numeric" autocomplete="one-time-code" aria-labelledby="exOtpLabel">
+</div>
+          </div>
+          <pre class="gb-code"><code>&lt;label class=&quot;form-label&quot; id=&quot;exOtpLabel&quot;&gt;Code from the text message&lt;/label&gt;
+&lt;div class=&quot;otp&quot; data-bs-otp&gt;
+  &lt;input type=&quot;text&quot; class=&quot;otp-input&quot; maxlength=&quot;6&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;one-time-code&quot; aria-labelledby=&quot;exOtpLabel&quot;&gt;
+&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Shake the boxes after a wrong code.</p>
+            <div class="gb-motion-demo">
+<div class="otp animation-shake" data-bs-otp>
+  <input type="text" class="otp-input" maxlength="4" inputmode="numeric" aria-label="Wrong code example">
+</div>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;div class=&quot;otp animation-shake&quot; data-bs-otp&gt;
+  &lt;input type=&quot;text&quot; class=&quot;otp-input&quot; maxlength=&quot;4&quot; inputmode=&quot;numeric&quot; aria-label=&quot;Wrong code example&quot;&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="pagination">
+          <h2>Pagination</h2>
+          <p class="gb-small">Moving through long lists page by page.</p>
+          <div class="gb-example">
+<nav aria-label="Pages">
+  <ul class="pagination">
+    <li class="page-item disabled"><span class="page-link">Previous</span></li>
+    <li class="page-item active"><span class="page-link" aria-current="page">1</span></li>
+    <li class="page-item"><a class="page-link" href="blog-2.html">2</a></li>
+    <li class="page-item"><a class="page-link" href="blog-2.html">Next</a></li>
+  </ul>
+</nav>
+          </div>
+          <pre class="gb-code"><code>&lt;nav aria-label=&quot;Pages&quot;&gt;
+  &lt;ul class=&quot;pagination&quot;&gt;
+    &lt;li class=&quot;page-item disabled&quot;&gt;&lt;span class=&quot;page-link&quot;&gt;Previous&lt;/span&gt;&lt;/li&gt;
+    &lt;li class=&quot;page-item active&quot;&gt;&lt;span class=&quot;page-link&quot; aria-current=&quot;page&quot;&gt;1&lt;/span&gt;&lt;/li&gt;
+    &lt;li class=&quot;page-item&quot;&gt;&lt;a class=&quot;page-link&quot; href=&quot;blog-2.html&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;page-item&quot;&gt;&lt;a class=&quot;page-link&quot; href=&quot;blog-2.html&quot;&gt;Next&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Pop the page just opened.</p>
+            <div class="gb-motion-demo">
+<nav aria-label="Animated pages">
+  <ul class="pagination">
+    <li class="page-item"><a class="page-link" href="blog.html">1</a></li>
+    <li class="page-item active animation-pop"><span class="page-link" aria-current="page">2</span></li>
+  </ul>
+</nav>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;nav aria-label=&quot;Animated pages&quot;&gt;
+  &lt;ul class=&quot;pagination&quot;&gt;
+    &lt;li class=&quot;page-item&quot;&gt;&lt;a class=&quot;page-link&quot; href=&quot;blog.html&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;page-item active animation-pop&quot;&gt;&lt;span class=&quot;page-link&quot; aria-current=&quot;page&quot;&gt;2&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="placeholders">
+          <h2>Placeholders</h2>
+          <p class="gb-small">Grey shapes while content loads, so nothing jumps.</p>
+          <div class="gb-example">
+<p class="placeholder-wave" aria-hidden="true">
+  <span class="placeholder col-7"></span> <span class="placeholder col-4"></span> <span class="placeholder col-6"></span>
+</p>
+          </div>
+          <pre class="gb-code"><code>&lt;p class=&quot;placeholder-wave&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;span class=&quot;placeholder col-7&quot;&gt;&lt;/span&gt; &lt;span class=&quot;placeholder col-4&quot;&gt;&lt;/span&gt; &lt;span class=&quot;placeholder col-6&quot;&gt;&lt;/span&gt;
+&lt;/p&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Pick the movement: <code>placeholder-wave</code> sweeps, <code>placeholder-pulse</code> breathes.</p>
+            <div class="gb-motion-demo">
+<p class="placeholder-pulse mb-0" aria-hidden="true"><span class="placeholder col-8"></span></p>
+            </div>
+            <pre class="gb-code"><code>&lt;p class=&quot;placeholder-pulse mb-0&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;placeholder col-8&quot;&gt;&lt;/span&gt;&lt;/p&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="popover">
+          <h2>Popover</h2>
+          <p class="gb-small">A little more detail on click.</p>
+          <div class="gb-example">
+<button type="button" class="btn-outline theme-secondary" data-bs-toggle="popover" data-bs-title="Organiser" data-bs-content="Asha runs the garden swap." data-bs-placement="right">Who organises?</button>
+          </div>
+          <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-outline theme-secondary&quot; data-bs-toggle=&quot;popover&quot; data-bs-title=&quot;Organiser&quot; data-bs-content=&quot;Asha runs the garden swap.&quot; data-bs-placement=&quot;right&quot;&gt;Who organises?&lt;/button&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Popovers fade in and out by themselves.</p>
+            <div class="gb-motion-demo">
+<button type="button" class="btn-outline theme-secondary" data-bs-toggle="popover" data-bs-title="Fades" data-bs-content="In and out." data-bs-placement="top">Show popover</button>
+            </div>
+            <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-outline theme-secondary&quot; data-bs-toggle=&quot;popover&quot; data-bs-title=&quot;Fades&quot; data-bs-content=&quot;In and out.&quot; data-bs-placement=&quot;top&quot;&gt;Show popover&lt;/button&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="progress">
+          <h2>Progress</h2>
+          <p class="gb-small">How far along something is.</p>
+          <div class="gb-example">
+<!-- [html-validate-disable-next prefer-native-element] -->
+<div class="progress" role="progressbar" aria-label="Tickets sold" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar theme-success w-75">75%</div>
+</div>
+<!-- [html-validate-disable-next prefer-native-element] -->
+<div class="progress mt-3" role="progressbar" aria-label="Uploading" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar progress-bar-striped progress-bar-animated w-50"></div>
+</div>
+          </div>
+          <pre class="gb-code"><code>&lt;div class=&quot;progress&quot; role=&quot;progressbar&quot; aria-label=&quot;Tickets sold&quot; aria-valuenow=&quot;75&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+  &lt;div class=&quot;progress-bar theme-success w-75&quot;&gt;75%&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;progress mt-3&quot; role=&quot;progressbar&quot; aria-label=&quot;Uploading&quot; aria-valuenow=&quot;50&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+  &lt;div class=&quot;progress-bar progress-bar-striped progress-bar-animated w-50&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Grow the bar from its start with <code>gb-grow-x</code>; striped bars keep moving with <code>progress-bar-animated</code>.</p>
+            <div class="gb-motion-demo">
+<!-- [html-validate-disable-next prefer-native-element] -->
+<div class="progress" role="progressbar" aria-label="Seats taken" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar gb-grow-x w-50">60%</div>
+</div>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;div class=&quot;progress&quot; role=&quot;progressbar&quot; aria-label=&quot;Seats taken&quot; aria-valuenow=&quot;60&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;
+  &lt;div class=&quot;progress-bar gb-grow-x w-50&quot;&gt;60%&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="spinners">
+          <h2>Spinners</h2>
+          <p class="gb-small">Something is loading or working.</p>
+          <div class="gb-example">
+<div class="spinner-border fg-primary" role="status"><span class="visually-hidden">Loading…</span></div>
+<div class="spinner-grow spinner-sm" role="status"><span class="visually-hidden">Loading…</span></div>
+          </div>
+          <pre class="gb-code"><code>&lt;div class=&quot;spinner-border fg-primary&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Loading…&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;spinner-grow spinner-sm&quot; role=&quot;status&quot;&gt;&lt;span class=&quot;visually-hidden&quot;&gt;Loading…&lt;/span&gt;&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Spinners turn by themselves; <code>spinner-rotate</code> turns an icon of your own.</p>
+            <div class="gb-motion-demo">
+<svg class="spinner-rotate fg-primary" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Loading"><path d="M12 3a9 9 0 1 0 9 9"/></svg>
+            </div>
+            <pre class="gb-code"><code>&lt;svg class=&quot;spinner-rotate fg-primary&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; role=&quot;img&quot; aria-label=&quot;Loading&quot;&gt;&lt;path d=&quot;M12 3a9 9 0 1 0 9 9&quot;/&gt;&lt;/svg&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="stepper">
+          <h2>Stepper</h2>
+          <p class="gb-small">Where someone is in a process of several steps.</p>
+          <div class="gb-example">
+<ol class="stepper stepper-horizontal">
+  <li class="stepper-item active">Account</li>
+  <li class="stepper-item active" aria-current="step">Profile</li>
+  <li class="stepper-item">Groups</li>
+</ol>
+          </div>
+          <pre class="gb-code"><code>&lt;ol class=&quot;stepper stepper-horizontal&quot;&gt;
+  &lt;li class=&quot;stepper-item active&quot;&gt;Account&lt;/li&gt;
+  &lt;li class=&quot;stepper-item active&quot; aria-current=&quot;step&quot;&gt;Profile&lt;/li&gt;
+  &lt;li class=&quot;stepper-item&quot;&gt;Groups&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Pop the step just reached.</p>
+            <div class="gb-motion-demo">
+<ol class="stepper stepper-horizontal">
+  <li class="stepper-item active">Account</li>
+  <li class="stepper-item active animation-pop" aria-current="step">Profile</li>
+  <li class="stepper-item">Groups</li>
+</ol>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;ol class=&quot;stepper stepper-horizontal&quot;&gt;
+  &lt;li class=&quot;stepper-item active&quot;&gt;Account&lt;/li&gt;
+  &lt;li class=&quot;stepper-item active animation-pop&quot; aria-current=&quot;step&quot;&gt;Profile&lt;/li&gt;
+  &lt;li class=&quot;stepper-item&quot;&gt;Groups&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="strength">
+          <h2>Password strength</h2>
+          <p class="gb-small">How strong a new password is, as you type.</p>
+          <div class="gb-example">
+<div>
+  <label for="exPwd" class="form-label">New password</label>
+  <input type="password" class="form-control" id="exPwd" autocomplete="new-password">
+  <div class="strength" data-bs-strength>
+    <div class="strength-segment"></div><div class="strength-segment"></div><div class="strength-segment"></div><div class="strength-segment"></div>
+  </div>
+  <div class="strength-text" aria-live="polite"></div>
+</div>
+          </div>
+          <pre class="gb-code"><code>&lt;div&gt;
+  &lt;label for=&quot;exPwd&quot; class=&quot;form-label&quot;&gt;New password&lt;/label&gt;
+  &lt;input type=&quot;password&quot; class=&quot;form-control&quot; id=&quot;exPwd&quot; autocomplete=&quot;new-password&quot;&gt;
+  &lt;div class=&quot;strength&quot; data-bs-strength&gt;
+    &lt;div class=&quot;strength-segment&quot;&gt;&lt;/div&gt;&lt;div class=&quot;strength-segment&quot;&gt;&lt;/div&gt;&lt;div class=&quot;strength-segment&quot;&gt;&lt;/div&gt;&lt;div class=&quot;strength-segment&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;strength-text&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> The segments fill and change colour as you type, by themselves.</p>
+            <div class="gb-motion-demo">
+<div>
+  <input type="password" class="form-control" aria-label="Try a password" autocomplete="new-password">
+  <div class="strength" data-bs-strength><div class="strength-segment"></div><div class="strength-segment"></div><div class="strength-segment"></div><div class="strength-segment"></div></div>
+</div>
+            </div>
+            <pre class="gb-code"><code>&lt;div&gt;
+  &lt;input type=&quot;password&quot; class=&quot;form-control&quot; aria-label=&quot;Try a password&quot; autocomplete=&quot;new-password&quot;&gt;
+  &lt;div class=&quot;strength&quot; data-bs-strength&gt;&lt;div class=&quot;strength-segment&quot;&gt;&lt;/div&gt;&lt;div class=&quot;strength-segment&quot;&gt;&lt;/div&gt;&lt;div class=&quot;strength-segment&quot;&gt;&lt;/div&gt;&lt;div class=&quot;strength-segment&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="tables">
+          <h2>Tables</h2>
+          <p class="gb-small">Rows and columns of facts; stacked into cards on small screens.</p>
+          <div class="gb-example">
+<table class="table table-hover md:table-stacked">
+  <caption>Members per group</caption>
+  <thead><tr><th scope="col">Group</th><th scope="col">Members</th><th scope="col">Meets</th></tr></thead>
+  <tbody>
+    <tr><td data-cell="Group">Gardeners</td><td data-cell="Members">42</td><td data-cell="Meets">Sundays</td></tr>
+    <tr><td data-cell="Group">Book club</td><td data-cell="Members">18</td><td data-cell="Meets">Monthly</td></tr>
+  </tbody>
+</table>
+          </div>
+          <pre class="gb-code"><code>&lt;table class=&quot;table table-hover md:table-stacked&quot;&gt;
+  &lt;caption&gt;Members per group&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Group&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Members&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Meets&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td data-cell=&quot;Group&quot;&gt;Gardeners&lt;/td&gt;&lt;td data-cell=&quot;Members&quot;&gt;42&lt;/td&gt;&lt;td data-cell=&quot;Meets&quot;&gt;Sundays&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td data-cell=&quot;Group&quot;&gt;Book club&lt;/td&gt;&lt;td data-cell=&quot;Members&quot;&gt;18&lt;/td&gt;&lt;td data-cell=&quot;Meets&quot;&gt;Monthly&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Rows rise in as they scroll into view, by themselves. For rows added later, <code>gb-stagger</code> on the <code>tbody</code>.</p>
+            <div class="gb-motion-demo">
+<table class="table mb-0">
+  <caption>New groups</caption>
+  <tbody class="gb-stagger">
+    <tr><td>Choir</td><td>9 members</td></tr>
+    <tr><td>Chess</td><td>6 members</td></tr>
+  </tbody>
+</table>
+            </div>
+            <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
+            <pre class="gb-code"><code>&lt;table class=&quot;table mb-0&quot;&gt;
+  &lt;caption&gt;New groups&lt;/caption&gt;
+  &lt;tbody class=&quot;gb-stagger&quot;&gt;
+    &lt;tr&gt;&lt;td&gt;Choir&lt;/td&gt;&lt;td&gt;9 members&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Chess&lt;/td&gt;&lt;td&gt;6 members&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="toast">
+          <h2>Toast</h2>
+          <p class="gb-small">A short message that comes and goes. Needs a line of JavaScript to show.</p>
+          <div class="gb-example">
+<button type="button" class="btn-solid theme-primary" id="exToastBtn">Show a toast</button>
+<div class="toast-container position-fixed bottom-0 start-0 p-3">
+  <div id="exToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-header"><strong class="me-auto">Ion</strong><small>now</small><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div>
+    <div class="toast-body">Your post was saved.</div>
+  </div>
+</div>
+<script type="module">
+  import { Toast } from 'assets/vendor/bootstrap/bootstrap.bundle.min.js';
+  const toast = Toast.getOrCreateInstance(document.getElementById('exToast'));
+  document.getElementById('exToastBtn').addEventListener('click', () => toast.show());
+</script>
+          </div>
+          <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-solid theme-primary&quot; id=&quot;exToastBtn&quot;&gt;Show a toast&lt;/button&gt;
+&lt;div class=&quot;toast-container position-fixed bottom-0 start-0 p-3&quot;&gt;
+  &lt;div id=&quot;exToast&quot; class=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;
+    &lt;div class=&quot;toast-header&quot;&gt;&lt;strong class=&quot;me-auto&quot;&gt;Ion&lt;/strong&gt;&lt;small&gt;now&lt;/small&gt;&lt;button type=&quot;button&quot; class=&quot;btn-close&quot; data-bs-dismiss=&quot;toast&quot; aria-label=&quot;Close&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;toast-body&quot;&gt;Your post was saved.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { Toast } from &#x27;assets/vendor/bootstrap/bootstrap.bundle.min.js&#x27;;
+  const toast = Toast.getOrCreateInstance(document.getElementById(&#x27;exToast&#x27;));
+  document.getElementById(&#x27;exToastBtn&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; toast.show());
+&lt;/script&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Toasts fade in and out by themselves; <code>toast-instant</code> turns that off.</p>
+            <pre class="gb-code"><code>&lt;div class=&quot;toast toast-instant&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;…&lt;/div&gt;</code></pre>
+          </div>
+        </section>
+        <section class="gb-comp" id="tooltip">
+          <h2>Tooltip</h2>
+          <p class="gb-small">A short label on hover and keyboard focus. Ion adds them to icon-only buttons by itself.</p>
+          <div class="gb-example">
+<button type="button" class="btn-outline theme-secondary" data-bs-toggle="tooltip" data-bs-title="Members only">Private group</button>
+          </div>
+          <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-outline theme-secondary&quot; data-bs-toggle=&quot;tooltip&quot; data-bs-title=&quot;Members only&quot;&gt;Private group&lt;/button&gt;</code></pre>
+          <div class="gb-motion">
+            <p class="gb-small mb-0"><b>Motion.</b> Tooltips fade in by themselves; <code>data-bs-delay</code> waits before showing.</p>
+            <div class="gb-motion-demo">
+<button type="button" class="btn-outline theme-secondary" data-bs-toggle="tooltip" data-bs-title="Shown after 400 ms" data-bs-delay="400">Hover and wait</button>
+            </div>
+            <pre class="gb-code"><code>&lt;button type=&quot;button&quot; class=&quot;btn-outline theme-secondary&quot; data-bs-toggle=&quot;tooltip&quot; data-bs-title=&quot;Shown after 400 ms&quot; data-bs-delay=&quot;400&quot;&gt;Hover and wait&lt;/button&gt;</code></pre>
+          </div>
+        </section>
+      </div>
+      <aside class="col-12 lg:col-3" aria-label="Contents">
+        <nav class="gb-panel gb-toc" aria-label="On this page">
+          <h2 class="gb-block-title">On this <b>page</b></h2>
+          <p class="gb-small fw-bold mb-1"><a href="#ion">Ion blocks</a></p>
+          <ul><li><a href="#type">Type and text</a></li><li><a href="#notes">Notes</a></li><li><a href="#boxes">Block styles</a></li><li><a href="#titles">Title styles</a></li><li><a href="#noticeboxes">Notice boxes</a></li><li><a href="#modifiers">Block modifiers</a></li><li><a href="#block-tabs">Tabs in a block</a></li><li><a href="#presets">Colour presets and modes</a></li><li><a href="#states">Feedback states</a></li></ul>
+          <p class="gb-small fw-bold mb-1 mt-4"><a href="#bootstrap">Bootstrap 6 elements</a></p>
+          <ul><li><a href="#accordion">Accordion</a></li><li><a href="#alerts">Alerts</a></li><li><a href="#avatars">Avatars</a></li><li><a href="#badges">Badges</a></li><li><a href="#breadcrumb">Breadcrumb</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#button-toggles">Toggle buttons and groups</a></li><li><a href="#cards">Cards</a></li><li><a href="#carousel">Carousel</a></li><li><a href="#checks">Checkboxes, radios and switches</a></li><li><a href="#chips">Chips</a></li><li><a href="#close">Close button</a></li><li><a href="#collapse">Collapse</a></li><li><a href="#combobox">Combobox</a></li><li><a href="#datepicker">Date picker</a></li><li><a href="#dialog">Dialog</a></li><li><a href="#drawer">Drawer</a></li><li><a href="#fields">Form fields</a></li><li><a href="#floating">Floating labels</a></li><li><a href="#input-group">Input groups and adornments</a></li><li><a href="#range">Range</a></li><li><a href="#list-group">List group</a></li><li><a href="#menu">Menu</a></li><li><a href="#nav">Navs and tabs</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#otp">One-time code</a></li><li><a href="#pagination">Pagination</a></li><li><a href="#placeholders">Placeholders</a></li><li><a href="#popover">Popover</a></li><li><a href="#progress">Progress</a></li><li><a href="#spinners">Spinners</a></li><li><a href="#stepper">Stepper</a></li><li><a href="#strength">Password strength</a></li><li><a href="#tables">Tables</a></li><li><a href="#toast">Toast</a></li><li><a href="#tooltip">Tooltip</a></li></ul>
+        </nav>
+      </aside>
+    </div>
+    <script>
+      // Motion examples: play each one as it scrolls into view, and again with its Replay button
+      const replay = (box) => box.getAnimations({ subtree: true }).forEach((a) => { a.cancel(); a.play(); });
+      const firstSight = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { replay(e.target); firstSight.unobserve(e.target); } }), { threshold: 0.6 });
+      document.querySelectorAll('.gb-motion-demo').forEach((d) => firstSight.observe(d));
+      document.querySelectorAll('.gb-replay').forEach((b) => b.addEventListener('click', () => replay(b.closest('.gb-motion').querySelector('.gb-motion-demo'))));
+      // Demo only: stand-ins for the server
+      window.gbChecks = { username: (v) => new Promise((ok) => setTimeout(() => ok(['admin', 'asha', 'test'].includes(v.toLowerCase()) ? 'That username is taken. Try another one.' : ''), 900)) };
+      const save = (btn, fail) => {
+        const done = window.gbBusy(btn, 'Saving…');
+        setTimeout(() => {
+          done();
+          if (!fail) return window.gbToast('Your changes were saved.');
+          window.gbToast('Could not save your changes. Check your connection and try again.', { type: 'error', action: { label: 'Try again', run: () => save(btn, false) } });
+        }, 900);
+      };
+      document.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); save(b, b.dataset.demo === 'fail'); }));
+      document.getElementById('sReload').addEventListener('click', (e) => {
+        const real = document.getElementById('sReal'), skel = document.getElementById('sSkel'), box = document.getElementById('sMembers'), msg = document.getElementById('sLoadMsg');
+        const done = window.gbBusy(e.currentTarget, 'Loading…');
+        real.hidden = true; skel.hidden = false; box.setAttribute('aria-busy', 'true'); msg.textContent = 'Loading members…';
+        setTimeout(() => { done(); skel.hidden = true; real.hidden = false; box.removeAttribute('aria-busy'); msg.textContent = 'Members loaded.'; }, 1800);
+      });
+    </script>
+  </main>
+
+  <footer class="gb-bandfoot mt-8">
+    <div class="container">
+      <div class="row g-0 gb-cols-split">
+        <div class="col-12 md:col-4 p-6" id="help">
+          <h3>Inside Ion</h3>
+          <ul><li><a href="components.html">Components</a></li><li><a href="components.html#boxes">Block styles</a></li><li><a href="components.html#presets">Colour presets</a></li><li><a href="components.html#states">Feedback states</a></li><li><a href="docs.html">Developer guide</a></li></ul>
+          <h3>Community</h3>
+          <ul><li><a href="about.html">About Ion</a></li><li><a href="events.html">Events</a></li><li><a href="team.html">Volunteers</a></li><li><a href="contact.html">Contact</a></li></ul>
+        </div>
+        <div class="col-12 md:col-4 p-6 position-relative">
+          <img class="gb-foot-art" src="assets/images/newsletter.svg" alt="" width="64" height="48">
+          <h2>From the <b>blog</b></h2>
+          <p class="gb-quote">Want to hear first about new looks and blocks? Our monthly note is short, friendly and free.</p>
+          <a class="btn gb-btn-dark mt-5" href="newsletter.html">Subscribe</a>
+        </div>
+        <div class="col-12 md:col-4 p-6">
+          <h3>Find us around the web</h3>
+          <div class="gb-round"><a href="feed.xml" aria-label="RSS feed"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#i-rss"/></svg></a><a href="https://www.linkedin.com/" aria-label="LinkedIn" rel="noopener"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#i-in"/></svg></a><a href="contact.html" aria-label="Contact form"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#i-at"/></svg></a></div>
+          <h3>Email support</h3>
+          <div class="gb-round mb-3"><a href="mailto:hello@example.com" aria-label="Email support"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg></a></div>
+          <a href="mailto:hello@example.com">hello@example.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="gb-foot-low" id="layout">
+      <div class="container">
+        <div class="row g-6 py-8">
+          <div class="col-12 md:col-4"><h2>Layout <b>options</b></h2><p><i>Grid layouts for each region.</i> Pick from Bootstrap 6's grid to size every block on the page.</p><a class="btn gb-btn-dark" href="components.html#boxes">Read more</a></div>
+          <div class="col-12 md:col-4"><h2>Block <b>styling</b></h2><p>A range of <b>block styles</b> to dress each block on a <b>block-by-block</b> basis.</p><a class="btn gb-btn-dark" href="components.html#boxes">Tell me more</a></div>
+          <div class="col-12 md:col-4"><h2>Accessible <b>by default</b></h2><p>Colours meet <b>WCAG AA</b> contrast, and every control works with a keyboard.</p><a class="btn gb-btn-dark" href="components.html#presets">Tell me more</a></div>
+        </div>
+        <div class="gb-credit text-center pb-8">
+          <p class="mb-0">Ion theme by Ganesh Butcha · free and open source (MIT) · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <button type="button" class="gb-linklike" data-gb-consent-open>Cookie settings</button></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <dialog class="dialog gb-login-dialog" id="loginDialog" aria-labelledby="loginDialogLabel">
+    <form class="gb-panel gb-box4 m-0" method="dialog" data-bs-validate novalidate>
+      <button type="button" class="gb-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      <h2 class="gb-block-title" id="loginDialogLabel">Member <b>login</b></h2>
+      <div class="form-field"><div class="form-floating"><label for="dlgUser">Username</label><input type="text" placeholder=" " class="form-control" id="dlgUser" autocomplete="username" required aria-describedby="dlgUserErr"></div><div class="invalid-feedback" id="dlgUserErr">Enter your username.</div></div>
+      <div class="form-field"><div class="form-floating"><label for="dlgPass">Password</label><input placeholder=" " class="form-control" id="dlgPass" type="password" autocomplete="current-password" required aria-describedby="dlgPassErr"></div><div class="invalid-feedback" id="dlgPassErr">Enter your password.</div></div>
+      <div class="form-field"><input type="checkbox" class="check" id="dlgKeep"><label class="gb-small" for="dlgKeep">Remember me</label></div>
+      <button class="btn gb-btn-dark" type="submit">Log in</button>
+      <ul class="list-unstyled gb-small mt-5 mb-0 d-grid gap-2"><li><a href="register.html">Create an account</a></li><li><a href="remind.html">Forgot your username?</a></li><li><a href="reset.html">Forgot your password?</a></li></ul>
+    </form>
+  </dialog>
+
+  <script type="module" src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/gb-ui.js" defer></script>
+  <script src="assets/js/gb-consent.js" defer></script>
+  <script src="assets/js/gb-mode.js" defer></script>
+  <script src="assets/js/gb-preset.js" defer></script>
+  <script src="assets/js/gb-validate.js" defer></script>
+  <script src="assets/js/gb-inline.js" defer></script>
+  <script src="assets/js/gb-customizer.js" defer></script>
+</body>
+</html>

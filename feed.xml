@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sample feed: replace example.com with your site's address and list your own posts -->
+<rss version="2.0">
+  <channel>
+    <title>Ion community blog</title>
+    <link>https://example.com/blog.html</link>
+    <description>News, guides and stories from Ion members.</description>
+    <language>en</language>
+    <item><title>Starting a neighbourhood garden swap</title><link>https://example.com/article.html</link><guid isPermaLink="false">ion-garden-swap</guid><pubDate>Tue, 08 Dec 2026 09:00:00 +0100</pubDate><description>Seeds, cuttings and a little time: a swap turns spare plants into new friendships.</description></item>
+    <item><title>How we plan the winter market</title><link>https://example.com/article.html</link><guid isPermaLink="false">ion-winter-market</guid><pubDate>Sun, 29 Nov 2026 09:00:00 +0100</pubDate><description>Twelve stalls, one checklist and a shared calendar keep the market calm.</description></item>
+    <item><title>Ten tips for welcoming new members</title><link>https://example.com/article.html</link><guid isPermaLink="false">ion-welcome-tips</guid><pubDate>Tue, 17 Nov 2026 09:00:00 +0100</pubDate><description>A friendly hello, a clear first step and a named contact person make newcomers stay.</description></item>
+    <item><title>A short guide to running good polls</title><link>https://example.com/article.html</link><guid isPermaLink="false">ion-good-polls</guid><pubDate>Fri, 30 Oct 2026 09:00:00 +0100</pubDate><description>One clear question, a closing date and the result shared with everyone.</description></item>
+    <item><title>Group walls are live</title><link>https://example.com/article.html</link><guid isPermaLink="false">ion-group-walls</guid><pubDate>Mon, 12 Oct 2026 09:00:00 +0200</pubDate><description>Every group now has its own wall for news, photos and plans.</description></item>
+  </channel>
+</rss>

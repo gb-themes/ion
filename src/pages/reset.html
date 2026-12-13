@@ -1,0 +1,17 @@
+<!-- title: Reset password -->
+<!-- description: Reset your Ion password: we send a link to your email address. -->
+<!-- robots: noindex -->
+    <div class="row g-6 justify-content-center">
+      <div class="col-12 md:col-10 lg:col-7">
+        <section class="gb-panel gb-form-panel mx-auto">
+          <nav aria-label="Breadcrumb"><ol class="breadcrumb gb-crumbs"><li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">Reset password</span></li></ol></nav>
+          <h1>Reset your <b>password</b></h1>
+          <ol class="gb-steps"><li aria-current="step">Email</li><li>Code</li><li>New password</li></ol>
+          <p class="gb-small">Enter your email address. We will send you a verification code.</p>
+          <form action="reset-confirm.html" data-bs-validate novalidate>
+            <div class="form-field"><div class="form-floating"><label for="sMail">Email</label><input placeholder=" " class="form-control" id="sMail" type="email" autocomplete="email" required aria-describedby="sMailErr"></div><div class="invalid-feedback" id="sMailErr">Enter a valid email address, like name@example.com.</div></div>
+            <button class="btn gb-btn-dark" type="submit">Send code</button>
+          </form>
+        </section>
+      </div>
+    </div>
