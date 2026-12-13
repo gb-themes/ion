@@ -459,8 +459,8 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .text-4xl, .text-5xl {
 @layer components {
   @keyframes gb-rise { from { opacity: 0; translate: 0 .75rem; scale: .98; } }
   /* Uses transform, so a card's own hover lift (translate) still works after it has appeared */
-  /* The fade ends a third of the way in, so text resting near the bottom edge of the screen is at full contrast; the rise carries on */
-  @keyframes gb-reveal { 0% { opacity: 0; transform: translateY(1.25rem); } 35% { opacity: 1; } }
+  /* Rise only, no fade: a block resting half-way in at the bottom edge of the screen keeps its full text contrast */
+  @keyframes gb-reveal { from { transform: translateY(1.25rem); } }
   @keyframes gb-grow { from { scale: 0 1; } }
   @keyframes gb-slide-in { from { opacity: 0; translate: 2rem 0; } }
   @keyframes gb-pop { 40% { scale: 1.15; rotate: -8deg; } }

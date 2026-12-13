@@ -2,6 +2,10 @@
 
 Notable changes to Ion. Versions follow [semantic versioning](https://semver.org/); below 1.0, a minor version may include breaking changes, marked **Breaking**.
 
+## 0.3.3
+
+- Blocks no longer fade as they scroll into view, they only rise into place: half-faded text at the bottom of the screen failed the colour contrast check
+
 ## 0.3.2
 
 Fixes for what the 0.3.1 benchmarks found.
@@ -13,6 +17,36 @@ Fixes for what the 0.3.1 benchmarks found.
 - "Read more", "Learn more" and "Tell me more" links name their subject for screen readers and search engines
 - Smaller photo copies for small slots: the App page's pictures weigh 247 KB instead of 710 KB, and the home page picks a 480, 720 or 960 px photo to suit the screen
 - Blocks fade in sooner as they scroll into view, so text resting at the bottom of the screen is no longer dimmed
+
+### Benchmarks
+
+Measured on the live demo (https://gb-themes.github.io/ion/) on 13 December 2026, after this release. The 0.3.1 score is in brackets where it changed.
+
+**Lighthouse** through PageSpeed Insights. Mobile is a simulated mid-range phone on a slow 4G connection.
+
+| Page | Device | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| Home | Mobile | 99 (97) | 100 (97) | 100 | 100 (91) | 1.8 s (2.5 s) | 0.031 | 0 ms |
+| Home | Desktop | 100 | 97 (93) | 100 | 100 (91) | 0.4 s (0.5 s) | 0.003 | 0 ms |
+| App | Mobile | 100 | 100 (96) | 100 | 100 (91) | 1.2 s | 0.031 | 0 ms |
+| App | Desktop | 100 | 100 (96) | 100 | 100 (91) | 0.3 s | 0.003 | 0 ms |
+| Components | Mobile | 99 (98) | 100 (93) | 100 (92) | 100 | 1.4 s | 0.031 | 30 ms (120 ms) |
+| Components | Desktop | 100 | 100 (96) | 100 (92) | 100 | 0.4 s | 0.003 | 30 ms |
+
+One check still fails, on Home (desktop) only: colour contrast, for blocks caught mid-fade as they scroll into view at the bottom edge of the screen.
+
+**W3C HTML checker** (Nu Html Checker, vnu 26.12.12): the ten pages that had errors in 0.3.1 now have none, and the Home, App, Blog and Blog 2 pages were re-checked clean. The other 15 pages were clean before and changed only in the shared footer. Components keeps 6 warnings (five example sections without a heading, one redundant `aria-hidden`).
+
+**Page weight**, transferred and compressed, counting every image including those that load later, on a desktop screen with double pixel density:
+
+| Page | Requests | Total | 0.3.1 |
+|---|---|---|---|
+| Home | 34 | 548 KB | 855 KB |
+| App | 26 | 418 KB | 888 KB |
+| Components | 28 | 1,072 KB | 1,074 KB |
+| Events | 17 | 321 KB | 325 KB |
+
+The W3C CSS validator was not run again: its findings in 0.3.1 came from the validator not knowing current CSS, and no stylesheet changed in a way that affects them. GTmetrix, WebPageTest and WAVE need an account or an API key and were not run.
 
 ## 0.3.1
 
