@@ -2,6 +2,18 @@
 
 Notable changes to Ion. Versions follow [semantic versioning](https://semver.org/); below 1.0, a minor version may include breaking changes, marked **Breaking**.
 
+## 0.3.2
+
+Fixes for what the 0.3.1 benchmarks found.
+
+- Headings no longer skip a level: the footer's group titles and the Events list are second-level headings (nine pages failed the W3C HTML check), and the Components card and menu examples use fitting levels
+- The Components page's toast example works in the download and the live demo again: packaging had turned its script import into an invalid address, which logged a console error
+- Card pictures keep their proportions (a picture with `width` and `height` attributes was stretched to full height)
+- Links in the footer's credit line are underlined, so colour is not the only sign of a link
+- "Read more", "Learn more" and "Tell me more" links name their subject for screen readers and search engines
+- Smaller photo copies for small slots: the App page's pictures weigh 247 KB instead of 710 KB, and the home page picks a 480, 720 or 960 px photo to suit the screen
+- Blocks fade in sooner as they scroll into view, so text resting at the bottom of the screen is no longer dimmed
+
 ## 0.3.1
 
 - Demo dates show the right weekday (Home, Community, Events, Brand and a Components badge were off by a day)
@@ -9,6 +21,50 @@ Notable changes to Ion. Versions follow [semantic versioning](https://semver.org
 - Footer credit line links to the source on GitHub
 - Cookie banner switched on in the demo; its cookie policy links open the policy in a dialog over the page
 - Toasts and the demo notice move up while the cookie banner is showing, so they no longer cover its buttons
+
+### Benchmarks
+
+Measured on the live demo (https://gb-themes.github.io/ion/) on 13 December 2026.
+
+**Lighthouse** through PageSpeed Insights. Mobile is a simulated mid-range phone on a slow 4G connection.
+
+| Page | Device | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| Home | Mobile | 97 | 97 | 100 | 91 | 2.5 s | 0.031 | 0 ms |
+| Home | Desktop | 100 | 93 | 100 | 91 | 0.5 s | 0.003 | 0 ms |
+| App | Mobile | 100 | 96 | 100 | 91 | 1.2 s | 0.031 | 0 ms |
+| App | Desktop | 100 | 96 | 100 | 91 | 0.3 s | 0.003 | 0 ms |
+| Components | Mobile | 98 | 93 | 92 | 100 | 1.4 s | 0 | 120 ms |
+| Components | Desktop | 100 | 96 | 92 | 100 | 0.3 s | 0.003 | 0 ms |
+
+Where points were lost:
+- The footer's credit-line links stand out by colour only.
+- Generic link texts ("Learn more", "Tell me more").
+- On Components: the heading showcase skips levels, one card picture is stretched, and the console logs an error.
+- Colour contrast was flagged once each, on Home (desktop) and Components (mobile).
+
+**W3C HTML checker** (Nu Html Checker, vnu 26.12.12) on all 29 pages:
+- 19 pages have no errors or warnings.
+- 9 pages have one error, a heading that skips from h1 to h3: 404, events, login, register, remind, reset, reset-complete, reset-confirm and verify.
+- Components has 2 errors, from its heading showcase (h2 followed by h4 and h6) by design, and 6 warnings.
+
+**W3C CSS validator** (CSS level 3 + SVG profile):
+- `custom.css` has no errors.
+- `ion.css` has 1 error and 11 warnings. The error is the validator crashing on a valid rule; the warnings say custom properties aren't checked.
+- `gb-base.css` gives no meaningful result. The validator doesn't know container units (`cqi`, `container-type`), which browsers have supported since 2023: that is 28 errors. It then failed to print another 132 messages.
+
+**Page weight**, transferred and compressed, counting every image including those that load later:
+
+| Page | Requests | Total |
+|---|---|---|
+| Home | 34 | 855 KB |
+| App | 26 | 888 KB |
+| Components | 28 | 1,074 KB |
+| Events | 17 | 325 KB |
+
+Every page loads the same 77 KB of CSS and 89 KB of JavaScript and no web fonts; the rest is images.
+
+GTmetrix, WebPageTest and WAVE need an account or an API key and were not run.
 
 ## 0.3.0
 

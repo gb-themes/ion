@@ -113,6 +113,9 @@
 [data-gb-direction="t"] :is(h2, .h2) { font-size: 1.5rem; }
 [data-gb-direction="t"] :is(h4, .h4) { font-size: 1.25rem; }
 [data-gb-direction="t"] :is(h5, .h5) { font-size: 1.125rem; }
+/* Second-level headings that keep the outline unbroken but read as small titles: footer groups, events in a list */
+[data-gb-direction="t"] .gb-foot-sub { font-size: .875rem; }
+[data-gb-direction="t"] .gb-events h2 { font-size: 1.0625rem; }
 /* Ion component colours live on :root, so gb-band, gb-btn-warm and friends also work under any other look */
 :root, [data-gb-preset="1"] { --gb-link: #1a65a3; --gb-link-dk: #6db6ee; --gb-band: #292927; --gb-band-top: #363835; --gb-module: #2e2f2d; --gb-foot: #1f1f1e; --gb-warm: #f0961e; --gb-warm-hover: #f5a733;
   /* Preset hooks (preset 1 values). Presets at the end of this file change only these. */
@@ -207,7 +210,7 @@ html[data-gb-direction="t"][data-bs-theme="dark"] body { background-image: url("
   /* Two-tier dark footer: columns split by hairlines, then a darker tier and the credit */
   .gb-bandfoot { background: var(--gb-foot-band); color: #999; font-size: .8125rem; }
   .gb-bandfoot :is(h2, h3) { color: #ddd; font-size: 1.125rem; }
-  .gb-bandfoot h3 { font-size: .875rem; font-weight: 700; }
+  .gb-bandfoot :is(h3, .gb-foot-sub) { font-size: .875rem; font-weight: 700; }
   .gb-bandfoot a:not(.btn) { color: var(--gb-on-dark-link); text-decoration: none; }
   .gb-bandfoot a:not(.btn):hover { color: #fff; text-decoration: underline; }
   .gb-bandfoot ul { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1rem; }
@@ -224,6 +227,7 @@ html[data-gb-direction="t"][data-bs-theme="dark"] body { background-image: url("
   .gb-round svg { inline-size: 1.125rem; block-size: 1.125rem; }
   .gb-foot-art { position: absolute; inset: .75rem 1rem auto auto; inline-size: 2.75rem; block-size: auto; opacity: .9; }
   .gb-credit { color: #888; font-size: .75rem; }
+  .gb-bandfoot .gb-credit a { text-decoration: underline; } /* in a line of text, colour alone must not mark a link */
   /* Shared page chrome for the Ion pages */
   .gb-utility-link { border: 0; cursor: pointer; font-family: inherit; }
   .gb-utility > .gb-utility-link:hover { color: #000; background: linear-gradient(#d6d8d9, #c6c8c9); }

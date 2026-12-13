@@ -200,6 +200,8 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .text-4xl, .text-5xl {
   .gb-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .5rem; }
   .gb-preset { display: flex; align-items: center; gap: .625rem; padding: .5rem .625rem; border: 1px solid var(--bs-border-color); border-radius: 4px; background: var(--gb-card-bg); color: var(--bs-fg-body); font-size: .8125rem; text-align: start; cursor: pointer; }
   .gb-preset:hover { border-color: var(--bs-fg-3); }
+  /* Bootstrap sets only the width of a card picture; with width/height attributes it would stretch */
+  .card-img-top, .card-img-bottom { block-size: auto; }
   /* Tooltips follow the page: dark on light, light on dark, in the theme font */
   .tooltip { --bs-tooltip-bg: var(--bs-fg-body); --bs-tooltip-color: var(--bs-bg-body); --bs-tooltip-font-size: .8125rem; pointer-events: none; }
   /* Cookie banner (gb-consent.js): a bar at the foot of the screen that never blocks the page; Accept and Reject look
@@ -340,7 +342,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .text-4xl, .text-5xl {
   .gb-events { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
   .gb-events > li { display: grid; grid-template-columns: auto 1fr auto; gap: .25rem 1.25rem; align-items: center; padding-block-end: 1rem; border-block-end: 1px solid var(--bs-border-color); }
   .gb-events > li:last-child { padding-block-end: 0; border: 0; }
-  .gb-events h3 { margin: 0; font-size: 1.0625rem; }
+  .gb-events :is(h2, h3) { margin: 0; font-size: 1.0625rem; }
   .gb-events p { margin: 0; }
   @media (width < 36rem) { .gb-events > li { grid-template-columns: auto 1fr; } .gb-events .btn { grid-column: 2; justify-self: start; } }
   /* Legal pages: a reading-width column and an "on this page" list that stays in view */
@@ -457,7 +459,8 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .text-4xl, .text-5xl {
 @layer components {
   @keyframes gb-rise { from { opacity: 0; translate: 0 .75rem; scale: .98; } }
   /* Uses transform, so a card's own hover lift (translate) still works after it has appeared */
-  @keyframes gb-reveal { from { opacity: 0; transform: translateY(1.25rem); } }
+  /* The fade ends a third of the way in, so text resting near the bottom edge of the screen is at full contrast; the rise carries on */
+  @keyframes gb-reveal { 0% { opacity: 0; transform: translateY(1.25rem); } 35% { opacity: 1; } }
   @keyframes gb-grow { from { scale: 0 1; } }
   @keyframes gb-slide-in { from { opacity: 0; translate: 2rem 0; } }
   @keyframes gb-pop { 40% { scale: 1.15; rotate: -8deg; } }

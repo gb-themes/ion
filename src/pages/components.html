@@ -560,7 +560,7 @@
 <div class="card">
   <img src="assets/images/photos/ion-garden.jpg" class="card-img-top" alt="" width="960" height="480">
   <div class="card-body">
-    <h4>Garden swap</h4>
+    <h3 class="h4">Garden swap</h3>
     <p>Bring seeds and cuttings, take home something new.</p>
     <a href="events.html" class="btn-solid theme-primary">See the date</a>
   </div>
@@ -570,7 +570,7 @@
           <pre class="gb-code"><code>&lt;div class=&quot;card&quot;&gt;
   &lt;img src=&quot;assets/images/photos/ion-garden.jpg&quot; class=&quot;card-img-top&quot; alt=&quot;&quot; width=&quot;960&quot; height=&quot;480&quot;&gt;
   &lt;div class=&quot;card-body&quot;&gt;
-    &lt;h4&gt;Garden swap&lt;/h4&gt;
+    &lt;h3 class=&quot;h4&quot;&gt;Garden swap&lt;/h3&gt;
     &lt;p&gt;Bring seeds and cuttings, take home something new.&lt;/p&gt;
     &lt;a href=&quot;events.html&quot; class=&quot;btn-solid theme-primary&quot;&gt;See the date&lt;/a&gt;
   &lt;/div&gt;
@@ -581,12 +581,12 @@
             <div class="gb-motion-demo">
 <a class="card hover-lift gb-zoom text-decoration-none" href="events.html">
   <img src="assets/images/photos/ion-garden.jpg" class="card-img-top" alt="" width="960" height="480">
-  <div class="card-body"><h4 class="mb-0">Garden swap</h4></div>
+  <div class="card-body"><h3 class="h4 mb-0">Garden swap</h3></div>
 </a>
             </div>
             <pre class="gb-code"><code>&lt;a class=&quot;card hover-lift gb-zoom text-decoration-none&quot; href=&quot;events.html&quot;&gt;
   &lt;img src=&quot;assets/images/photos/ion-garden.jpg&quot; class=&quot;card-img-top&quot; alt=&quot;&quot; width=&quot;960&quot; height=&quot;480&quot;&gt;
-  &lt;div class=&quot;card-body&quot;&gt;&lt;h4 class=&quot;mb-0&quot;&gt;Garden swap&lt;/h4&gt;&lt;/div&gt;
+  &lt;div class=&quot;card-body&quot;&gt;&lt;h3 class=&quot;h4 mb-0&quot;&gt;Garden swap&lt;/h3&gt;&lt;/div&gt;
 &lt;/a&gt;</code></pre>
           </div>
         </section>
@@ -1033,7 +1033,7 @@
           <div class="gb-example">
 <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" aria-expanded="false">Post options</button>
 <div class="menu">
-  <h6 class="menu-header">This post</h6>
+  <div class="menu-header">This post</div>
   <button class="menu-item" type="button">Edit</button>
   <button class="menu-item" type="button">Pin to the top</button>
   <hr class="menu-divider">
@@ -1042,7 +1042,7 @@
           </div>
           <pre class="gb-code"><code>&lt;button class=&quot;btn-outline theme-secondary&quot; type=&quot;button&quot; data-bs-toggle=&quot;menu&quot; aria-expanded=&quot;false&quot;&gt;Post options&lt;/button&gt;
 &lt;div class=&quot;menu&quot;&gt;
-  &lt;h6 class=&quot;menu-header&quot;&gt;This post&lt;/h6&gt;
+  &lt;div class=&quot;menu-header&quot;&gt;This post&lt;/div&gt;
   &lt;button class=&quot;menu-item&quot; type=&quot;button&quot;&gt;Edit&lt;/button&gt;
   &lt;button class=&quot;menu-item&quot; type=&quot;button&quot;&gt;Pin to the top&lt;/button&gt;
   &lt;hr class=&quot;menu-divider&quot;&gt;
@@ -1427,7 +1427,7 @@
   </div>
 </div>
 <script type="module">
-  import { Toast } from 'assets/vendor/bootstrap/bootstrap.bundle.min.js';
+  import { Toast } from './assets/vendor/bootstrap/bootstrap.bundle.min.js';
   const toast = Toast.getOrCreateInstance(document.getElementById('exToast'));
   document.getElementById('exToastBtn').addEventListener('click', () => toast.show());
 </script>
@@ -1440,7 +1440,7 @@
   &lt;/div&gt;
 &lt;/div&gt;
 &lt;script type=&quot;module&quot;&gt;
-  import { Toast } from &#x27;assets/vendor/bootstrap/bootstrap.bundle.min.js&#x27;;
+  import { Toast } from &#x27;./assets/vendor/bootstrap/bootstrap.bundle.min.js&#x27;;
   const toast = Toast.getOrCreateInstance(document.getElementById(&#x27;exToast&#x27;));
   document.getElementById(&#x27;exToastBtn&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; toast.show());
 &lt;/script&gt;</code></pre>
