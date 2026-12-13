@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!-- Generated from ion/src by build.mjs: edit the source, not this file -->
+<html lang="en" data-gb-demo data-gb-consent data-gb-direction="t" data-gb-currency="EUR" data-gb-locale="de-DE">
+<head>
+  <meta charset="utf-8">
+  <link rel="alternate" type="application/rss+xml" title="Ion community blog" href="feed.xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App · Ion</title>
+  <meta name="description" content="Ion on your phone: sign in, neighbourhood news, events, groups and chats, the tool library and your own page, sized for one hand.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ion">
+  <meta property="og:title" content="App · Ion">
+  <meta property="og:description" content="Ion on your phone: sign in, neighbourhood news, events, groups and chats, the tool library and your own page, sized for one hand.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#292927">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/gb-base.css">
+  <link rel="stylesheet" href="assets/css/ion.css">
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <!-- Apply the saved colour mode and preset before first paint (no flash); no saved choice = Auto, which follows the device -->
+  <meta name="gb-presets" content="Orange|Blue|Brown|Graphite|Rust|Green|Sky|Purple|Red|Yellow">
+  <script>try { const d = document.documentElement, m = localStorage.getItem('gb-mode'), p = localStorage.getItem('gb-preset'); if (m) d.dataset.bsTheme = m; if (p) d.dataset.gbPreset = p; if (p === 'custom') Object.entries(JSON.parse(localStorage.getItem('gb-preset-vars')) ?? {}).forEach(([k, v]) => d.style.setProperty(k, v)); } catch {}</script>
+</head>
+<body>
+  <a class="visually-hidden-focusable gb-skip" href="#main">Skip to content</a>
+  <div class="gb-modes" role="group" aria-label="Colour mode">
+    <button type="button" data-gb-mode="light" aria-pressed="false" title="Light"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg><span class="visually-hidden">Light</span></button>
+    <button type="button" data-gb-mode="dark" aria-pressed="false" title="Dark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10A6 6 0 0 1 6 2.5 6 6 0 1 0 13.5 10z"/></svg><span class="visually-hidden">Dark</span></button>
+    <button type="button" data-gb-mode="auto" aria-pressed="false" title="Auto: follow the device"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" class="fill"/></svg><span class="visually-hidden">Auto</span></button>
+  </div>
+  <header class="gb-band">
+    <nav class="container d-flex align-items-center justify-content-between gap-5" aria-label="Main">
+      <a class="gb-brand" href="index.html" aria-label="Ion home"><svg viewBox="0 0 104 40" width="104" height="40" aria-hidden="true">
+        <svg x="0" y="2" width="36" height="36" viewBox="0 0 40 40" stroke="none"><circle class="gb-brand-mark" cx="20.00" cy="7.50" r="4.75"/><circle class="gb-brand-mark" cx="30.83" cy="13.75" r="4.75"/><circle class="gb-brand-mark" cx="30.83" cy="26.25" r="4.75"/><circle class="gb-brand-mark" cx="20.00" cy="32.50" r="4.75"/><circle class="gb-brand-mark" cx="9.17" cy="26.25" r="4.75"/><circle class="gb-brand-mark" cx="9.17" cy="13.75" r="4.75"/><circle class="gb-brand-dot" cx="20" cy="20" r="4"/></svg>
+        <text x="46" y="31" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-1.4" stroke-opacity=".35" stroke-width=".6" paint-order="stroke">Ion</text>
+      </svg></a>
+      <ul class="nav gb-tabnav d-none lg:d-flex">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <button class="btn-icon gb-btn-dark lg:d-none" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-controls="navDrawer" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <dialog class="drawer drawer-end" id="navDrawer" aria-labelledby="navDrawerLabel">
+        <div class="drawer-header">
+          <h2 class="drawer-title h5" id="navDrawerLabel">Menu</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+        </div>
+        <div class="drawer-body">
+          <ul class="nav flex-column gb-mainnav" data-gb-close>
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="community.html">Community</a></li>
+        <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="archive.html">Archive</a></li>
+        <li class="nav-item"><a class="nav-link" href="search.html">Search</a></li>
+        <li class="nav-item"><a class="nav-link" href="app.html" aria-current="page">App</a></li>
+        <li class="nav-item"><a class="nav-link" href="components.html">Components</a></li>
+        <li class="nav-item"><a class="nav-link" href="brand.html">Brand</a></li>
+        <li class="nav-item"><a class="nav-link" href="docs.html">Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+          </ul>
+        </div>
+      </dialog>
+    </nav>
+    <div class="gb-subnav d-none md:d-block">
+      <ul class="container nav justify-content-end gap-6 py-4">
+        <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="archive.html">Archive</a></li>
+        <li class="nav-item"><a class="nav-link" href="search.html">Search</a></li>
+        <li class="nav-item"><a class="nav-link" href="app.html" aria-current="page">App</a></li>
+        <li class="nav-item"><a class="nav-link" href="components.html">Components</a></li>
+        <li class="nav-item"><a class="nav-link" href="brand.html">Brand</a></li>
+        <li class="nav-item"><a class="nav-link" href="docs.html">Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="gb-utility">
+      <button type="button" class="gb-utility-link" data-bs-toggle="dialog" data-bs-target="#loginDialog">Log in</button>
+    </div>
+  </div>
+
+  <main class="container py-8" id="main">
+    <nav aria-label="Breadcrumb"><ol class="breadcrumb gb-crumbs px-3"><li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Home</a></li><li class="breadcrumb-divider" aria-hidden="true"></li><li class="breadcrumb-item"><span class="breadcrumb-link" aria-current="page">App</span></li></ol></nav>
+    <div class="d-flex flex-column gap-6">
+      <section class="gb-panel">
+        <h1>Ion on your <b>phone</b></h1>
+        <p class="lead gb-measure">What your neighbours are up to, the events coming up, your groups, the tool library and your own page: the same calm Ion, sized for one hand.</p>
+        <p class="gb-small mb-0">Demo page: these screens show a sample app; there is nothing to download.</p>
+      </section>
+      <section class="gb-panel gb-box1 py-8" aria-label="App screens">
+        <div class="gb-phones gb-phones-3">
+          <figure class="gb-phone-fig"><div class="gb-phone" role="img" aria-label="Sign in: one Ion account for the web and the phone"><div class="gb-phone-screen"><div class="gb-phone-bar" aria-hidden="true"><span>9:41</span><span>▴ ◼</span></div><div class="gb-phone-sign"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="7.5" r="4.75"/><circle cx="30.83" cy="13.75" r="4.75"/><circle cx="30.83" cy="26.25" r="4.75"/><circle cx="20" cy="32.5" r="4.75"/><circle cx="9.17" cy="26.25" r="4.75"/><circle cx="9.17" cy="13.75" r="4.75"/><circle cx="20" cy="20" r="4"/></svg><div class="gb-phone-head"><b>Welcome back</b></div><p class="gb-phone-sub">Sign in to your neighbourhood</p></div><div class="gb-phone-field">Email<span>asha@example.com</span></div><div class="gb-phone-field">Password<span>••••••••••</span></div><div class="gb-phone-btn">Sign in</div><p class="gb-phone-more"><u>Forgot your password?</u></p><p class="gb-phone-more mt-auto">New here? <u>Create an account</u></p></div></div><figcaption>Sign in: one Ion account for the web and the phone</figcaption></figure>
+          <figure class="gb-phone-fig"><div class="gb-phone" role="img" aria-label="Home: what neighbours did today"><div class="gb-phone-screen"><div class="gb-phone-bar" aria-hidden="true"><span>9:41</span><span>▴ ◼</span></div><div class="gb-phone-head"><b>Good evening, Asha</b></div><p class="gb-phone-sub">4 new since this morning</p><ul class="gb-phone-feed"><li><img src="assets/images/members/member-05.jpg" alt="" width="44" height="44"><span><b>Ella R.</b> joined Gardeners<small>2 min ago</small></span></li><li><img src="assets/images/members/member-02.jpg" alt="" width="44" height="44"><span><b>Ben K.</b> replied: “I have a ladder!”<small>15 min ago</small></span></li><li><img src="assets/images/members/member-08.jpg" alt="" width="44" height="44"><span><b>Chloé</b> shared 12 photos from the market<small>1 h ago</small></span></li><li><img src="assets/images/members/member-11.jpg" alt="" width="44" height="44"><span><b>Omar S.</b> needs a drill for Saturday<small>3 h ago</small></span></li></ul><div class="gb-phone-tabs" aria-hidden="true"><b>Home</b><span>Events</span><span>Groups</span><span>Me</span></div></div></div><figcaption>Home: what neighbours did today</figcaption></figure>
+          <figure class="gb-phone-fig"><div class="gb-phone gb-phone-dark" role="img" aria-label="Notifications in dark mode: replies, reminders and invitations"><div class="gb-phone-screen"><div class="gb-phone-bar" aria-hidden="true"><span>9:41</span><span>▴ ◼</span></div><div class="gb-phone-head"><b>Notifications</b></div><p class="gb-phone-sub">2 new</p><ul class="gb-phone-feed"><li class="new"><img src="assets/images/members/member-02.jpg" alt="" width="44" height="44"><span><b>Ben K.</b> replied to your post<small>Just now</small></span></li><li class="new"><span class="gb-date"><span>Dec</span><b>14</b></span><span><b>Winter market</b> starts tomorrow at 10:00<small>1 h ago</small></span></li><li><img src="assets/images/members/member-05.jpg" alt="" width="44" height="44"><span><b>Ella R.</b> invited you to Gardeners<small>Yesterday</small></span></li><li><img src="assets/images/members/member-08.jpg" alt="" width="44" height="44"><span><b>Chloé</b> liked your photo<small>Yesterday</small></span></li></ul><div class="gb-phone-tabs" aria-hidden="true"><span>Home</span><span>Events</span><span>Groups</span><b>Me</b></div></div></div><figcaption>Notifications in dark mode: replies, reminders and invitations</figcaption></figure>
+          <figure class="gb-phone-fig"><div class="gb-phone" role="img" aria-label="Events: what’s coming up, with the ones you go to"><div class="gb-phone-screen"><div class="gb-phone-bar" aria-hidden="true"><span>9:41</span><span>▴ ◼</span></div><div class="gb-phone-head"><b>Coming up</b></div><p class="gb-phone-sub">5 events near you</p><ul class="gb-phone-cards"><li><span class="gb-date"><span>Dec</span><b>14</b></span><span><b>Winter market</b><small>10:00, Town square</small></span><em>Going</em></li><li><span class="gb-date"><span>Dec</span><b>18</b></span><span><b>Bike repair</b><small>17:00, Hall basement</small></span></li><li><span class="gb-date"><span>Dec</span><b>20</b></span><span><b>Carol singing</b><small>18:00, Church steps</small></span><em>Going</em></li><li><span class="gb-date"><span>Jan</span><b>09</b></span><span><b>Book club</b><small>19:30, Library</small></span></li><li><span class="gb-date"><span>Jan</span><b>17</b></span><span><b>Garden planning</b><small>11:00, Garden shed</small></span></li></ul><div class="gb-phone-tabs" aria-hidden="true"><span>Home</span><b>Events</b><span>Groups</span><span>Me</span></div></div></div><figcaption>Events: what’s coming up, with the ones you go to</figcaption></figure>
+          <figure class="gb-phone-fig"><div class="gb-phone" role="img" aria-label="Event details: who is going, and your place"><div class="gb-phone-screen"><div class="gb-phone-bar" aria-hidden="true"><span>9:41</span><span>▴ ◼</span></div><img class="gb-phone-pic" src="assets/images/photos/ion-market.jpg" alt="" width="240" height="150"><div class="gb-phone-head"><b>Winter market</b></div><p class="gb-phone-sub">14 Dec, 10:00, Town square</p><p class="m-0">Stalls, warm apple juice and the choir at noon. Bring a bag.</p><div class="gb-phone-faces"><img src="assets/images/members/member-05.jpg" alt="" width="36" height="36"><img src="assets/images/members/member-02.jpg" alt="" width="36" height="36"><img src="assets/images/members/member-08.jpg" alt="" width="36" height="36"><img src="assets/images/members/member-11.jpg" alt="" width="36" height="36"><span><b>24 going</b></span></div><div class="gb-phone-btn">You’re going ✓</div><div class="gb-phone-tabs" aria-hidden="true"><span>Home</span><b>Events</b><span>Groups</span><span>Me</span></div></div></div><figcaption>Event details: who is going, and your place</figcaption></figure>
+          <figure class="gb-phone-fig"><div class="gb-phone" role="img" aria-label="Groups: yours, with what’s new in each"><div class="gb-phone-screen"><div class="gb-phone-bar" aria-hidden="true"><span>9:41</span><span>▴ ◼</span></div><div class="gb-phone-head"><b>Your groups</b></div><div class="gb-phone-find">Search groups…</div><ul class="gb-phone-cards"><li><img src="assets/images/photos/ion-garden.jpg" alt="" width="88" height="88"><span><b>Gardeners</b><small>86 members</small></span><em>3 new</em></li><li><img src="assets/images/photos/ion-hall.jpg" alt="" width="88" height="88"><span><b>Choir</b><small>41 members</small></span><em>1 new</em></li><li><img src="assets/images/photos/ion-welcome.jpg" alt="" width="88" height="88"><span><b>New neighbours</b><small>120 members</small></span></li><li><img src="assets/images/photos/ion-picnic.jpg" alt="" width="88" height="88"><span><b>Families</b><small>64 members</small></span></li></ul><div class="gb-phone-tabs" aria-hidden="true"><span>Home</span><span>Events</span><b>Groups</b><span>Me</span></div></div></div><figcaption>Groups: yours, with what’s new in each</figcaption></figure>
+          <figure class="gb-phone-fig"><div class="gb-phone" role="img" aria-label="Group chat: the Gardeners planning Saturday"><div class="gb-phone-screen"><div class="gb-phone-bar" aria-hidden="true"><span>9:41</span><span>▴ ◼</span></div><div class="gb-phone-head"><b>Gardeners</b></div><p class="gb-phone-sub">86 members, 5 online</p><ul class="gb-phone-chat"><li><b>Ella</b>Who has spare seed trays?</li><li class="me">Six here, I’ll bring them Saturday</li><li><b>Ben</b>Compost arrives Monday 🌱</li><li class="me">Perfect, thanks!</li></ul><div class="gb-phone-input">Message Gardeners…</div></div></div><figcaption>Group chat: the Gardeners planning Saturday</figcaption></figure>
+          <figure class="gb-phone-fig"><div class="gb-phone" role="img" aria-label="Tool library: borrow from neighbours"><div class="gb-phone-screen"><div class="gb-phone-bar" aria-hidden="true"><span>9:41</span><span>▴ ◼</span></div><div class="gb-phone-head"><b>Tool library</b></div><p class="gb-phone-sub">120 tools to borrow</p><div class="gb-phone-find">Search tools…</div><ul class="gb-phone-cards"><li><span><b>Ladder, 3 m</b><small>Lent by Ben K.</small></span><em>Free</em></li><li><span><b>Cordless drill</b><small>With Omar until Sat</small></span><em class="off">On loan</em></li><li><span><b>Hedge trimmer</b><small>Tool shed</small></span><em>Free</em></li><li><span><b>Wallpaper steamer</b><small>With Chloé until Tue</small></span><em class="off">On loan</em></li></ul><div class="gb-phone-tabs" aria-hidden="true"><b>Home</b><span>Events</span><span>Groups</span><span>Me</span></div></div></div><figcaption>Tool library: borrow from neighbours</figcaption></figure>
+          <figure class="gb-phone-fig"><div class="gb-phone gb-phone-dark" role="img" aria-label="Your page in dark mode: groups, events and reminders"><div class="gb-phone-screen"><div class="gb-phone-bar" aria-hidden="true"><span>9:41</span><span>▴ ◼</span></div><div class="gb-phone-me"><img src="assets/images/members/member-01.jpg" alt="" width="88" height="88"><b>Asha</b><p class="gb-phone-sub">Member since 2021</p></div><dl class="gb-phone-stats"><div><dt>Groups</dt><dd class="m-0"><b>3</b></dd></div><div><dt>Events</dt><dd class="m-0"><b>12</b></dd></div><div><dt>Posts</dt><dd class="m-0"><b>48</b></dd></div></dl><ul class="gb-phone-settings"><li>Event reminders<i class="on"></i></li><li>New replies<i class="on"></i></li><li>Weekly digest<i></i></li></ul><div class="gb-phone-tabs" aria-hidden="true"><span>Home</span><span>Events</span><span>Groups</span><b>Me</b></div></div></div><figcaption>Your page in dark mode: groups, events and reminders</figcaption></figure>
+        </div>
+      </section>
+      <div class="row g-6">
+        <div class="col-12 md:col-4"><section class="gb-panel h-100"><h2 class="gb-block-title">One <b>hand</b></h2><p class="mb-0">Every action sits within reach of your thumb, and the tabs at the bottom never move.</p></section></div>
+        <div class="col-12 md:col-4"><section class="gb-panel h-100"><h2 class="gb-block-title">Never <b>miss</b> it</h2><p class="mb-0">A reminder the evening before each event you go to, and nothing else unless you ask.</p></section></div>
+        <div class="col-12 md:col-4"><section class="gb-panel gb-box4 h-100"><h2 class="gb-block-title">Join <b>today</b></h2><p>The app uses your Ion account: one login for the web and the phone.</p><a class="btn gb-btn-light" href="register.html">Create an account</a></section></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="gb-bandfoot mt-8">
+    <div class="container">
+      <div class="row g-0 gb-cols-split">
+        <div class="col-12 md:col-4 p-6" id="help">
+          <h3>Inside Ion</h3>
+          <ul><li><a href="components.html">Components</a></li><li><a href="components.html#boxes">Block styles</a></li><li><a href="components.html#presets">Colour presets</a></li><li><a href="components.html#states">Feedback states</a></li><li><a href="docs.html">Developer guide</a></li></ul>
+          <h3>Community</h3>
+          <ul><li><a href="about.html">About Ion</a></li><li><a href="events.html">Events</a></li><li><a href="team.html">Volunteers</a></li><li><a href="contact.html">Contact</a></li></ul>
+        </div>
+        <div class="col-12 md:col-4 p-6 position-relative">
+          <img class="gb-foot-art" src="assets/images/newsletter.svg" alt="" width="64" height="48">
+          <h2>From the <b>blog</b></h2>
+          <p class="gb-quote">Want to hear first about new looks and blocks? Our monthly note is short, friendly and free.</p>
+          <a class="btn gb-btn-dark mt-5" href="newsletter.html">Subscribe</a>
+        </div>
+        <div class="col-12 md:col-4 p-6">
+          <h3>Find us around the web</h3>
+          <div class="gb-round"><a href="feed.xml" aria-label="RSS feed"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#i-rss"/></svg></a><a href="https://www.linkedin.com/" aria-label="LinkedIn" rel="noopener"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#i-in"/></svg></a><a href="contact.html" aria-label="Contact form"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#i-at"/></svg></a></div>
+          <h3>Email support</h3>
+          <div class="gb-round mb-3"><a href="mailto:hello@example.com" aria-label="Email support"><svg aria-hidden="true"><use href="assets/icons/sprite.svg#i-mail"/></svg></a></div>
+          <a href="mailto:hello@example.com">hello@example.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="gb-foot-low" id="layout">
+      <div class="container">
+        <div class="row g-6 py-8">
+          <div class="col-12 md:col-4"><h2>Layout <b>options</b></h2><p><i>Grid layouts for each region.</i> Pick from Bootstrap 6's grid to size every block on the page.</p><a class="btn gb-btn-dark" href="components.html#boxes">Read more</a></div>
+          <div class="col-12 md:col-4"><h2>Block <b>styling</b></h2><p>A range of <b>block styles</b> to dress each block on a <b>block-by-block</b> basis.</p><a class="btn gb-btn-dark" href="components.html#boxes">Tell me more</a></div>
+          <div class="col-12 md:col-4"><h2>Accessible <b>by default</b></h2><p>Colours meet <b>WCAG AA</b> contrast, and every control works with a keyboard.</p><a class="btn gb-btn-dark" href="components.html#presets">Tell me more</a></div>
+        </div>
+        <div class="gb-credit text-center pb-8">
+          <p class="mb-0">Ion theme by Ganesh Butcha · free and open source (MIT) · <a href="https://github.com/gb-themes/ion" rel="noopener">Source on GitHub</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <button type="button" class="gb-linklike" data-gb-consent-open>Cookie settings</button></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <dialog class="dialog gb-login-dialog" id="loginDialog" aria-labelledby="loginDialogLabel">
+    <form class="gb-panel gb-box4 m-0" method="dialog" data-bs-validate novalidate>
+      <button type="button" class="gb-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      <h2 class="gb-block-title" id="loginDialogLabel">Member <b>login</b></h2>
+      <div class="form-field"><div class="form-floating"><label for="dlgUser">Username</label><input type="text" placeholder=" " class="form-control" id="dlgUser" autocomplete="username" required aria-describedby="dlgUserErr"></div><div class="invalid-feedback" id="dlgUserErr">Enter your username.</div></div>
+      <div class="form-field"><div class="form-floating"><label for="dlgPass">Password</label><input placeholder=" " class="form-control" id="dlgPass" type="password" autocomplete="current-password" required aria-describedby="dlgPassErr"></div><div class="invalid-feedback" id="dlgPassErr">Enter your password.</div></div>
+      <div class="form-field"><input type="checkbox" class="check" id="dlgKeep"><label class="gb-small" for="dlgKeep">Remember me</label></div>
+      <button class="btn gb-btn-dark" type="submit">Log in</button>
+      <ul class="list-unstyled gb-small mt-5 mb-0 d-grid gap-2"><li><a href="register.html">Create an account</a></li><li><a href="remind.html">Forgot your username?</a></li><li><a href="reset.html">Forgot your password?</a></li></ul>
+    </form>
+  </dialog>
+
+  <script type="module" src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/gb-ui.js" defer></script>
+  <script src="assets/js/gb-consent.js" defer></script>
+  <script src="assets/js/gb-mode.js" defer></script>
+  <script src="assets/js/gb-preset.js" defer></script>
+  <script src="assets/js/gb-validate.js" defer></script>
+  <script src="assets/js/gb-inline.js" defer></script>
+  <script src="assets/js/gb-customizer.js" defer></script>
+</body>
+</html>

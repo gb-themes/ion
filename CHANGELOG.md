@@ -2,6 +2,14 @@
 
 Notable changes to Ion. Versions follow [semantic versioning](https://semver.org/); below 1.0, a minor version may include breaking changes, marked **Breaking**.
 
+## 0.3.1
+
+- Demo dates show the right weekday (Home, Community, Events, Brand and a Components badge were off by a day)
+- New App page: nine live phone screens (sign in, home feed, notifications, events, event details, groups, group chat, tool library, your own page), linked from the menu and the home page; a Phone screens section on the Components page, where the same frame also holds your own app screenshot (`.gb-phone-shot`)
+- Footer credit line links to the source on GitHub
+- Cookie banner switched on in the demo; its cookie policy links open the policy in a dialog over the page
+- Toasts and the demo notice move up while the cookie banner is showing, so they no longer cover its buttons
+
 ## 0.3.0
 
 - New Components page: every Ion block and Bootstrap 6 element, live, with code to copy and a motion example for each

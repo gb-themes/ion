@@ -62,7 +62,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .text-4xl, .text-5xl {
   .gb-error-summary a { color: inherit; font-weight: 600; }
 
   /* Toasts (gbToast): bottom corner, above everything, readable in both modes; errors carry a red edge */
-  .gb-toasts { position: fixed; inset: auto 1rem 1rem auto; z-index: 1090; display: grid; gap: .5rem; inline-size: min(24rem, calc(100vw - 2rem)); }
+  .gb-toasts { position: fixed; inset: auto 1rem calc(1rem + var(--gb-consent-h, 0px)) auto; z-index: 1090; display: grid; gap: .5rem; inline-size: min(24rem, calc(100vw - 2rem)); }
   .gb-toast { display: flex; flex-direction: row; align-items: center; gap: .5rem; max-inline-size: none; inline-size: 100%; background: var(--gb-card-bg, var(--bs-bg-body)); color: var(--bs-fg-body);
     border: 1px solid var(--bs-border-color); border-inline-start-width: 4px; border-radius: 4px; box-shadow: 0 6px 18px rgb(0 0 0 / 25%); }
   .gb-toast-success { border-inline-start-color: var(--bs-success-bg); }
@@ -213,6 +213,8 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .text-4xl, .text-5xl {
   .gb-consent-dialog { padding: 0; border: 0; background: transparent; inline-size: min(32rem, calc(100vw - 2rem)); overflow: visible; }
   .gb-consent-dialog .form-field { margin-block: 1rem; }
   .gb-consent-dialog .gb-consent-actions { margin-block-start: 1.5rem; }
+  .gb-policy-dialog { inline-size: min(46rem, calc(100vw - 2rem)); }
+  .gb-policy-dialog > .gb-panel { max-block-size: calc(100dvh - 3rem); overflow: auto; }
   /* People (team pages): avatar, name, role and one line each; the avatar lifts on hover like other pictures */
   .gb-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
   .gb-people > li { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; align-items: start; }
@@ -234,10 +236,15 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .text-4xl, .text-5xl {
   .gb-product .btn { margin-block-start: auto; align-self: flex-start; }
   /* App screens: phones drawn in CSS around real, readable HTML. Colours come from the theme, so presets and dark
      mode carry through; a .gb-phone-dark phone shows the dark look whatever the page uses */
+  .gb-phones-3 { max-inline-size: 50rem; margin-inline: auto; } /* nine screens: three rows of three, never four and a lone one */
   .gb-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 2rem 1.5rem; justify-items: center; }
   .gb-phone-fig { margin: 0; inline-size: min(100%, 15rem); container-type: inline-size; text-align: center; }
   .gb-phone-fig figcaption { margin-block-start: .75rem; font-size: .8125rem; color: var(--bs-fg-2); }
   .gb-phone { aspect-ratio: 9 / 19; padding: 3.5cqi; border-radius: 14cqi; background: #1b1c1e; box-shadow: inset 0 0 0 1px #444, 0 24px 40px -18px rgb(0 0 0 / 55%); transition: translate .3s, rotate .3s; }
+  /* Or your own app's screenshot: any 9:19 image (e.g. 1170 x 2532) fills the screen, cropped from the top if taller */
+  .gb-phone-shot { display: block; inline-size: 100%; block-size: 100%; border-radius: 11cqi; object-fit: cover; object-position: top; }
+  .gb-phone:has(> .gb-phone-shot) { position: relative; }
+  .gb-phone:has(> .gb-phone-shot)::after { content: ""; position: absolute; inset: 6.5cqi auto auto 50%; inline-size: 28cqi; block-size: 7cqi; margin-inline-start: -14cqi; border-radius: 4cqi; background: #1b1c1e; }
   .gb-phone-fig:hover .gb-phone { translate: 0 -6px; rotate: -1.5deg; }
   .gb-phone-screen { position: relative; display: flex; flex-direction: column; gap: 4cqi; block-size: 100%; padding: 4cqi 6cqi; overflow: hidden; border-radius: 11cqi;
     background: var(--bs-bg-body); color: var(--bs-fg-body); font-size: 5.6cqi; line-height: 1.35; text-align: start; }
@@ -268,6 +275,41 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .text-4xl, .text-5xl {
   .gb-phone-settings i::after { content: ""; position: absolute; inset: .8cqi auto .8cqi .8cqi; aspect-ratio: 1; border-radius: 50%; background: #fff; transition: translate .2s; }
   .gb-phone-settings i.on { background: var(--gb-acc-bot, var(--bs-primary-bg)); }
   .gb-phone-settings i.on::after { translate: 4.5cqi 0; }
+  /* Community screens: activity feed, cards (events, groups, things to borrow), event details, a member's own page and
+     the app's tab bar */
+  .gb-phone-feed, .gb-phone-cards { display: grid; gap: 3cqi; margin: 0; padding: 0; list-style: none; }
+  .gb-phone-feed li, .gb-phone-cards li { display: flex; gap: 3cqi; align-items: center; }
+  .gb-phone-cards li { padding: 2.5cqi; border-radius: 4cqi; background: var(--bs-bg-2, color-mix(in oklab, var(--bs-fg-body) 5%, transparent)); }
+  .gb-phone-feed img, .gb-phone-me img { flex: none; inline-size: 11cqi; block-size: 11cqi; border-radius: 50%; object-fit: cover; }
+  :is(.gb-phone-feed, .gb-phone-cards) small { display: block; color: var(--bs-fg-2); font-size: 4.4cqi; }
+  .gb-phone-cards em { flex: none; margin-inline-start: auto; padding: 1cqi 2.5cqi; border-radius: 3cqi; background: var(--gb-acc-bot, var(--bs-primary-bg)); color: var(--gb-acc-fg, #fff);
+    font-size: 4cqi; font-style: normal; font-weight: 700; }
+  .gb-phone-cards img { flex: none; inline-size: 12cqi; block-size: 12cqi; border-radius: 3cqi; object-fit: cover; }
+  .gb-phone-cards em.off { background: none; color: var(--bs-fg-2); box-shadow: inset 0 0 0 1px var(--bs-border-color); }
+  .gb-phone-feed li.new::after { content: ""; flex: none; margin-inline-start: auto; inline-size: 2.5cqi; block-size: 2.5cqi; border-radius: 50%; background: var(--gb-acc-bot, var(--bs-primary-bg)); }
+  .gb-phone-pic { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; border-radius: 4cqi; object-fit: cover; }
+  .gb-phone-faces { display: flex; align-items: center; font-size: 4.6cqi; }
+  .gb-phone-faces img { inline-size: 9cqi; block-size: 9cqi; margin-inline-end: -2.5cqi; border: .6cqi solid var(--bs-bg-body); border-radius: 50%; object-fit: cover; }
+  .gb-phone-faces span { margin-inline-start: 5cqi; }
+  .gb-phone-btn { padding: 3cqi; border-radius: 4cqi; background: var(--gb-acc-bot, var(--bs-primary-bg)); color: var(--gb-acc-fg, #fff); font-weight: 700; text-align: center; }
+  .gb-phone-find { padding: 2.5cqi 4cqi; border: 1px solid var(--bs-border-color); border-radius: 6cqi; color: var(--bs-fg-2); }
+  .gb-phone-sign { display: grid; justify-items: center; gap: 1cqi; margin-block: 6cqi 2cqi; text-align: center; }
+  .gb-phone-sign svg { inline-size: 16cqi; block-size: 16cqi; fill: var(--bs-heading-color); }
+  .gb-phone-sign svg :last-child { fill: var(--gb-acc-bot, var(--bs-primary-bg)); }
+  .gb-phone-field { display: grid; gap: 1cqi; font-size: 4.4cqi; color: var(--bs-fg-2); }
+  .gb-phone-field span { padding: 2.5cqi 3.5cqi; border: 1px solid var(--bs-border-color); border-radius: 3cqi; background: var(--gb-card-bg, var(--bs-bg-body)); color: var(--bs-fg-body); font-size: 5cqi; }
+  .gb-phone-more { margin: 0; text-align: center; font-size: 4.6cqi; color: var(--bs-fg-2); }
+  .gb-phone-more u { color: var(--bs-link-color); }
+  .gb-phone .gb-date { flex: none; inline-size: 12cqi; border-radius: 2cqi; }
+  .gb-phone .gb-date span { font-size: 3.4cqi; padding: .8cqi 0; }
+  .gb-phone .gb-date b { font-size: 6cqi; padding: 1.2cqi 0; }
+  .gb-phone-me { display: grid; justify-items: center; gap: 1cqi; text-align: center; }
+  .gb-phone-me img { inline-size: 24cqi; block-size: 24cqi; }
+  .gb-phone-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; text-align: center; font-size: 4.4cqi; color: var(--bs-fg-2); }
+  .gb-phone-stats b { display: block; font-size: 7cqi; color: var(--bs-heading-color); }
+  .gb-phone-tabs { display: flex; justify-content: space-around; margin: auto -6cqi -4cqi; padding: 3cqi 0 6cqi; border-block-start: 1px solid var(--bs-border-color);
+    font-size: 4.2cqi; color: var(--bs-fg-2); }
+  .gb-phone-tabs b { color: var(--bs-heading-color); text-decoration: underline 0.8cqi var(--gb-acc-bot, var(--bs-primary-bg)); text-underline-offset: 1.5cqi; }
   /* Shop item: cover beside text, formats as choosable chips (real radio buttons) */
   .gb-shop-item { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; }
   @media (width < 36rem) { .gb-shop-item { grid-template-columns: 1fr; } }

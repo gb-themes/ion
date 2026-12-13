@@ -190,6 +190,24 @@
             <pre class="gb-code"><code>&lt;p class=&quot;gb-rise mb-0&quot;&gt;The pane’s content rises in.&lt;/p&gt;</code></pre>
           </div>
         </section>
+        <section class="gb-comp" id="phones">
+          <h2>Phone screens</h2>
+          <p class="gb-small">Phones drawn in CSS around real HTML, so presets and dark mode carry through. Parts: <code>.gb-phone-sign</code> with <code>.gb-phone-field</code> and <code>.gb-phone-btn</code>, <code>.gb-phone-feed</code>, <code>.gb-phone-cards</code>, <code>.gb-phone-pic</code>, <code>.gb-phone-faces</code>, <code>.gb-phone-find</code>, <code>.gb-phone-chat</code>, <code>.gb-phone-me</code> with <code>.gb-phone-stats</code>, <code>.gb-phone-settings</code>, <code>.gb-phone-tabs</code>; <code>.gb-phone-dark</code> shows the dark look. All nine screens are on the <a href="app.html">App page</a>. Have a real app? Put its screenshot in the frame with <code>.gb-phone-shot</code>: any 9:19 image (an iPhone’s 1170 × 2532 works), cropped from the top if taller.</p>
+          <div class="gb-example">
+<div class="gb-phones"><figure class="gb-phone-fig"><div class="gb-phone" role="img" aria-label="Events: what’s coming up"><div class="gb-phone-screen"><div class="gb-phone-bar" aria-hidden="true"><span>9:41</span><span>▴ ◼</span></div><div class="gb-phone-head"><b>Coming up</b></div><ul class="gb-phone-cards"><li><span class="gb-date"><span>Dec</span><b>14</b></span><span><b>Winter market</b><small>10:00, Town square</small></span><em>Going</em></li><li><span class="gb-date"><span>Dec</span><b>18</b></span><span><b>Bike repair</b><small>17:00, Hall basement</small></span></li></ul><div class="gb-phone-tabs" aria-hidden="true"><span>Home</span><b>Events</b><span>Me</span></div></div></div><figcaption>Live HTML: follows presets and dark mode</figcaption></figure><figure class="gb-phone-fig"><div class="gb-phone"><img class="gb-phone-shot" src="assets/images/screens/event-details.jpg" alt="Event details screen: the winter market, 24 going, and a You’re going button" width="390" height="823" loading="lazy"></div><figcaption>Your app’s screenshot in the same frame</figcaption></figure></div>
+          </div>
+          <pre class="gb-code"><code>&lt;figure class=&quot;gb-phone-fig&quot;&gt;&lt;div class=&quot;gb-phone&quot; role=&quot;img&quot; aria-label=&quot;Events: what’s coming up&quot;&gt;&lt;div class=&quot;gb-phone-screen&quot;&gt;
+  &lt;div class=&quot;gb-phone-bar&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;9:41&lt;/span&gt;&lt;span&gt;▴ ◼&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;gb-phone-head&quot;&gt;&lt;b&gt;Coming up&lt;/b&gt;&lt;/div&gt;
+  &lt;ul class=&quot;gb-phone-cards&quot;&gt;&lt;li&gt;&lt;span class=&quot;gb-date&quot;&gt;&lt;span&gt;Dec&lt;/span&gt;&lt;b&gt;14&lt;/b&gt;&lt;/span&gt;&lt;span&gt;&lt;b&gt;Winter market&lt;/b&gt;&lt;small&gt;10:00, Town square&lt;/small&gt;&lt;/span&gt;&lt;em&gt;Going&lt;/em&gt;&lt;/li&gt;&lt;/ul&gt;
+  &lt;div class=&quot;gb-phone-tabs&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;Home&lt;/span&gt;&lt;b&gt;Events&lt;/b&gt;&lt;span&gt;Me&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;figcaption&gt;Events: what’s coming up&lt;/figcaption&gt;&lt;/figure&gt;
+
+&lt;!-- Your own screenshot --&gt;
+&lt;figure class=&quot;gb-phone-fig&quot;&gt;&lt;div class=&quot;gb-phone&quot;&gt;
+  &lt;img class=&quot;gb-phone-shot&quot; src=&quot;assets/images/screens/event-details.jpg&quot; alt=&quot;Event details screen: …&quot; width=&quot;390&quot; height=&quot;823&quot; loading=&quot;lazy&quot;&gt;
+&lt;/div&gt;&lt;figcaption&gt;Event details&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+        </section>
         <section class="gb-comp" id="presets">
           <h2>Colour presets and modes</h2>
           <p class="gb-small">Ten colour sets for the whole site, each AA-checked in light and dark mode.</p>
@@ -752,10 +770,10 @@
           <div class="gb-motion">
             <p class="gb-small mb-0"><b>Motion.</b> Pop the chosen date into the summary.</p>
             <div class="gb-motion-demo">
-<span class="badge badge-subtle theme-primary animation-pop">Sat, 20 Dec</span>
+<span class="badge badge-subtle theme-primary animation-pop">Sun, 20 Dec</span>
             </div>
             <button type="button" class="btn gb-btn-light btn-sm gb-replay">Replay</button>
-            <pre class="gb-code"><code>&lt;span class=&quot;badge badge-subtle theme-primary animation-pop&quot;&gt;Sat, 20 Dec&lt;/span&gt;</code></pre>
+            <pre class="gb-code"><code>&lt;span class=&quot;badge badge-subtle theme-primary animation-pop&quot;&gt;Sun, 20 Dec&lt;/span&gt;</code></pre>
           </div>
         </section>
         <section class="gb-comp" id="dialog">
@@ -1451,7 +1469,7 @@
         <nav class="gb-panel gb-toc" aria-label="On this page">
           <h2 class="gb-block-title">On this <b>page</b></h2>
           <p class="gb-small fw-bold mb-1"><a href="#ion">Ion blocks</a></p>
-          <ul><li><a href="#type">Type and text</a></li><li><a href="#notes">Notes</a></li><li><a href="#boxes">Block styles</a></li><li><a href="#titles">Title styles</a></li><li><a href="#noticeboxes">Notice boxes</a></li><li><a href="#modifiers">Block modifiers</a></li><li><a href="#block-tabs">Tabs in a block</a></li><li><a href="#presets">Colour presets and modes</a></li><li><a href="#states">Feedback states</a></li></ul>
+          <ul><li><a href="#type">Type and text</a></li><li><a href="#notes">Notes</a></li><li><a href="#boxes">Block styles</a></li><li><a href="#titles">Title styles</a></li><li><a href="#noticeboxes">Notice boxes</a></li><li><a href="#modifiers">Block modifiers</a></li><li><a href="#block-tabs">Tabs in a block</a></li><li><a href="#phones">Phone screens</a></li><li><a href="#presets">Colour presets and modes</a></li><li><a href="#states">Feedback states</a></li></ul>
           <p class="gb-small fw-bold mb-1 mt-4"><a href="#bootstrap">Bootstrap 6 elements</a></p>
           <ul><li><a href="#accordion">Accordion</a></li><li><a href="#alerts">Alerts</a></li><li><a href="#avatars">Avatars</a></li><li><a href="#badges">Badges</a></li><li><a href="#breadcrumb">Breadcrumb</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#button-toggles">Toggle buttons and groups</a></li><li><a href="#cards">Cards</a></li><li><a href="#carousel">Carousel</a></li><li><a href="#checks">Checkboxes, radios and switches</a></li><li><a href="#chips">Chips</a></li><li><a href="#close">Close button</a></li><li><a href="#collapse">Collapse</a></li><li><a href="#combobox">Combobox</a></li><li><a href="#datepicker">Date picker</a></li><li><a href="#dialog">Dialog</a></li><li><a href="#drawer">Drawer</a></li><li><a href="#fields">Form fields</a></li><li><a href="#floating">Floating labels</a></li><li><a href="#input-group">Input groups and adornments</a></li><li><a href="#range">Range</a></li><li><a href="#list-group">List group</a></li><li><a href="#menu">Menu</a></li><li><a href="#nav">Navs and tabs</a></li><li><a href="#navbar">Navbar</a></li><li><a href="#otp">One-time code</a></li><li><a href="#pagination">Pagination</a></li><li><a href="#placeholders">Placeholders</a></li><li><a href="#popover">Popover</a></li><li><a href="#progress">Progress</a></li><li><a href="#spinners">Spinners</a></li><li><a href="#stepper">Stepper</a></li><li><a href="#strength">Password strength</a></li><li><a href="#tables">Tables</a></li><li><a href="#toast">Toast</a></li><li><a href="#tooltip">Tooltip</a></li></ul>
         </nav>

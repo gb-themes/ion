@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Generated from ion/src by build.mjs: edit the source, not this file -->
-<html lang="en" data-gb-demo data-gb-direction="t" data-gb-currency="EUR" data-gb-locale="de-DE">
+<html lang="en" data-gb-demo data-gb-consent data-gb-direction="t" data-gb-currency="EUR" data-gb-locale="de-DE">
 <head>
   <meta charset="utf-8">
   <link rel="alternate" type="application/rss+xml" title="Ion community blog" href="feed.xml">
@@ -61,6 +61,7 @@
             <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
         <li class="nav-item"><a class="nav-link" href="archive.html">Archive</a></li>
         <li class="nav-item"><a class="nav-link" href="search.html">Search</a></li>
+        <li class="nav-item"><a class="nav-link" href="app.html">App</a></li>
         <li class="nav-item"><a class="nav-link" href="components.html">Components</a></li>
         <li class="nav-item"><a class="nav-link" href="brand.html">Brand</a></li>
         <li class="nav-item"><a class="nav-link" href="docs.html" aria-current="page">Guide</a></li>
@@ -74,6 +75,7 @@
         <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
         <li class="nav-item"><a class="nav-link" href="archive.html">Archive</a></li>
         <li class="nav-item"><a class="nav-link" href="search.html">Search</a></li>
+        <li class="nav-item"><a class="nav-link" href="app.html">App</a></li>
         <li class="nav-item"><a class="nav-link" href="components.html">Components</a></li>
         <li class="nav-item"><a class="nav-link" href="brand.html">Brand</a></li>
         <li class="nav-item"><a class="nav-link" href="docs.html" aria-current="page">Guide</a></li>
@@ -246,11 +248,11 @@ python3 -m http.server 8080</code></pre>
           <section class="gb-step" id="consent">
             <p class="gb-step-pos">Step 12 of 16</p>
             <h2>Ask before tracking (only if you use analytics)</h2>
-            <p>The cookie banner is built in but off. Turn it on, then mark each optional script so it runs only after consent:</p>
+            <p>The cookie banner is built in. The demo turns it on to show it; a site that sets no optional cookies doesn’t need it. If yours does, keep <code>data-gb-consent</code>, then mark each optional script so it runs only after consent:</p>
 <pre class="gb-code" data-lang="html"><code>&lt;html lang=&quot;en&quot; data-gb-consent …&gt;
 
 &lt;script type=&quot;text/plain&quot; data-gb-consent=&quot;analytics&quot; src=&quot;https://example.com/analytics.js&quot;&gt;&lt;/script&gt;</code></pre>
-<p>The banner makes rejecting as easy as accepting and asks again after 12 months. Your own code can read the choice with <code>window.gbConsent()</code> or listen for the <code>gb:consent</code> event.</p>
+<p>The banner makes rejecting as easy as accepting and asks again after 12 months. Its “cookie policy” links open the policy from <code>cookies.html</code> in a dialog over the page, so visitors can read it and still answer. Your own code can read the choice with <code>window.gbConsent()</code> or listen for the <code>gb:consent</code> event.</p>
             <p class="gb-step-check"><b>You should see:</b> the banner on your first visit; after “Reject all” the analytics script is not loaded.</p>
           </section>
           <section class="gb-step" id="content">
@@ -260,6 +262,7 @@ python3 -m http.server 8080</code></pre>
 <ul>
   <li>Texts in <code>src/pages/</code> and the partials; the legal texts in <code>src/partials/legal-terms.html</code>, <code>legal-privacy.html</code> and <code>legal-cookies.html</code>, checked by someone who knows the law where you work.</li>
   <li>Photos and portraits in <code>assets/images/</code>; keep the <code>width</code> and <code>height</code> on each image so the page doesn’t jump while loading.</li>
+  <li>The App page (<code>src/pages/app.html</code>): show your own app by putting each screenshot in a phone frame as <code>&lt;img class="gb-phone-shot"&gt;</code> (see <a href="components.html#phones">Phone screens</a>), or delete the page and its <em>App</em> link in <code>src/partials/submenu.html</code> if you have no app.</li>
   <li>Every <code>example.com</code> address, the phone numbers, the social links in <code>src/partials/footer.html</code> and the posts in <code>feed.xml</code>.</li>
 </ul>
             <p class="gb-step-check"><b>You should see:</b> no “example” addresses left: search the folder for <code>example.com</code>.</p>
@@ -270,6 +273,7 @@ python3 -m http.server 8080</code></pre>
             <p>In <code>src/layout.html</code>:</p>
 <ul>
   <li>Remove <code>data-gb-demo</code> from <code>&lt;html&gt;</code>: it shows the “Demo template” notice.</li>
+  <li>Remove <code>data-gb-consent</code> too, unless you use analytics or advertising (<a href="#consent">step 12</a>).</li>
   <li>Remove the <code>gb-customizer.js</code> line if visitors shouldn’t change your colours.</li>
   <li>Set the site name (<code>og:site_name</code>), the <code>theme-color</code> and your own <code>favicon.svg</code>.</li>
 </ul>
@@ -300,7 +304,7 @@ python3 -m http.server 8080</code></pre>
             <h3 class="h5">HTML attributes</h3>
             <div class="table-responsive"><table class="table table-sm">
               <thead><tr><th scope="col">Attribute</th><th scope="col">On</th><th scope="col">What it does</th></tr></thead>
-              <tbody><tr><td><code>data-gb-demo</code></td><td>&lt;html&gt;</td><td>Shows the “Demo template” notice. Remove on a real site.</td></tr><tr><td><code>data-gb-consent</code></td><td>&lt;html&gt;</td><td>Turns on the cookie banner.</td></tr><tr><td><code>data-gb-preset="n"</code></td><td>&lt;html&gt;</td><td>Default colour preset, 1–10.</td></tr><tr><td><code>data-gb-currency, data-gb-locale</code></td><td>&lt;html&gt; or a field</td><td>Currency and number format for money fields.</td></tr><tr><td><code>data-gb-consent-open</code></td><td>button</td><td>Opens the cookie settings.</td></tr><tr><td><code>data-gb-mode="light|dark|auto"</code></td><td>button</td><td>Switches colour mode.</td></tr><tr><td><code>data-gb-preset-pick="n"</code></td><td>button</td><td>Switches to preset n.</td></tr><tr><td><code>data-gb-dismiss</code></td><td>button</td><td>Hides its parent block.</td></tr><tr><td><code>data-gb-resend="30"</code></td><td>button</td><td>A resend button that waits 30 s first.</td></tr><tr><td><code>data-gb-no-tip</code></td><td>link, button or container</td><td>No automatic tooltip on icon-only controls inside.</td></tr><tr><td><code>data-gb-count="1284"</code></td><td>any element</td><td>Counts up to the number when it comes into view.</td></tr><tr><td><code>data-gb-loop</code></td><td>&lt;video&gt;</td><td>A muted loop that plays only while on screen.</td></tr><tr><td><code>data-bs-validate novalidate</code></td><td>&lt;form&gt;</td><td>Clear, timely error messages.</td></tr><tr><td><code>data-gb-summary</code></td><td>&lt;form&gt;</td><td>Lists every problem at the top on submit.</td></tr><tr><td><code>data-gb-match="#id"</code></td><td>field</td><td>Must equal another field.</td></tr><tr><td><code>data-gb-check="name"</code></td><td>field</td><td>Runs <code>gbChecks[name](value)</code>.</td></tr><tr><td><code>data-gb-prefix="+49 "</code></td><td>field</td><td>Fixed start the person can’t delete.</td></tr><tr><td><code>data-gb-money</code></td><td>field</td><td>Formats an amount when the field is left.</td></tr></tbody>
+              <tbody><tr><td><code>data-gb-demo</code></td><td>&lt;html&gt;</td><td>Shows the “Demo template” notice. Remove on a real site.</td></tr><tr><td><code>data-gb-consent</code></td><td>&lt;html&gt;</td><td>Turns on the cookie banner.</td></tr><tr><td><code>data-gb-policy</code></td><td>link to <code>cookies.html</code></td><td>Opens the cookie policy in a dialog (the banner and cookie settings use it).</td></tr><tr><td><code>data-gb-preset="n"</code></td><td>&lt;html&gt;</td><td>Default colour preset, 1–10.</td></tr><tr><td><code>data-gb-currency, data-gb-locale</code></td><td>&lt;html&gt; or a field</td><td>Currency and number format for money fields.</td></tr><tr><td><code>data-gb-consent-open</code></td><td>button</td><td>Opens the cookie settings.</td></tr><tr><td><code>data-gb-mode="light|dark|auto"</code></td><td>button</td><td>Switches colour mode.</td></tr><tr><td><code>data-gb-preset-pick="n"</code></td><td>button</td><td>Switches to preset n.</td></tr><tr><td><code>data-gb-dismiss</code></td><td>button</td><td>Hides its parent block.</td></tr><tr><td><code>data-gb-resend="30"</code></td><td>button</td><td>A resend button that waits 30 s first.</td></tr><tr><td><code>data-gb-no-tip</code></td><td>link, button or container</td><td>No automatic tooltip on icon-only controls inside.</td></tr><tr><td><code>data-gb-count="1284"</code></td><td>any element</td><td>Counts up to the number when it comes into view.</td></tr><tr><td><code>data-gb-loop</code></td><td>&lt;video&gt;</td><td>A muted loop that plays only while on screen.</td></tr><tr><td><code>data-bs-validate novalidate</code></td><td>&lt;form&gt;</td><td>Clear, timely error messages.</td></tr><tr><td><code>data-gb-summary</code></td><td>&lt;form&gt;</td><td>Lists every problem at the top on submit.</td></tr><tr><td><code>data-gb-match="#id"</code></td><td>field</td><td>Must equal another field.</td></tr><tr><td><code>data-gb-check="name"</code></td><td>field</td><td>Runs <code>gbChecks[name](value)</code>.</td></tr><tr><td><code>data-gb-prefix="+49 "</code></td><td>field</td><td>Fixed start the person can’t delete.</td></tr><tr><td><code>data-gb-money</code></td><td>field</td><td>Formats an amount when the field is left.</td></tr></tbody>
             </table></div>
             <h3 class="h5">JavaScript</h3>
             <div class="table-responsive"><table class="table table-sm">
@@ -369,7 +373,7 @@ python3 -m http.server 8080</code></pre>
           <div class="col-12 md:col-4"><h2>Accessible <b>by default</b></h2><p>Colours meet <b>WCAG AA</b> contrast, and every control works with a keyboard.</p><a class="btn gb-btn-dark" href="components.html#presets">Tell me more</a></div>
         </div>
         <div class="gb-credit text-center pb-8">
-          <p class="mb-0">Ion theme by Ganesh Butcha · free and open source (MIT) · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <button type="button" class="gb-linklike" data-gb-consent-open>Cookie settings</button></p>
+          <p class="mb-0">Ion theme by Ganesh Butcha · free and open source (MIT) · <a href="https://github.com/gb-themes/ion" rel="noopener">Source on GitHub</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="cookies.html">Cookies</a> · <button type="button" class="gb-linklike" data-gb-consent-open>Cookie settings</button></p>
         </div>
       </div>
     </div>
