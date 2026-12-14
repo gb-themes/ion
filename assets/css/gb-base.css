@@ -9,6 +9,15 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .text-4xl, .text-5xl {
   letter-spacing: var(--gb-heading-tracking, normal);
 }
 
+/* Status colours: Bootstrap's bright green and red fail AA as text on their own tints (3.6:1) and under white text
+   (2.8:1 and 4.4:1). These deeper tones pass, rebuilt with Bootstrap's own mix formula. A theme may set its own. */
+:root {
+  --gb-green: oklch(52% 0.12 160deg);
+  --gb-red: oklch(55% 0.18 25deg);
+  --bs-green-025: color-mix(in oklch, var(--bs-white) 94%, var(--gb-green)); --bs-green-050: color-mix(in oklch, var(--bs-white) 90%, var(--gb-green)); --bs-green-100: color-mix(in oklch, var(--bs-white) 80%, var(--gb-green)); --bs-green-200: color-mix(in oklch, var(--bs-white) 60%, var(--gb-green)); --bs-green-300: color-mix(in oklch, var(--bs-white) 40%, var(--gb-green)); --bs-green-400: color-mix(in oklch, var(--bs-white) 20%, var(--gb-green)); --bs-green-500: var(--gb-green); --bs-green-600: color-mix(in oklch, var(--bs-black) 16%, var(--gb-green)); --bs-green-700: color-mix(in oklch, var(--bs-black) 32%, var(--gb-green)); --bs-green-800: color-mix(in oklch, var(--bs-black) 48%, var(--gb-green)); --bs-green-900: color-mix(in oklch, var(--bs-black) 64%, var(--gb-green)); --bs-green-950: color-mix(in oklch, var(--bs-black) 70%, var(--gb-green)); --bs-green-975: color-mix(in oklch, var(--bs-black) 76%, var(--gb-green));
+  --bs-red-025: color-mix(in oklch, var(--bs-white) 94%, var(--gb-red)); --bs-red-050: color-mix(in oklch, var(--bs-white) 90%, var(--gb-red)); --bs-red-100: color-mix(in oklch, var(--bs-white) 80%, var(--gb-red)); --bs-red-200: color-mix(in oklch, var(--bs-white) 60%, var(--gb-red)); --bs-red-300: color-mix(in oklch, var(--bs-white) 40%, var(--gb-red)); --bs-red-400: color-mix(in oklch, var(--bs-white) 20%, var(--gb-red)); --bs-red-500: var(--gb-red); --bs-red-600: color-mix(in oklch, var(--bs-black) 16%, var(--gb-red)); --bs-red-700: color-mix(in oklch, var(--bs-black) 32%, var(--gb-red)); --bs-red-800: color-mix(in oklch, var(--bs-black) 48%, var(--gb-red)); --bs-red-900: color-mix(in oklch, var(--bs-black) 64%, var(--gb-red)); --bs-red-950: color-mix(in oklch, var(--bs-black) 70%, var(--gb-red)); --bs-red-975: color-mix(in oklch, var(--bs-black) 76%, var(--gb-red));
+}
+
 /* Shared by all directions: links use the text-safe primary tone (Bootstrap's light-mode default is the raw brand colour) */
 [data-gb-direction] {
   --bs-link-color: var(--bs-primary-fg);
@@ -26,6 +35,8 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .text-4xl, .text-5xl {
 
 
 @layer components {
+  /* Carousel dots are 12px: a 12px gap gives each the 24px of room a touch target needs */
+  .carousel-indicators { gap: .75rem; }
   /* Field errors: small red text right under the field (0.75rem); red passes AA on light and dark backgrounds */
   .invalid-feedback { font-size: .75rem; line-height: 1.35; margin-block-start: .25rem; color: light-dark(#c0261b, #ff8a80); }
   /* While a field shows its error, its hint would repeat it: hide the hint (plain and floating fields) */

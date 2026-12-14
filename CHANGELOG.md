@@ -2,6 +2,10 @@
 
 Notable changes to Ion. Versions follow [semantic versioning](https://semver.org/); below 1.0, a minor version may include breaking changes, marked **Breaking**.
 
+## 0.3.5
+
+- Carousel dots sit 12px apart, which gives each one the room a touch target needs
+
 ## 0.3.4
 
 - The home page's intro no longer names an audience (clubs, neighbourhoods, forums): what you build with Ion is up to you
