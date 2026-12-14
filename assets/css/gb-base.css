@@ -238,7 +238,7 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .text-4xl, .text-5xl {
   .gb-product .btn { margin-block-start: auto; align-self: flex-start; }
   /* App screens: phones drawn in CSS around real, readable HTML. Colours come from the theme, so presets and dark
      mode carry through; a .gb-phone-dark phone shows the dark look whatever the page uses */
-  .gb-phones-3 { max-inline-size: 50rem; margin-inline: auto; } /* nine screens: three rows of three, never four and a lone one */
+  .gb-phones-3 { inline-size: 100%; max-inline-size: 50rem; margin-inline: auto; } /* nine screens: three rows of three, never four and a lone one */
   .gb-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 2rem 1.5rem; justify-items: center; }
   .gb-phone-fig { margin: 0; inline-size: min(100%, 15rem); container-type: inline-size; text-align: center; }
   .gb-phone-fig figcaption { margin-block-start: .75rem; font-size: .8125rem; color: var(--bs-fg-2); }

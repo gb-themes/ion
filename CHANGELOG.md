@@ -2,9 +2,24 @@
 
 Notable changes to Ion. Versions follow [semantic versioning](https://semver.org/); below 1.0, a minor version may include breaking changes, marked **Breaking**.
 
+## 0.3.4
+
+- The home page's intro no longer names an audience (clubs, neighbourhoods, forums): what you build with Ion is up to you
+
 ## 0.3.3
 
 - Blocks no longer fade as they scroll into view, they only rise into place: half-faded text at the bottom of the screen failed the colour contrast check
+
+### Benchmarks
+
+Lighthouse through PageSpeed Insights on the live demo's home page (https://gb-themes.github.io/ion/), 13 December 2026, after this release:
+
+| Device | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| Mobile | 99 | 100 | 100 | 100 | 1.8 s | 0.031 | 0 ms |
+| Desktop | 100 | 100 (97 in 0.3.2) | 100 | 100 | 0.4 s | 0.003 | 0 ms |
+
+No accessibility, best-practice or SEO check fails any more. The App and Components pages already scored 100 in those three categories in 0.3.2 and were not measured again.
 
 ## 0.3.2
 
