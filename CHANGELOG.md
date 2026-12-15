@@ -2,6 +2,10 @@
 
 Notable changes to Ion. Versions follow [semantic versioning](https://semver.org/); below 1.0, a minor version may include breaking changes, marked **Breaking**.
 
+## 0.3.6
+
+- Components: the hidden loading skeleton no longer repeats `aria-hidden`
+
 ## 0.3.5
 
 - Carousel dots sit 12px apart, which gives each one the room a touch target needs
