@@ -130,12 +130,12 @@
           <h2>Notes</h2>
           <p class="gb-small">A short message inside the page: information, a tip, success, a warning or an error.</p>
           <div class="gb-example">
-<section class="gb-panel"><div class="gb-note gb-note-info"><p><b>Info.</b> Something worth knowing, without urgency.</p></div>
+<div class="gb-panel"><div class="gb-note gb-note-info"><p><b>Info.</b> Something worth knowing, without urgency.</p></div>
           <div class="gb-note gb-note-tip"><p><b>Tip.</b> A shortcut or a good habit.</p></div>
           <div class="gb-note gb-note-success"><p><b>Done.</b> The action worked.</p></div>
           <div class="gb-note gb-note-warning"><p><b>Careful.</b> Check this before you go on.</p></div>
           <div class="gb-note gb-note-error"><p><b>Error.</b> Something went wrong; here is how to fix it.</p></div>
-</section>
+</div>
           </div>
           <pre class="gb-code"><code>&lt;div class=&quot;gb-note gb-note-tip&quot;&gt;&lt;p&gt;&lt;b&gt;Tip.&lt;/b&gt; A shortcut or a good habit.&lt;/p&gt;&lt;/div&gt;</code></pre>
           <div class="gb-motion">
@@ -207,14 +207,14 @@
           <h2>Notice boxes</h2>
           <p class="gb-small">Bolder notices with an icon, for the top of a page.</p>
           <div class="gb-example">
-    <section class="gb-panel mb-0">
+    <div class="gb-panel mb-0">
       <div class="row g-4">
         <div class="col-12 md:col-6"><div class="gb-noticebox1 mb-0"><p><b>Alert.</b> Something went wrong; here is how to fix it. <code>.gb-noticebox1</code></p></div></div>
         <div class="col-12 md:col-6"><div class="gb-noticebox2 mb-0"><p><b>Approved.</b> The action worked. <code>.gb-noticebox2</code></p></div></div>
         <div class="col-12 md:col-6"><div class="gb-noticebox3 mb-0"><p><b>Attention.</b> Check this before you go on. <code>.gb-noticebox3</code></p></div></div>
         <div class="col-12 md:col-6"><div class="gb-noticebox4 mb-0"><p><b>Notice.</b> Something worth knowing, without urgency. <code>.gb-noticebox4</code></p></div></div>
       </div>
-    </section>
+    </div>
 
 
           </div>
@@ -233,7 +233,7 @@
           <p class="gb-small">Edge-to-edge pictures, headline text, hover and title case.</p>
           <div class="gb-example">
     <div class="row g-6 mb-0">
-      <div class="col-12 md:col-6 lg:col-4"><section class="gb-panel gb-flush h-100"><img class="d-block w-100 h-auto" src="assets/images/photos/ion-market.jpg" alt="" width="800" height="400"><p class="p-5 mb-0"><code>.gb-flush</code> — no padding, so pictures reach the edges.</p></section></div>
+      <div class="col-12 md:col-6 lg:col-4"><div class="gb-panel gb-flush h-100"><img class="d-block w-100 h-auto" src="assets/images/photos/ion-market.jpg" alt="" width="800" height="400"><p class="p-5 mb-0"><code>.gb-flush</code> — no padding, so pictures reach the edges.</p></div></div>
       <div class="col-12 md:col-6 lg:col-4"><section class="gb-panel gb-box2 gb-promo h-100"><h3 class="gb-block-title">Promo <b>text</b></h3><p class="mb-0"><code>.gb-promo</code> — larger title and text for a headline block.</p></section></div>
       <div class="col-12 md:col-6 lg:col-4"><section class="gb-panel gb-box1 gb-hover gb-uppercase h-100"><h3 class="gb-block-title">Hover and <b>case</b></h3><p class="mb-0"><code>.gb-hover</code> swaps to the partner colour on hover; <code>.gb-uppercase</code> / <code>.gb-lowercase</code> set the title case.</p></section></div>
     </div>
@@ -255,7 +255,7 @@
           <h2>Tabs in a block</h2>
           <p class="gb-small">Bootstrap’s tabs, styled to sit in a block.</p>
           <div class="gb-example">
-        <section class="gb-panel p-0 gb-tabs">
+        <div class="gb-panel p-0 gb-tabs">
           <ul class="nav nav-tabs" role="tablist">
             <li class="nav-item" role="none"><button class="nav-link active" id="t1" data-bs-toggle="tab" data-bs-target="#p1" type="button" role="tab" aria-controls="p1" aria-selected="true">Overview</button></li>
             <li class="nav-item" role="none"><button class="nav-link" id="t2" data-bs-toggle="tab" data-bs-target="#p2" type="button" role="tab" aria-controls="p2" aria-selected="false">Features</button></li>
@@ -266,7 +266,7 @@
             <div class="tab-pane fade" id="p2" role="tabpanel" aria-labelledby="t2" tabindex="0"><p class="mb-0">Six block styles, five notices, a light and dark mode and an automatic mode that follows the device.</p></div>
             <div class="tab-pane fade" id="p3" role="tabpanel" aria-labelledby="t3" tabindex="0"><p class="mb-0">Questions? Ask on the <a href="community.html#discussions">discussion board</a>.</p></div>
           </div>
-        </section>
+        </div>
           </div>
           <pre class="gb-code"><code>&lt;section class=&quot;gb-panel p-0 gb-tabs&quot;&gt;
   &lt;ul class=&quot;nav nav-tabs&quot; role=&quot;tablist&quot;&gt;…&lt;/ul&gt;
@@ -303,7 +303,7 @@
           <h2>Colour presets and modes</h2>
           <p class="gb-small">Ten colour sets for the whole site, each AA-checked in light and dark mode.</p>
           <div class="gb-example">
-<section class="gb-panel"><p>Ten presets change the header, menu tab, accent and link colours together; the chips show header, menu tab, accent and link. Your choice applies to every page. On a site, set it once with <code>&lt;html data-gb-preset="2"&gt;</code>.</p>
+<div class="gb-panel"><p>Ten presets change the header, menu tab, accent and link colours together; the chips show header, menu tab, accent and link. Your choice applies to every page. On a site, set it once with <code>&lt;html data-gb-preset="2"&gt;</code>.</p>
           <div class="gb-presets mb-5" role="group" aria-label="Colour presets">
             <button type="button" class="gb-preset" data-gb-preset-pick="1" aria-pressed="false"><span class="gb-preset-chips" data-gb-preset="1" aria-hidden="true"><i></i><i></i><i></i><i></i></span>1 · Orange</button>
             <button type="button" class="gb-preset" data-gb-preset-pick="2" aria-pressed="false"><span class="gb-preset-chips" data-gb-preset="2" aria-hidden="true"><i></i><i></i><i></i><i></i></span>2 · Blue</button>
@@ -318,7 +318,7 @@
           </div>
           <p>Light, dark and Auto are in the bar at the top of every page. For a custom colour (made into a full preset, adjusted for AA contrast), fonts and corners, use the customizer and export the result as <code>custom.css</code>.</p>
           <button type="button" class="btn gb-btn-dark" onclick="document.querySelector('.gb-cz-toggle')?.click()">Open the customizer</button>
-</section>
+</div>
           </div>
           <pre class="gb-code"><code>&lt;html lang=&quot;en&quot; data-gb-preset=&quot;2&quot;&gt;</code></pre>
           <div class="gb-motion">
