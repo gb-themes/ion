@@ -4,6 +4,8 @@ A free Bootstrap 6 theme for communities: clubs, neighbourhoods, forums and memb
 
 **[See the live demo](https://gb-themes.github.io/ion/)** · [Download the latest release](https://github.com/gb-themes/ion/releases/latest) · [Developer guide](https://gb-themes.github.io/ion/docs.html)
 
+For the back office behind the site there is [Ion Admin](https://github.com/gb-themes/ion-admin) in the same look ([demo](https://gb-themes.github.io/ion-admin/)).
+
 ## What you get
 
 - 29 ready pages: home, blog, article, community, events, team, about, contact, app screens, search, archive, profile, sign-in and password pages, legal pages, a brand page and a 404
